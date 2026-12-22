@@ -13,7 +13,7 @@ Application : https://chrissorbadere.github.io/cabas/
    - Qui a accès : tout le monde
 4. Copier l'URL `https://script.google.com/macros/s/…/exec`.
 5. Dans Cabas : Plus › Partage en direct, coller l'URL, indiquer son prénom, puis « Partager ».
-6. « Inviter par WhatsApp » : l'autre téléphone ouvre le lien, indique son prénom et rejoint la liste (l'URL du script est transmise avec l'invitation).
+6. « Inviter par WhatsApp » : l'autre téléphone ouvre le lien, indique son prénom et rejoint la liste (l'URL du script est transmise avec l'invitation). Dans l'appli Android : Plus › Partage en direct, coller le message.
 
 ## Mettre à jour le script (v2 : placard, menus, prix, dépenses, photos)
 
@@ -35,3 +35,4 @@ Toute personne qui possède l'URL du script et le code de la liste peut lire et 
 - Magasins : © contributeurs OpenStreetMap (Overpass, Nominatim)
 - Produits : Open Food Facts
 - Prix communautaires : Open Prices (ODbL)
+- Police : Figtree (SIL Open Font License, `fonts/OFL-Figtree.txt`)

@@ -2,18 +2,17 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#fbf7f3">
 <title>Cabas</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#fbf7f3;--card:#fff;--ink:#3b3431;--muted:#9a8f88;--line:#f0e8e2;--brand:#e5795c;--brand-ink:#fff;--soft:#fdeee8;--accent:#e8a33d;--accent-soft:#fdf3e1;--danger:#d9625a;--sh:0 1px 2px rgba(120,80,60,.05),0 8px 24px rgba(120,80,60,.07);--r:20px}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d1917;--card:#28221f;--ink:#efe7e2;--muted:#a69a92;--line:#3a322e;--brand:#f09479;--brand-ink:#2a1a14;--soft:#3c2a24;--accent:#f0b55c;--accent-soft:#3b3020;--danger:#f08177;--sh:none}}
-:root[data-theme=dark]{--bg:#1d1917;--card:#28221f;--ink:#efe7e2;--muted:#a69a92;--line:#3a322e;--brand:#f09479;--brand-ink:#2a1a14;--soft:#3c2a24;--accent:#f0b55c;--accent-soft:#3b3020;--danger:#f08177;--sh:none}
+:root{--bg:#fbf7f3;--card:#fff;--ink:#3b3431;--muted:#6f6259;--line:#f0e8e2;--brand:#e5795c;--brand-ink:#fff;--soft:#fdeee8;--accent:#e8a33d;--accent-soft:#fdf3e1;--danger:#d9625a;--sh:0 1px 2px rgba(120,80,60,.05),0 8px 24px rgba(120,80,60,.07);--r:20px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d1917;--card:#28221f;--ink:#efe7e2;--muted:#c3afa2;--line:#3a322e;--brand:#f09479;--brand-ink:#2a1a14;--soft:#3c2a24;--accent:#f0b55c;--accent-soft:#3b3020;--danger:#f08177;--sh:none}}
+:root[data-theme=dark]{--bg:#1d1917;--card:#28221f;--ink:#efe7e2;--muted:#c3afa2;--line:#3a322e;--brand:#f09479;--brand-ink:#2a1a14;--soft:#3c2a24;--accent:#f0b55c;--accent-soft:#3b3020;--danger:#f08177;--sh:none}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body{padding-bottom:calc(78px + env(safe-area-inset-bottom));overscroll-behavior-y:contain}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
@@ -463,36 +462,138 @@ input.need{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var
 .pmain .em{width:70px;height:70px;font-size:44px;border-radius:19px}
 tr.wed{cursor:pointer}
 tr.wed:active td{background:var(--soft)}
+/* ================= v3 « Épicerie claire » : voir DESIGN.md ================= */
+@font-face{font-family:Figtree;src:url(./fonts/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{--bg:#fbf6f0;--card:#fff;--ink:#33271f;--muted:#6f6259;--line:#eee3d8;--edge:#a89685;--brand:#a8431f;--brand-ink:#fff;--soft:#f8e3d8;--accent:#805200;--accent-soft:#fbecca;--danger:#b3332b;--ok:#2f7f6d;--bar:#fff;--rim:rgba(255,250,240,.95);--sh:0 1px 2px rgba(51,39,31,.06);--r:16px;--kb:0px;--nav:calc(66px + env(safe-area-inset-bottom))}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#211915;--card:#2e2420;--ink:#f7ece3;--muted:#c3afa2;--line:#43352e;--edge:#8f7a6d;--brand:#f2a07b;--brand-ink:#2a130a;--soft:#4a2e22;--accent:#f3c066;--accent-soft:#43341b;--danger:#ff9c90;--ok:#7fd0b8;--bar:#2a201c;--sh:none}}
+:root[data-theme=dark]{--bg:#211915;--card:#2e2420;--ink:#f7ece3;--muted:#c3afa2;--line:#43352e;--edge:#8f7a6d;--brand:#f2a07b;--brand-ink:#2a130a;--soft:#4a2e22;--accent:#f3c066;--accent-soft:#43341b;--danger:#ff9c90;--ok:#7fd0b8;--bar:#2a201c;--sh:none}
+html,body{font-family:Figtree,system-ui,-apple-system,Roboto,sans-serif}
+body{padding-bottom:calc(var(--nav) + 24px)}
+body[data-tab=list]{padding-bottom:calc(var(--nav) + 92px)}
+main{padding:0 12px}
+button:focus-visible,.citem:focus-visible{outline:3px solid var(--brand);outline-offset:-3px}
+/* en-tête */
+.top{padding:calc(8px + env(safe-area-inset-top)) 6px 0 16px;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+.lt{font-size:27px;font-weight:750;letter-spacing:-.02em;min-height:46px;text-align:left}
+.tstore{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--edge)}
+.ha{gap:0;min-width:0;flex:none}
+.ha .ib{width:44px;height:44px}
+.live{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 8px;font-size:14px;font-weight:650;color:var(--muted);max-width:132px}
+.live i{width:10px;height:10px;border-radius:50%;background:var(--edge);flex:none}
+.live span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live.ok i{background:var(--ok)}
+.live.off,.live.err{color:var(--danger)}.live.off i,.live.err i{background:var(--danger)}
+#plusBtn,body.store[data-tab=list] #shareBtn{display:none}
+body.store[data-tab=list] #plusBtn{display:grid}
+/* résumé : une ligne */
+.sum{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;width:100%;min-height:36px;align-items:center;margin:0;padding:0 4px 6px;font-size:15px;color:var(--muted);text-align:left}
+.sum b{color:var(--ink);font-weight:700}
+.sum .bar{flex-basis:100%;margin:2px 0 4px}
+.cheap{margin:0 4px 8px}.cheap .chip{min-height:36px}
+/* rayons */
+.sec{position:relative;margin:0 0 10px;border-radius:var(--r);box-shadow:var(--sh);padding-left:7px;background:linear-gradient(90deg,color-mix(in srgb,var(--s,var(--danger)) 72%,var(--card)) 7px,var(--card) 7px)}
+.cgh,.urgsec .cgh{padding:10px 14px 2px;font-size:14.5px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--muted);background:none!important}
+.cgh .n,.cgh .e{background:none!important}.cgh .n{font-size:14.5px;padding:0}.cgh .e{width:auto;height:auto;font-size:15px}
+.citem,body.store .citem{display:flex;gap:10px;min-height:64px;padding:5px 10px 5px 7px;font-size:18px;cursor:pointer}
+.cgh+.citem,.cgh+.prow{border-top:0}
+.citem .em,.citem .em.ph{width:54px;height:54px;font-size:39px;border-radius:12px;background:none}
+.pmain .em{width:54px;height:54px;font-size:38px;border-radius:12px;background:none}
+.eimg,.emcur .em.big,.mgseg .alem,.alem,.acem,.emrow .em{background:none}
+.em img.emi{object-fit:contain}
+.citem .cbd{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.citem .ctop{align-items:center;gap:6px;align-self:auto}
+.citem .ctop .nm{font-size:18px;font-weight:650;-webkit-line-clamp:2;line-height:1.15}
+body.store .citem .ctop .nm{font-size:19px}
+.citem .csub,body.store .citem .csub{font-size:14px;gap:7px;align-self:auto;max-width:100%}
+.citem .csub .sq{color:var(--ink)}
+.citem .csub .pz,.citem .csub .nt{font-size:14px}
+.citem .csub .stt{font-size:13px;color:var(--ink);border-color:var(--edge)}
+.citem .csub .bst{font-size:14px;padding:0;background:none;border:0;color:var(--brand);line-height:1.5}
+.citem .csub .bst.one{color:var(--muted)}
+.citem .csub .bst.here{background:var(--brand);color:var(--brand-ink);padding:0 7px}
+.citem.other{opacity:1}.citem.other .em,.citem.other .cbd{opacity:.6}
+.qb{display:grid;place-items:center;flex:none;min-width:60px;height:46px;padding:0 9px;border-radius:13px;background:var(--soft);color:var(--brand);font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qst{display:flex;align-items:center;flex:none;height:50px;border-radius:14px;background:var(--soft);color:var(--brand)}
+.qst i{font-style:normal;width:50px;height:50px;display:grid;place-items:center;font-size:26px;font-weight:600}
+.qst b{min-width:34px;text-align:center;font-size:16px;white-space:nowrap}
+.tpr{flex:none;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.tpr.no{font-size:14px;font-weight:600;color:var(--accent)}
+.ck{flex:none;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--brand)}
+.citem.gone .ck{background:var(--brand)}
+.prow{min-height:62px}.pmain{font-weight:600}
+.xp.bad{background:var(--danger);color:var(--card)}
+.chip{min-height:40px;font-weight:550}
+.chip.due{color:var(--ink)}
+.donebar{min-height:44px}
+/* liseret des images */
+.hd,.hl{filter:drop-shadow(1px 0 0 var(--rim)) drop-shadow(-1px 0 0 var(--rim)) drop-shadow(0 1px 0 var(--rim)) drop-shadow(0 -1px 0 var(--rim))}
+.hl{--rim:rgba(90,70,55,.45)}
+:root[data-theme=dark] .hl{filter:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hl{filter:none}}
+/* barres du bas */
+.nav{left:0;right:0;bottom:0;max-width:none;height:var(--nav);padding:5px 6px env(safe-area-inset-bottom);border:0;border-top:1px solid var(--line);border-radius:0;background:var(--bar);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav button{border-radius:12px;padding:5px 0}
+.nav button.on{background:none}
+.nav button span{font-size:12.5px;font-weight:650}
+.dock{display:none;position:fixed;z-index:39;left:0;right:0;bottom:var(--nav);gap:10px;padding:9px 12px;background:var(--bar);border-top:1px solid var(--line)}
+body[data-tab=list] .dock{display:flex}
+.dock+.till+.nav{border-top-color:transparent}
+.dock .addrow{flex:1;min-width:0;height:54px;padding:0 2px 0 14px;border:1.5px solid var(--edge);border-radius:14px;background:var(--card);box-shadow:none}
+.dock .addrow .ib{width:44px;height:50px}
+.dock .btn{height:54px;border-radius:14px;white-space:nowrap;box-shadow:none;padding:0 14px}
+.dock .ac{top:auto;bottom:100%;left:12px;right:12px;margin:0 0 8px;max-height:min(46vh,340px);overflow:auto;border:1px solid var(--line);box-shadow:0 -6px 24px rgba(0,0,0,.2)}
+.dock .ac button[data-ac]{min-height:52px}
+body.typing .nav{display:none}
+body.typing .dock{bottom:var(--kb)}
+body.typing .dock #storeBtn{display:none}
+.till{display:none}
+body.store[data-tab=list] .nav,body.store[data-tab=list] .dock{display:none}
+body.store.adding[data-tab=list] .dock{display:flex;bottom:var(--kb)}
+body.store.adding[data-tab=list] .till,body.store .dock #storeBtn{display:none}
+body.store[data-tab=list] .till{display:flex;flex-wrap:wrap;align-items:center;gap:10px;position:fixed;z-index:40;left:0;right:0;bottom:0;padding:12px 12px calc(14px + env(safe-area-inset-bottom));background:var(--bar);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.14)}
+.till .bar{flex-basis:100%;margin:0}
+.till .tt{flex:1;min-width:0;text-align:left;min-height:54px}
+.till .tt small{display:block;font-size:13px;color:var(--muted);line-height:1.2}
+.till .tt small em{font-style:normal;color:var(--accent);font-weight:650}
+.till .tt strong{display:block;font-size:29px;line-height:1.15;font-weight:800;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.till .btn{height:54px;border-radius:14px;padding:0 14px;box-shadow:none}
+.btn.out{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--edge)!important}
+.btn,.btn.pri{border-radius:14px;box-shadow:none}
+.toast{bottom:calc(var(--nav) + 84px);background:#4a372d;color:#fff;border:1px solid rgba(255,255,255,.18);font-size:15px;width:max-content;padding:4px 6px 4px 16px;min-height:50px}
+.toast button{color:#ffc7ad;filter:none;min-height:44px;padding:0 10px}
+.upd{top:auto;bottom:calc(var(--nav) + 82px);border:1px solid var(--edge)}
+body.store[data-tab=list] .upd,body.store[data-tab=list] .toast{bottom:calc(104px + env(safe-area-inset-bottom))}
+body:has(.upd) .toast{margin-bottom:70px}
+body:has(.sw.on) .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+.sheet .acts{box-shadow:0 -1px 0 var(--line)}
+.nbr{display:flex;align-items:center;gap:8px;margin-top:12px}
+.nbr label{font-size:14px;font-weight:700;color:var(--muted);flex:none}
+.nbr input{width:56px;text-align:center;padding:10px 4px;font-weight:700}
+.nbr .qb{min-width:50px;font-size:24px}
+.nbr b{margin-left:auto;font-variant-numeric:tabular-nums}
+label.f,.sheet .small{font-size:14px}
+input,select,textarea{border-color:var(--edge)}
+.confetti{opacity:.8}
+.h2{font-size:14.5px;text-transform:none;letter-spacing:0;font-weight:700}
+.clp.est{color:var(--muted)}
+.seg button{min-height:44px}
+@media (max-width:374px){.till .btn{padding:0 10px}.till .tt strong{font-size:24px}.live{max-width:96px}}
 </style>
 </head>
-<body>
+<body data-tab="list">
 <header class="top">
-  <button id="titleBtn" class="lt"><span id="title">Courses</span><svg id="titleChev" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+  <button id="titleBtn" class="lt"><span id="title">Courses</span></button>
   <div class="ha" id="listActs">
+    <button id="syncBtn" class="live" style="display:none"></button>
+    <button id="plusBtn" class="ib"></button>
     <button id="undoBtn" class="ib undob" disabled></button>
-    <button id="syncBtn" class="ib syncb"></button>
-    <button id="storeBtn" class="pill"></button>
     <button id="shareBtn" class="ib"></button>
   </div>
 </header>
 
 <main>
   <section id="tab-list" class="tab on">
-    <div id="tripbar"></div>
     <div id="sum"></div>
-    <div id="shbar"></div>
-    <div class="add">
-      <div style="position:relative">
-        <div class="addrow">
-          <input id="addIn" autocomplete="off" autocapitalize="sentences" enterkeyhint="done">
-          <button id="lblBtn" class="ib"></button>
-          <button id="micBtn" class="ib"></button>
-          <button id="scanBtn" class="ib"></button>
-        </div>
-        <div id="ac" class="ac card"></div>
-      </div>
-      <div id="chips" class="chips"></div>
-    </div>
     <div id="list"></div>
   </section>
   <section id="tab-pantry" class="tab"></section>
@@ -502,6 +603,17 @@ tr.wed:active td{background:var(--soft)}
   <section id="tab-tips" class="tab"></section>
   <section id="tab-more" class="tab"></section>
 </main>
+
+<div class="dock" id="dock">
+  <div id="ac" class="ac card"></div>
+  <div class="addrow">
+    <input id="addIn" autocomplete="off" autocapitalize="sentences" enterkeyhint="done">
+    <button id="micBtn" class="ib"></button>
+    <button id="scanBtn" class="ib"></button>
+  </div>
+  <button id="storeBtn" class="btn pri"></button>
+</div>
+<div class="till" id="tripbar"></div>
 
 <nav class="nav" id="nav">
   <button data-tab="list" class="on"></button>
@@ -514,10 +626,9 @@ tr.wed:active td{background:var(--soft)}
 <div id="sw" class="sw"><div class="bd" id="bd"></div><div class="sheet" id="sheet"></div></div>
 <div id="toast" class="toast"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
 <script>
 'use strict';
-const APP_VERSION = '2.18.3';
+const APP_VERSION = '3.0.0';
 const KEY = 'cabas.v1';
 
 /* ================= Traductions ================= */
@@ -530,10 +641,10 @@ fr:{
   hide:'Masquer', show:'Afficher', 
   qty_upd:'{x} : quantité mise à jour', deleted:'{x} supprimé', undo:'Annuler',
   bought_every:'Acheté tous les {n} j environ', mem_full:'Mémoire pleine : exporte puis efface l\'historique',
-  e_name:'Nom', e_qty:'Quantité', e_unit:'Unité', e_ray:'Rayon', e_note:'Note', e_note_ph:'marque, taille, bio…', e_price:'Prix (€)',
+  e_name:'Nom', e_qty:'Quantité', e_unit:'Unité', e_ray:'Rayon', e_note:'Note', e_note_ph:'marque, taille, bio…', e_price:'Prix total (€)',
   e_season:'Saison en Espagne (indicatif) : {m}', e_where:'Où l\'acheter', e_info:'Infos produit (Open Food Facts)', e_code:'Code-barres {c}',
   e_op:'Voir les prix communautaires', e_search:'Chercher ce produit', delete:'Supprimer', save:'Enregistrer', cancel:'Annuler', ok:'OK',
-  pieces:'pièce(s)', no_price:'Pas encore de prix connu. Il s\'enregistrera quand tu termineras tes courses.',
+  pieces:'pièce(s)', no_price:'Pas encore de prix connu. Il s\'enregistre quand tu scannes une étiquette ou un ticket.',
   th_where:'Où', th_last:'Dernier prix', th_unit:'Unité', th_place:'Lieu', th_price:'Prix',
   searching:'Recherche…', off_none:'Aucun produit trouvé.', off_pick:'Touche le bon produit pour le lier :', off_down:'Open Food Facts ne répond pas (connexion ?).',
   loading:'Chargement…', op_none:'Aucun prix communautaire en euros pour ce produit (base alimentée par des bénévoles).', op_src:'Source : Open Prices (ODbL)', op_down:'Open Prices ne répond pas.',
@@ -546,7 +657,7 @@ fr:{
   need_store:'Indique le magasin', 
   around:'Magasins autour de moi', addr_ph:'…ou une adresse, un quartier', supers:'Supermarchés', food_shops:'+ commerces de bouche', my_stores:'Mes magasins',
   n_stores:'{n} magasin(s) · {w}', around_you:'autour de toi', nearby:'À proximité', no_other:'Aucun autre magasin.',
-  stores_help:'Lance une recherche pour voir les supermarchés proches, leur distance, leurs horaires et un itinéraire. Ajoute tes habituels en favoris ⭐ : ils seront proposés quand tu termines tes courses.',
+  stores_help:'Lance une recherche pour voir les supermarchés proches, leur distance à vol d\'oiseau, leurs horaires et un itinéraire. Ajoute tes habituels en favoris ⭐ : ils seront proposés quand tu pars en courses.',
   osm:'Données magasins : © contributeurs OpenStreetMap.', route:'Itinéraire', known_prices:'{n} prix connus pour {c}', locating:'Localisation…', geo_na:'Géolocalisation indisponible',
   geo_refused:'Localisation refusée : tape une adresse', addr_nf:'Adresse introuvable', addr_err:'Recherche d\'adresse impossible', searching_st:'Recherche des magasins…', map_down:'Service de cartes indisponible, réessaie',
   p_search:'Chercher un produit', p_seen:'Prix vu', n_shops:'{n} magasins', min:'min', max:'max',
@@ -554,7 +665,7 @@ fr:{
   history:'Historique', community:'Prix communautaires', load_op:'Charger Open Prices', add_list:'Ajouter à la liste', x_added:'{x} ajouté',
   pf_t:'Noter un prix vu en rayon', pf_prod_ph:'ex. Café moulu', pf_store_ph:'ex. Mercadona', pf_price:'Prix (€)', date:'Date', pf_help:'Ex. 250 g de café à 2,10 € → prix 2,10, quantité 250, unité g : l\'appli calcule le prix au kilo.',
   pf_req:'Produit, magasin et prix requis', p_saved:'Prix enregistré',
-  t_where:'Où faire « {x} »', t_empty:'Ta liste est vide.', t_nodata:'Pas encore assez de prix. Termine 2 ou 3 courses en indiquant les prix, ou note des prix vus en rayon : je te dirai où ta liste revient le moins cher.',
+  t_where:'Où faire tes courses', t_empty:'Ta liste est vide.', t_nodata:'Pas encore assez de prix. Termine 2 ou 3 courses en indiquant les prix, ou note des prix vus en rayon : je te dirai où ta liste revient le moins cher.',
   t_best:'<b>{c}</b> semble le plus avantageux pour cette liste{d}.', t_at:' (à {d})', t_based:'Basé sur {a}/{b} articles dont tu connais le prix.',
   t_avg:'{c} : {p} en moyenne', t_equiv:'équivalent', t_comp:'({n} article(s) comparable(s))',
   t_split:'Acheter {n} article(s) chez {c} économiserait environ <b>{s}</b>. Ça vaut le détour si c\'est sur ton chemin.',
@@ -563,10 +674,10 @@ fr:{
   t_tips:'Astuces', c_units:'Unités non comparables (poids vs volume).', c_same:'Même prix : {x}', c_res:'Le format {w} est {p} % moins cher : {a} contre {b}.',
   
   m_notpl:'Aucun modèle.', m_add:'Ajouter', m_tfrom:'Depuis la liste',
-  m_settings:'Réglages', m_lang:'Langue', m_look:'Apparence', th_auto:'Auto', th_light:'Clair', th_dark:'Sombre', m_order:'Ordre des rayons', trip_locating:'Recherche du magasin…', trip_cart:'Chariot', trip_scan:'Scanner', trip_end:'Quitter', trip_ended:'Courses enregistrées · {x}', trip_nostore:'Aucun magasin trouvé à proximité : indique-le.', trip_pick:'Dans quel magasin es-tu ?', trip_empty:'Rien dans le chariot pour l\'instant.', trip_end_c:'Quitter le mode courses ? Le total et les prix sont enregistrés.', price_of:'Prix de « {x} »', last_at:'Dernier prix ici : {p} ({d})', skip:'Sans prix', add_cart:'Ajouter au chariot', scan_label:'Lire l\'étiquette', scan_reading:'Lecture de l\'étiquette…', scan_first:'Premier usage : téléchargement du module de lecture (quelques Mo)…', ocr_none:'Aucun prix lu : rapproche-toi, évite les reflets, ou saisis-le.', ocr_err:'Module de lecture indisponible (connexion ?). Saisis le prix.', ocr_pick:'Prix lus : touche le bon', unit_p:'au kg/L', code_found:'Produit : {x}', bc_price:'code-barres', bc_weighed:'Produit pesé : prix lu dans le code-barres ({p})', ocr_raw:'Voir le texte lu', ocr_der:'calculé', src_bc:'Prix lu dans le code-barres', src_lbl:'Prix lu sur l\'étiquette', src_calc:'Prix calculé', src_ok:'cohérent avec le prix au kilo', src_warn:'à vérifier : ne correspond pas au prix au kilo × poids', ocr_blank:'Aucun texte lu : rapproche-toi de l\'étiquette et évite les reflets.', ocr_photo:'Photo…', sl_t:'Scanner un produit', sl_hint:'Cadre l\'étiquette de prix (et le code-barres si tu veux), puis touche « Lire l\'étiquette ».', in_cart:'{x} au chariot · total {t}', tab_pantry:'Placard', ps_ray:'Rayon', ps_az:'A-Z', ps_exp_a:'Péremp. ↑', ps_exp_d:'Péremp. ↓', sl_lbl:'Conservation après achat', sl_unit:'jours', sl_days:'auto : {n} j', sl_none:'auto : sans date', cv_hint:'Sert à dater le produit quand il passe au placard. Laisse vide pour l\'estimation automatique, 0 = sans date.', ap_exp:'Date de péremption (facultatif)', tab_menus:'Menus', p_add_ph:'Ajouter au placard…', p_exp:'Date de péremption', p_hint:'Touche un produit consommé : il part dans la liste. Appui long pour le modifier (date, quantité).', p_empty_t:'Le placard est vide', p_empty_d:'Note ce que vous avez à la maison, avec la date de péremption si besoin.<br>Quand un produit est consommé, touche-le : il passe dans la liste.', p_soon:'À consommer vite', p_auto:'Ranger automatiquement au placard les articles pris dans la liste', p_done:'Fini : ajouter à la liste', p_moved:'{x} : consommé, ajouté à la liste', px_out:'périmé', px_today:'aujourd\'hui', px_in:'J-{n}', p_alert:'⏳ {n} produit(s) du placard à consommer vite', mn_week:'Cette semaine', mn_lunch:'Déjeuner', mn_dinner:'Dîner', mn_pers:'Personnes', mn_add_week:'Ingrédients de la semaine → liste', mn_recipes:'Recettes', mn_new:'Nouvelle recette', mn_serv:'Nombre de personnes de la recette', mn_serv_n:'{n} pers.', mn_free:'…ou un plat sans recette', mn_free_ph:'ex. Restes, Restaurant', mn_clear:'Effacer', mn_paste_d:'Tu peux coller les ingrédients d\'une recette trouvée sur internet : un ingrédient par ligne.', mn_preview_d:'Décoche ce que vous avez déjà. Les quantités sont ajustées au nombre de personnes.', mn_in_pantry:'au placard', mn_in_list:'déjà dans la liste', mn_nothing:'Aucune recette prévue', x_title:'Dépenses', x_empty:'Les dépenses se calculent à partir du mode magasin : prends tes articles avec leur prix, puis touche « Quitter ».', x_month:'Ce mois-ci', x_vs:'vs mois dernier', x_by_store:'Par magasin', x_by_ray:'Par rayon', x_p1:'Ce mois', x_p3:'3 mois', x_p12:'12 mois', x_trips:'{n} passage(s) en caisse', ph_take:'Photo', ph_change:'Changer la photo', ph_del:'Retirer', ph_err:'Photo impossible', m_stores:'Magasins autour de moi', srv_old:'Script de partage à mettre à jour', srv_old_d:'Pour partager aussi le placard, les menus, les prix, les dépenses et les photos.', srv_steps:'1. Ouvre ta feuille Google › Extensions › Apps Script.<br>2. Remplace tout le code par celui-ci et enregistre.<br>3. Déployer › Gérer les déploiements › ✎ Modifier › Version : Nouvelle version › Déployer.<br>L\'URL ne change pas : rien à faire sur les téléphones.', bc_install:'Installation du lecteur de code-barres Google… réessaie dans un instant.', a_scan_s:'Code-barres', nt_tomorrow:'À consommer demain : {x}', nt_today:'Périme aujourd\'hui : {x}', apk_t:'Appli Android', rc_hint:'Tiens le téléphone en hauteur, le ticket bien à plat dans le cadre vertical, puis touche « Prendre la photo ». Ticket long : photographie d\'abord le haut, puis « Photo suivante ».', rc_next_h:'Cadre la suite du ticket, puis « Prendre la photo ».', rc_shot:'Prendre la photo', rc_back:'Retour à la vérification', rc_nocam:'Caméra indisponible : « Prendre la photo » ouvre l\'appareil photo du téléphone.', sc_t:'Que veux-tu scanner ?', sc_lbl:'Étiquette de rayon', sc_lbl_d:'Prix et nom d\'un produit en magasin', sc_rc:'Ticket de caisse', sc_rc_d:'Tous les prix d\'un coup, après les courses', em_lbl:'Image', em_t:'Image de « {x} »', em_custom:'Choisi par toi', em_auto:'Automatique', em_more:'Autres', em_other:'Autre emoji', em_type:'Tape ou colle un emoji', em_img:'Image perso', em_img_d:'Une image trouvée ou créée sur internet (PNG, idéalement carrée et à fond transparent) : depuis la galerie, ou en collant son lien.', em_link:'Lien', em_link_err:'Image inaccessible depuis ce lien : télécharge-la puis choisis-la dans la galerie.', em_reset:'Automatique ({x})', p_exact:'Date exacte imprimée (facultatif)', p_exp_is:'Périme le {d}', p_bought_exp:'Acheté le {b} → à consommer avant le {d}', rc_n:'Nombre', rc_pack:'Contenu', rc_pantry:'Ranger les produits achetés au placard', rc_shelved:'rangés au placard', pe_t:'Modifier le prix', pe_all:'Renommer aussi les {n} autres prix de ce produit', pe_qty:'Quantité achetée (ex. 12 œufs, 500 g)', pe_unit:'Soit {x}', pe_hint:'✎ pour corriger le nom, le magasin, le prix ou la quantité.', rc_t:'Scanner un ticket de caisse', rc_short:'Ticket', rc_gal:'Galerie', rc_reading:'Lecture du ticket… (quelques secondes)', rc_none:'Aucune ligne d\'article reconnue. Essaie une photo plus nette et plus droite.', rc_review:'Vérifie le ticket', rc_review_d:'Décoche les lignes à ignorer et corrige les noms si besoin : l\'appli s\'en souviendra au prochain ticket.', rc_disc:'remise déduite', rc_inlist:'dans ta liste : sera retiré', rc_new:'non reconnu : vérifie le nom', rc_sum:'Coché : {s}', rc_total:'total du ticket : {t}', rc_gap:'écart {g}', rc_exp:'Compter dans les dépenses', rc_exp_dup:'Déjà compté dans les dépenses ce jour-là (mode magasin) : coche pour compter quand même', rc_take:'Retirer de la liste les articles achetés', rc_more:'Photo suivante', rc_save:'Enregistrer {n} prix', rc_done:'{n} prix enregistrés depuis le ticket', ls_focus:'Gros prix seul', ls_focus_h:'Place le gros prix dans le petit cadre jaune, puis touche « Lire l\'étiquette ».', e_only:'Seulement chez', e_only_ph:'n\'importe quel magasin', e_urg:'⚡ Urgent', urgent:'Urgent', lg_urg:'{w} : ⚡ {x} est urgent', pv_good:'✓ Bon prix : {p} % moins cher que d\'habitude', pv_high:'↑ {p} % plus cher que d\'habitude', pv_usual:'Prix habituel', pv_cheaper:'moins cher chez {c} ({p})', paste_t:'Coller une liste', paste_d:'Un article par ligne. Puces, emojis et titres sont ignorés.', paste_btn:'Ajouter {n} article(s)', paste_ph:'Lait\n2 kg tomates\nPain x2', m_theme:'Couleurs', pal_coral:'Corail', pal_sage:'Sauge', pal_lav:'Lavande', pal_sky:'Ciel', st_unk_s:'Inconnu', ch_t:'Le moins cher :', mg_btn:'Même produit qu\'un autre…', mg_t:'Fusionner avec…', mg_d:'Choisis le produit identique à « {x} ». Ses prix, son historique et sa place dans la liste seront réunis, et l\'appli retiendra que ce sont les mêmes.', mg_none:'Aucun produit trouvé', mg_keep:'Que garder ?', mg_pick:'Touche la version à garder pour chaque élément. Le nom écarté reste reconnu (tickets, étiquettes, saisie).', mg_name:'Nom', mg_img:'Image', mg_ray:'Rayon', mg_sl:'Conservation', mg_prices:'Prix à garder ({n})', mg_go:'Fusionner', mg_n:'{n} prix', mg_done:'« {a} » fusionné dans « {b} »', st_nowhere:'Lieu inconnu', al_dup:'Chercher les doublons dans mes prix', al_dupd:'Noms venus des tickets qui ressemblent à un de tes produits (même rayon, prix proche). Coche ceux qui sont bien le même produit ; le mot reste modifiable.', al_dupnone:'Aucun doublon probable trouvé', al_built:'Formes de tickets reconnues d\'office ({n})', al_builtd:'Abréviations courantes des tickets espagnols, reconnues sans rien faire. Pour en changer une, ajoute ta propre équivalence avec le même mot : la tienne passe avant.', al_t:'Mes équivalences', al_s:'{n} équivalence(s) · noms du ticket → mes noms', al_d:'Quand ce mot apparaît sur un ticket, une étiquette, un code-barres ou dans la barre Ajouter, l\'appli utilise ton nom (et son icône). Les anciens prix sont regroupés.', al_w:'Mot du ticket', al_n:'Mon produit', al_add:'Ajouter l\'équivalence', al_none:'Aucune équivalence pour l\'instant.', al_req:'Indique un mot (3 lettres min.) et ton produit', al_ok:'« {w} » → {n}', al_moved:'{n} prix regroupés', al_q:'Retenir ces équivalences ?', al_qd:'Tu as corrigé ces noms. Avec ce mot, l\'appli les reconnaîtra seule aux prochains tickets (mot modifiable).', al_no:'Non merci', al_yes:'Retenir', al_saved:'{n} équivalence(s) enregistrée(s)', al_from:'Créer une équivalence vers un de mes produits', st_short:'Magasins',  st_manage:'Magasins des prix', st_d:'Touche un magasin pour corriger son nom (les prix sont regroupés sous le nouveau nom) ou le supprimer.', st_n:'{n} prix', st_unk:'enseigne inconnue', st_new:'Nouveau nom', st_del:'Supprimer ses {n} prix', st_del_c:'Supprimer les {n} prix de « {x} » ?', st_done:'« {a} » → « {b} »', rc_which:'Quel magasin ?', pe_sall:'Remplacer aussi « {x} » sur les {n} autres prix', e_more:'Plus d\'options', m_adv:'Avancé', ttl_prices:'Prix et conseils', p_sort:'Tri :', bud_add:'＋ Budget', apk_s:'Télécharger la dernière version', pal_berry:'Framboise', pal_honey:'Miel', pal_teal:'Lagune', pal_ink:'Graphite', m_tools:'Outils', took:'{x} pris', a_undo:'Annuler la dernière action', trip_go:'Magasin', sh_off:'Non partagée pour l\'instant', sh_msgs:'Messages, activité, code d\'invitation', ver:'Version {v}', ver_check:'Rechercher une mise à jour', ver_ok:'Tu as la dernière version', ver_new:'Version {v} disponible', undone:'Annulé : {x}', recent:'Récemment pris ({n})', e_price_d:'Avec le magasin, le prix est gardé dans l\'historique et sert aux comparaisons.', upd:'Nouvelle version disponible', upd_btn:'Mettre à jour', c_hint:'Touche un article quand tu le prends · appui long pour le modifier',
+  m_settings:'Réglages', m_lang:'Langue', m_look:'Apparence', th_auto:'Auto', th_light:'Clair', th_dark:'Sombre', m_order:'Ordre des rayons', trip_locating:'Recherche du magasin…', trip_cart:'Chariot', trip_scan:'Scanner', trip_end:'Quitter', trip_ended:'Courses enregistrées · {x}', trip_nostore:'Aucun magasin trouvé à proximité : indique-le.', trip_pick:'Dans quel magasin es-tu ?', trip_empty:'Rien dans le chariot pour l\'instant.', trip_end_c:'Courses finies ? Le total et les prix sont enregistrés.', price_of:'Prix de « {x} »', last_at:'Dernier prix ici : {p} ({d})', skip:'Sans prix', add_cart:'Ajouter au chariot', scan_label:'Lire l\'étiquette', scan_reading:'Lecture de l\'étiquette…', scan_first:'Premier usage : téléchargement du module de lecture (quelques Mo)…', ocr_none:'Aucun prix lu : rapproche-toi, évite les reflets, ou saisis-le.', ocr_err:'Module de lecture indisponible (connexion ?). Saisis le prix.', ocr_pick:'Prix lus : touche le bon', unit_p:'au kg/L', code_found:'Produit : {x}', bc_price:'code-barres', bc_weighed:'Produit pesé : prix lu dans le code-barres ({p})', ocr_raw:'Voir le texte lu', ocr_der:'calculé', src_bc:'Prix lu dans le code-barres', src_lbl:'Prix lu sur l\'étiquette', src_calc:'Prix calculé', src_ok:'cohérent avec le prix au kilo', src_warn:'à vérifier : ne correspond pas au prix au kilo × poids', ocr_blank:'Aucun texte lu : rapproche-toi de l\'étiquette et évite les reflets.', ocr_photo:'Photo…', sl_t:'Scanner un produit', sl_hint:'Cadre l\'étiquette de prix (et le code-barres si tu veux), puis touche « Lire l\'étiquette ».', in_cart:'{x} au chariot · total {t}', tab_pantry:'Placard', ps_ray:'Rayon', ps_az:'A-Z', ps_exp_a:'Péremp. ↑', ps_exp_d:'Péremp. ↓', sl_lbl:'Conservation après achat', sl_unit:'jours', sl_days:'auto : {n} j', sl_none:'auto : sans date', cv_hint:'Sert à dater le produit quand il passe au placard. Laisse vide pour l\'estimation automatique, 0 = sans date.', ap_exp:'Date de péremption (facultatif)', tab_menus:'Menus', p_add_ph:'Ajouter au placard…', p_exp:'Date de péremption', p_hint:'Touche un produit consommé : il part dans la liste. Appui long pour le modifier (date, quantité).', pan_empty_t:'Le placard est vide', pan_empty_d:'Note ce que vous avez à la maison, avec la date de péremption si besoin.<br>Quand un produit est consommé, touche-le : il passe dans la liste.', p_soon:'À consommer vite', p_auto:'Ranger automatiquement au placard les articles pris dans la liste', p_done:'Fini : ajouter à la liste', p_moved:'{x} : consommé, ajouté à la liste', px_out:'périmé', px_today:'aujourd\'hui', px_in:'J-{n}', p_alert:'⏳ {n} produit(s) du placard à consommer vite', mn_week:'Cette semaine', mn_lunch:'Déjeuner', mn_dinner:'Dîner', mn_pers:'Personnes', mn_add_week:'Ingrédients de la semaine → liste', mn_recipes:'Recettes', mn_new:'Nouvelle recette', mn_serv:'Nombre de personnes de la recette', mn_serv_n:'{n} pers.', mn_free:'…ou un plat sans recette', mn_free_ph:'ex. Restes, Restaurant', mn_clear:'Effacer', mn_paste_d:'Tu peux coller les ingrédients d\'une recette trouvée sur internet : un ingrédient par ligne.', mn_preview_d:'Décoche ce que vous avez déjà. Les quantités sont ajustées au nombre de personnes.', mn_in_pantry:'au placard', mn_in_list:'déjà dans la liste', mn_nothing:'Aucune recette prévue', x_title:'Dépenses', x_empty:'Les dépenses se calculent à partir du mode courses : prends tes articles avec leur prix, puis touche « Fini ».', x_month:'Ce mois-ci', x_vs:'vs mois dernier', x_by_store:'Par magasin', x_by_ray:'Par rayon', x_p1:'Ce mois', x_p3:'3 mois', x_p12:'12 mois', x_trips:'{n} passage(s) en caisse', ph_take:'Photo', ph_change:'Changer la photo', ph_del:'Retirer', ph_err:'Photo impossible', m_stores:'Magasins autour de moi', srv_old:'Script de partage à mettre à jour', srv_old_d:'Pour partager aussi le placard, les menus, les prix, les dépenses et les photos.', srv_steps:'1. Ouvre ta feuille Google › Extensions › Apps Script.<br>2. Remplace tout le code par celui-ci et enregistre.<br>3. Déployer › Gérer les déploiements › ✎ Modifier › Version : Nouvelle version › Déployer.<br>L\'URL ne change pas : rien à faire sur les téléphones.', bc_install:'Installation du lecteur de code-barres Google… réessaie dans un instant.', a_scan_s:'Code-barres', nt_tomorrow:'À consommer demain : {x}', nt_today:'Périme aujourd\'hui : {x}', apk_t:'Appli Android', rc_hint:'Tiens le téléphone en hauteur, le ticket bien à plat dans le cadre vertical, puis touche « Prendre la photo ». Ticket long : photographie d\'abord le haut, puis « Photo suivante ».', rc_next_h:'Cadre la suite du ticket, puis « Prendre la photo ».', rc_shot:'Prendre la photo', rc_back:'Retour à la vérification', rc_nocam:'Caméra indisponible : « Prendre la photo » ouvre l\'appareil photo du téléphone.', sc_t:'Que veux-tu scanner ?', sc_lbl:'Étiquette de rayon', sc_lbl_d:'Prix et nom d\'un produit en magasin', sc_rc:'Ticket de caisse', sc_rc_d:'Tous les prix d\'un coup, après les courses', em_lbl:'Image', em_t:'Image de « {x} »', em_custom:'Choisi par toi', em_auto:'Automatique', em_more:'Autres', em_other:'Autre emoji', em_type:'Tape ou colle un emoji', em_img:'Image perso', em_img_d:'Une image trouvée ou créée sur internet (PNG, idéalement carrée et à fond transparent) : depuis la galerie, ou en collant son lien.', em_link:'Lien', em_link_err:'Image inaccessible depuis ce lien : télécharge-la puis choisis-la dans la galerie.', em_reset:'Automatique ({x})', p_exact:'Date exacte imprimée (facultatif)', p_exp_is:'Périme le {d}', p_bought_exp:'Acheté le {b} → à consommer avant le {d}', rc_n:'Nombre', rc_pack:'Contenu', rc_pantry:'Ranger les produits achetés au placard', rc_shelved:'rangés au placard', pe_t:'Modifier le prix', pe_all:'Renommer aussi les {n} autres prix de ce produit', pe_qty:'Quantité achetée (ex. 12 œufs, 500 g)', pe_unit:'Soit {x}', pe_hint:'✎ pour corriger le nom, le magasin, le prix ou la quantité.', rc_t:'Scanner un ticket de caisse', rc_short:'Ticket', rc_gal:'Galerie', rc_reading:'Lecture du ticket… (quelques secondes)', rc_none:'Aucune ligne d\'article reconnue. Essaie une photo plus nette et plus droite.', rc_review:'Vérifie le ticket', rc_review_d:'Décoche les lignes à ignorer et corrige les noms si besoin : l\'appli s\'en souviendra au prochain ticket.', rc_disc:'remise déduite', rc_inlist:'dans ta liste : sera retiré', rc_new:'non reconnu : vérifie le nom', rc_sum:'Coché : {s}', rc_total:'total du ticket : {t}', rc_gap:'écart {g}', rc_exp:'Compter dans les dépenses', rc_exp_dup:'Déjà compté dans les dépenses ce jour-là (mode magasin) : coche pour compter quand même', rc_take:'Retirer de la liste les articles achetés', rc_more:'Photo suivante', rc_save:'Enregistrer {n} prix', rc_done:'{n} prix enregistrés depuis le ticket', ls_focus:'Gros prix seul', ls_focus_h:'Place le gros prix dans le petit cadre jaune, puis touche « Lire l\'étiquette ».', e_only:'Seulement chez', e_only_ph:'n\'importe quel magasin', e_urg:'⚡ Urgent', urgent:'Urgent', lg_urg:'{w} : ⚡ {x} est urgent', pv_good:'✓ Bon prix : {p} % moins cher que d\'habitude', pv_high:'↑ {p} % plus cher que d\'habitude', pv_usual:'Prix habituel', pv_cheaper:'moins cher chez {c} ({p})', paste_t:'Coller une liste', paste_d:'Un article par ligne. Puces, emojis et titres sont ignorés.', paste_btn:'Ajouter {n} article(s)', paste_ph:'Lait\n2 kg tomates\nPain x2', m_theme:'Couleurs', pal_coral:'Corail', pal_sage:'Sauge', pal_lav:'Lavande', pal_sky:'Ciel', st_unk_s:'Inconnu', ch_t:'Le moins cher :', mg_btn:'Même produit qu\'un autre…', mg_t:'Fusionner avec…', mg_d:'Choisis le produit identique à « {x} ». Ses prix, son historique et sa place dans la liste seront réunis, et l\'appli retiendra que ce sont les mêmes.', mg_none:'Aucun produit trouvé', mg_keep:'Que garder ?', mg_pick:'Touche la version à garder pour chaque élément. Le nom écarté reste reconnu (tickets, étiquettes, saisie).', mg_name:'Nom', mg_img:'Image', mg_ray:'Rayon', mg_sl:'Conservation', mg_prices:'Prix à garder ({n})', mg_go:'Fusionner', mg_n:'{n} prix', mg_done:'« {a} » fusionné dans « {b} »', st_nowhere:'Lieu inconnu', al_dup:'Chercher les doublons dans mes prix', al_dupd:'Noms venus des tickets qui ressemblent à un de tes produits (même rayon, prix proche). Coche ceux qui sont bien le même produit ; le mot reste modifiable.', al_dupnone:'Aucun doublon probable trouvé', al_built:'Formes de tickets reconnues d\'office ({n})', al_builtd:'Abréviations courantes des tickets espagnols, reconnues sans rien faire. Pour en changer une, ajoute ta propre équivalence avec le même mot : la tienne passe avant.', al_t:'Mes équivalences', al_s:'{n} équivalence(s) · noms du ticket → mes noms', al_d:'Quand ce mot apparaît sur un ticket, une étiquette, un code-barres ou dans la barre Ajouter, l\'appli utilise ton nom (et son icône). Les anciens prix sont regroupés.', al_w:'Mot du ticket', al_n:'Mon produit', al_add:'Ajouter l\'équivalence', al_none:'Aucune équivalence pour l\'instant.', al_req:'Indique un mot (3 lettres min.) et ton produit', al_ok:'« {w} » → {n}', al_moved:'{n} prix regroupés', al_q:'Retenir ces équivalences ?', al_qd:'Tu as corrigé ces noms. Avec ce mot, l\'appli les reconnaîtra seule aux prochains tickets (mot modifiable).', al_no:'Non merci', al_yes:'Retenir', al_saved:'{n} équivalence(s) enregistrée(s)', al_from:'Créer une équivalence vers un de mes produits', st_short:'Magasins',  st_manage:'Magasins des prix', st_d:'Touche un magasin pour corriger son nom (les prix sont regroupés sous le nouveau nom) ou le supprimer.', st_n:'{n} prix', st_unk:'enseigne inconnue', st_new:'Nouveau nom', st_del:'Supprimer ses {n} prix', st_del_c:'Supprimer les {n} prix de « {x} » ?', st_done:'« {a} » → « {b} »', rc_which:'Quel magasin ?', pe_sall:'Remplacer aussi « {x} » sur les {n} autres prix', e_more:'Plus d\'options', m_adv:'Avancé', ttl_prices:'Prix et conseils', p_sort:'Tri :', bud_add:'＋ Budget', apk_s:'Télécharger la dernière version', pal_berry:'Framboise', pal_honey:'Miel', pal_teal:'Lagune', pal_ink:'Graphite', m_tools:'Outils', took:'{x} pris', a_undo:'Annuler la dernière action', trip_go:'J\'y vais', sh_off:'Non partagée pour l\'instant', sh_msgs:'Messages, activité, code d\'invitation', ver:'Version {v}', ver_check:'Rechercher une mise à jour', ver_ok:'Tu as la dernière version', ver_new:'Version {v} prête', undone:'Annulé : {x}', recent:'Récemment pris ({n})', e_price_d:'Avec le magasin, le prix est gardé dans l\'historique et sert aux comparaisons.', upd:'Nouvelle version disponible', upd_btn:'Redémarrer', c_hint:'Touche un article quand tu le prends · appui long pour le modifier',
   
   m_sync:'Partage en direct', m_sync_ph:'URL du script de partage (Apps Script)', m_me:'Ton prénom (visible par l\'autre téléphone)',
-  m_data:'Données', m_stats:'{p} prix · {h} courses · {c} produits connus. Tout reste sur ton téléphone.', m_exp:'Exporter', m_imp:'Importer', m_clear:'Effacer l\'historique des prix',
+  m_data:'Données', m_stats:'{p} prix · {h} courses · {c} produits connus. Tout reste sur ton téléphone.', m_exp:'Sauvegarder', m_imp:'Restaurer', m_clear:'Effacer l\'historique des prix',
   m_install:'Installer l\'appli', m_credits:'Magasins © OpenStreetMap · Produits Open Food Facts · Prix Open Prices (ODbL)',
   empty_list:'La liste est vide', imported:'Données importées', bad_file:'Fichier invalide',
   confirm_clear:'Effacer tous les prix et l\'historique des courses ?', cleared:'Historique effacé',
@@ -577,14 +688,15 @@ fr:{
   sh_t:'Partage en direct', sh_intro:'Partage cette liste avec un autre téléphone : chaque ajout, chaque article coché apparaît chez l\'autre en quelques secondes, et vous pouvez vous envoyer des messages.',
   sh_setup:'Mise en place (une seule fois)', sh_steps:'1. Crée une feuille Google Sheets.<br>2. Extensions › Apps Script : colle le script ci-dessous.<br>3. Déployer › Nouveau déploiement › Application Web — Exécuter en tant que : moi ; Accès : tout le monde.<br>4. Colle l\'URL obtenue ici. L\'autre téléphone la recevra avec l\'invitation.',
   sh_show_gs:'Afficher le script', sh_need_url:'Colle d\'abord l\'URL du script', sh_need_me:'Indique ton prénom',
-  sh_create:'Partager « {x} »', sh_code:'Code de partage', sh_invite:'Inviter par WhatsApp', sh_invite_msg:'🛒 Rejoins ma liste de courses « {x} » sur Cabas :\n{l}\n(code {c})',
+  sh_create:'Partager « {x} »', sh_code:'Code de partage', sh_invite:'Inviter par WhatsApp', sh_invite_msg:'🛒 Notre liste de courses en direct (Cabas)\n{l}\n\nFR : ouvre ce lien, écris ton prénom, touche « Rejoindre ». Avec l\'appli Android : Plus › Partage en direct, puis colle ce message.\nES: abre este enlace, escribe tu nombre y toca «Unirse». Con la app Android: Más › Compartir en directo y pega este mensaje.\n(code / código: {c})',
   sh_members:'Avec : {x}', sh_alone:'Personne n\'a encore rejoint la liste.', sh_stop:'Arrêter le partage sur ce téléphone', sh_stop_c:'Arrêter le partage ? La liste reste sur ce téléphone mais ne se synchronise plus.',
-  sh_join:'Rejoindre une liste', sh_join_ph:'Code ou lien d\'invitation', sh_join_btn:'Rejoindre', sh_join_t:'Rejoindre la liste {c}', sh_nf:'Liste introuvable : vérifie le code',
+  sh_join:'Rejoindre une liste', sh_join_ph:'Code ou lien d\'invitation', sh_join_btn:'Rejoindre', sh_join_t:'Rejoindre la liste partagée', sh_nf:'Liste introuvable : vérifie le code',
   sh_err:'Partage impossible : vérifie l\'URL du script', sh_joined:'Liste « {x} » rejointe', sh_created:'Liste partagée', sh_activity:'Activité', sh_msg_ph:'Écrire un message…', 
   sh_bar_wait:'Partagée · en attente de l\'autre téléphone', sh_note:'Les messages arrivent quand l\'appli est ouverte (pas de notification appli fermée).',
   q1:'Je pars faire les courses 🛒', q2:'Courses faites ✓', q3:'Il manque quelque chose ?', q4:'Je suis au magasin',
   lg_add:'{w} a ajouté {x}', lg_chk:'{w} a pris {x}', lg_done:'{w} a terminé les courses ({x})', lg_join:'{w} a rejoint la liste', lg_msg:'{w} : {x}',
-  lg_adds:'{w} : +{n} article(s)', lg_chks:'{w} a pris {n} article(s)', someone:'Quelqu\'un'
+  lg_adds:'{w} : +{n} article(s)', lg_chks:'{w} a pris {n} article(s)', someone:'Quelqu\'un',
+  sy_ok:'Partage à jour', sy_off:'Hors ligne', sy_pend:'{n} à envoyer', sy_nf:'Partage en erreur', sh_already:'Tu partages déjà cette liste', sh_net:'Pas de réseau : rien n\'a été changé, réessaie', sh_need_link:'Colle le lien d\'invitation complet', sh_join_d:'Vous verrez la même liste, en direct, sur les deux téléphones.', sh_join_add:'Vous verrez la même liste, en direct. Les articles déjà notés ici y seront ajoutés.', sh_join_sw:'Attention : ce téléphone partage déjà une autre liste. Si tu continues, il la quitte et rejoint celle-ci avec ses articles.', sh_join_apk:'Tu as l\'appli Android Cabas ? Ouvre-la, puis Plus › Partage en direct, et colle ce lien.', bk_t:'Sauvegarder', bk_d:'Ce texte contient ta liste, tes prix et tes réglages (sans les photos). Copie-le et garde-le dans une note privée : il donne aussi accès à la liste partagée.', bk_copy:'Copier la sauvegarde', bk_ok:'Sauvegarde copiée', bk_file:'Télécharger un fichier', rs_t:'Restaurer', rs_d:'Colle ici le texte de ta sauvegarde. Il remplace ce qui est sur ce téléphone.', rs_file:'Choisir un fichier', rs_go:'Restaurer', rs_c:'Remplacer les données de ce téléphone par cette sauvegarde ({a} articles, {p} prix) ?', m_stats_sh:'{p} prix · {h} courses · {c} produits connus. Enregistrés sur ton téléphone et dans ta feuille Google partagée.', ver_net:'Pas de connexion : réessaie plus tard', upd_wait:'Téléchargement…', ls_price:'Prix d\'un paquet (€)', ls_cont:'Contenu', ls_n:'Nombre', trip_choose:'Choisir le magasin', till_n:'{n} article(s)', till_miss:'{n} sans prix', trip_fin:'Fini', c_noprice:'sans prix', put_back:'{x} : reposé, de retour dans la liste', sc_bc:'Code-barres', sc_bc_d:'Ajouter un produit à la liste', left_n:'Reste {n}', taken_n:'{n} pris', about:'environ {x}', all_t:'Tout est pris', all_d:'Vérifie le total en bas, puis touche « Fini ».', sugg:'Suggestions'
 },
 es:{
   tab_list:'Lista', tab_stores:'Tiendas', tab_prices:'Precios', tab_tips:'Consejos', tab_more:'Más',
@@ -594,10 +706,10 @@ es:{
   hide:'Ocultar', show:'Mostrar', 
   qty_upd:'{x}: cantidad actualizada', deleted:'{x} eliminado', undo:'Deshacer',
   bought_every:'Comprado cada {n} días aprox.', mem_full:'Memoria llena: exporta y borra el historial',
-  e_name:'Nombre', e_qty:'Cantidad', e_unit:'Unidad', e_ray:'Sección', e_note:'Nota', e_note_ph:'marca, tamaño, ecológico…', e_price:'Precio (€)',
+  e_name:'Nombre', e_qty:'Cantidad', e_unit:'Unidad', e_ray:'Sección', e_note:'Nota', e_note_ph:'marca, tamaño, ecológico…', e_price:'Precio total (€)',
   e_season:'Temporada en España (orientativo): {m}', e_where:'Dónde comprarlo', e_info:'Información (Open Food Facts)', e_code:'Código de barras {c}',
   e_op:'Ver precios de la comunidad', e_search:'Buscar este producto', delete:'Eliminar', save:'Guardar', cancel:'Cancelar', ok:'OK',
-  pieces:'unidad(es)', no_price:'Aún no hay precio. Se guardará cuando termines la compra.',
+  pieces:'unidad(es)', no_price:'Aún no hay precio. Se guarda al escanear una etiqueta o un tique.',
   th_where:'Dónde', th_last:'Último precio', th_unit:'Unidad', th_place:'Lugar', th_price:'Precio',
   searching:'Buscando…', off_none:'No se encontró ningún producto.', off_pick:'Toca el producto correcto para vincularlo:', off_down:'Open Food Facts no responde (¿conexión?).',
   loading:'Cargando…', op_none:'No hay precios de la comunidad en euros para este producto (base alimentada por voluntarios).', op_src:'Fuente: Open Prices (ODbL)', op_down:'Open Prices no responde.',
@@ -610,7 +722,7 @@ es:{
   need_store:'Indica la tienda', 
   around:'Tiendas cerca de mí', addr_ph:'…o una dirección, un barrio', supers:'Supermercados', food_shops:'+ comercios de alimentación', my_stores:'Mis tiendas',
   n_stores:'{n} tienda(s) · {w}', around_you:'cerca de ti', nearby:'Cerca', no_other:'Ninguna otra tienda.',
-  stores_help:'Busca para ver los supermercados cercanos, la distancia, el horario y cómo llegar. Marca tus habituales como favoritas ⭐: se propondrán al terminar la compra.',
+  stores_help:'Busca para ver los supermercados cercanos, la distancia en línea recta, el horario y cómo llegar. Marca tus habituales como favoritas ⭐: se propondrán cuando vayas a comprar.',
   osm:'Datos de tiendas: © colaboradores de OpenStreetMap.', route:'Cómo llegar', known_prices:'{n} precios conocidos en {c}', locating:'Localizando…', geo_na:'Geolocalización no disponible',
   geo_refused:'Ubicación denegada: escribe una dirección', addr_nf:'Dirección no encontrada', addr_err:'No se pudo buscar la dirección', searching_st:'Buscando tiendas…', map_down:'Servicio de mapas no disponible, inténtalo de nuevo',
   p_search:'Buscar un producto', p_seen:'Precio visto', n_shops:'{n} tiendas', min:'mín', max:'máx',
@@ -618,7 +730,7 @@ es:{
   history:'Historial', community:'Precios de la comunidad', load_op:'Cargar Open Prices', add_list:'Añadir a la lista', x_added:'{x} añadido',
   pf_t:'Apuntar un precio visto en tienda', pf_prod_ph:'ej. Café molido', pf_store_ph:'ej. Mercadona', pf_price:'Precio (€)', date:'Fecha', pf_help:'Ej. 250 g de café a 2,10 € → precio 2,10, cantidad 250, unidad g: la app calcula el precio por kilo.',
   pf_req:'Producto, tienda y precio obligatorios', p_saved:'Precio guardado',
-  t_where:'Dónde hacer «{x}»', t_empty:'Tu lista está vacía.', t_nodata:'Aún no hay suficientes precios. Termina 2 o 3 compras indicando los precios, o apunta precios vistos en tienda: te diré dónde te sale más barata la lista.',
+  t_where:'Dónde hacer la compra', t_empty:'Tu lista está vacía.', t_nodata:'Aún no hay suficientes precios. Termina 2 o 3 compras indicando los precios, o apunta precios vistos en tienda: te diré dónde te sale más barata la lista.',
   t_best:'<b>{c}</b> parece la opción más barata para esta lista{d}.', t_at:' (a {d})', t_based:'Basado en {a}/{b} productos con precio conocido.',
   t_avg:'{c}: {p} de media', t_equiv:'igual', t_comp:'({n} producto(s) comparable(s))',
   t_split:'Comprar {n} producto(s) en {c} ahorraría unos <b>{s}</b>. Merece la pena si te pilla de camino.',
@@ -627,10 +739,10 @@ es:{
   t_tips:'Trucos', c_units:'Unidades no comparables (peso vs volumen).', c_same:'Mismo precio: {x}', c_res:'El formato {w} es un {p} % más barato: {a} frente a {b}.',
   
   m_notpl:'Ninguna plantilla.', m_add:'Añadir', m_tfrom:'Desde la lista',
-  m_settings:'Ajustes', m_lang:'Idioma', m_look:'Apariencia', th_auto:'Auto', th_light:'Claro', th_dark:'Oscuro', m_order:'Orden de las secciones', trip_locating:'Buscando la tienda…', trip_cart:'Carro', trip_scan:'Escanear', trip_end:'Salir', trip_ended:'Compra guardada · {x}', trip_nostore:'No hay tiendas cerca: indícala.', trip_pick:'¿En qué tienda estás?', trip_empty:'Aún no hay nada en el carro.', trip_end_c:'¿Salir del modo compra? El total y los precios se guardan.', price_of:'Precio de «{x}»', last_at:'Último precio aquí: {p} ({d})', skip:'Sin precio', add_cart:'Añadir al carro', scan_label:'Leer la etiqueta', scan_reading:'Leyendo la etiqueta…', scan_first:'Primera vez: descargando el módulo de lectura (unos MB)…', ocr_none:'No se ha leído ningún precio: acércate, evita reflejos o escríbelo.', ocr_err:'Módulo de lectura no disponible (¿conexión?). Escribe el precio.', ocr_pick:'Precios leídos: toca el correcto', unit_p:'por kg/L', code_found:'Producto: {x}', bc_price:'código de barras', bc_weighed:'Producto pesado: precio leído en el código de barras ({p})', ocr_raw:'Ver el texto leído', ocr_der:'calculado', src_bc:'Precio leído en el código de barras', src_lbl:'Precio leído en la etiqueta', src_calc:'Precio calculado', src_ok:'coherente con el precio por kilo', src_warn:'a comprobar: no coincide con precio por kilo × peso', ocr_blank:'No se ha leído ningún texto: acércate a la etiqueta y evita reflejos.', ocr_photo:'Foto…', sl_t:'Escanear un producto', sl_hint:'Encuadra la etiqueta del precio (y el código de barras si quieres) y toca «Leer la etiqueta».', in_cart:'{x} al carro · total {t}', tab_pantry:'Despensa', ps_ray:'Sección', ps_az:'A-Z', ps_exp_a:'Caduc. ↑', ps_exp_d:'Caduc. ↓', sl_lbl:'Conservación tras la compra', sl_unit:'días', sl_days:'auto: {n} d', sl_none:'auto: sin fecha', cv_hint:'Sirve para fechar el producto cuando pasa a la despensa. Déjalo vacío para la estimación automática, 0 = sin fecha.', ap_exp:'Fecha de caducidad (opcional)', tab_menus:'Menús', p_add_ph:'Añadir a la despensa…', p_exp:'Fecha de caducidad', p_hint:'Toca un producto consumido: pasa a la lista. Mantén pulsado para editarlo (fecha, cantidad).', p_empty_t:'La despensa está vacía', p_empty_d:'Apunta lo que tenéis en casa, con la fecha de caducidad si hace falta.<br>Cuando se acabe un producto, tócalo: pasa a la lista.', p_soon:'Consumir pronto', p_auto:'Guardar en la despensa los productos cogidos de la lista', p_done:'Se acabó: añadir a la lista', p_moved:'{x}: se acabó, añadido a la lista', px_out:'caducado', px_today:'hoy', px_in:'{n} d', p_alert:'⏳ {n} producto(s) de la despensa para consumir pronto', mn_week:'Esta semana', mn_lunch:'Comida', mn_dinner:'Cena', mn_pers:'Personas', mn_add_week:'Ingredientes de la semana → lista', mn_recipes:'Recetas', mn_new:'Nueva receta', mn_serv:'Número de personas de la receta', mn_serv_n:'{n} pers.', mn_free:'…o un plato sin receta', mn_free_ph:'ej. Sobras, Restaurante', mn_clear:'Borrar', mn_paste_d:'Puedes pegar los ingredientes de una receta de internet: un ingrediente por línea.', mn_preview_d:'Desmarca lo que ya tenéis. Las cantidades se ajustan al número de personas.', mn_in_pantry:'en la despensa', mn_in_list:'ya en la lista', mn_nothing:'No hay recetas previstas', x_title:'Gastos', x_empty:'Los gastos se calculan con el modo compra: coge los productos con su precio y toca «Salir».', x_month:'Este mes', x_vs:'vs mes pasado', x_by_store:'Por tienda', x_by_ray:'Por sección', x_p1:'Este mes', x_p3:'3 meses', x_p12:'12 meses', x_trips:'{n} compra(s)', ph_take:'Foto', ph_change:'Cambiar la foto', ph_del:'Quitar', ph_err:'No se pudo hacer la foto', m_stores:'Tiendas cerca de mí', srv_old:'Hay que actualizar el script', srv_old_d:'Para compartir también despensa, menús, precios, gastos y fotos.', srv_steps:'1. Abre tu hoja de Google › Extensiones › Apps Script.<br>2. Sustituye todo el código por este y guarda.<br>3. Implementar › Gestionar implementaciones › ✎ Editar › Versión: Nueva versión › Implementar.<br>La URL no cambia: nada que hacer en los móviles.', bc_install:'Instalando el lector de códigos de Google… inténtalo de nuevo en un momento.', a_scan_s:'Código de barras', nt_tomorrow:'Consumir mañana: {x}', nt_today:'Caduca hoy: {x}', apk_t:'App Android', rc_hint:'Sujeta el móvil en vertical, con el tique plano dentro del marco vertical, y toca «Hacer la foto». Tique largo: primero la parte de arriba y luego «Siguiente foto».', rc_next_h:'Encuadra el resto del tique y toca «Hacer la foto».', rc_shot:'Hacer la foto', rc_back:'Volver a la revisión', rc_nocam:'Cámara no disponible: «Hacer la foto» abre la cámara del móvil.', sc_t:'¿Qué quieres escanear?', sc_lbl:'Etiqueta de estantería', sc_lbl_d:'Precio y nombre de un producto en la tienda', sc_rc:'Tique de compra', sc_rc_d:'Todos los precios a la vez, después de la compra', em_lbl:'Imagen', em_t:'Imagen de «{x}»', em_custom:'Elegido por ti', em_auto:'Automático', em_more:'Otros', em_other:'Otro emoji', em_type:'Escribe o pega un emoji', em_img:'Imagen propia', em_img_d:'Una imagen encontrada o creada en internet (PNG, mejor cuadrada y con fondo transparente): desde la galería o pegando su enlace.', em_link:'Enlace', em_link_err:'No se puede abrir la imagen desde este enlace: descárgala y elígela en la galería.', em_reset:'Automático ({x})', p_exact:'Fecha exacta impresa (opcional)', p_exp_is:'Caduca el {d}', p_bought_exp:'Comprado el {b} → consumir antes del {d}', rc_n:'Número', rc_pack:'Contenido', rc_pantry:'Guardar los productos comprados en la despensa', rc_shelved:'guardados en la despensa', pe_t:'Editar el precio', pe_all:'Renombrar también los otros {n} precios de este producto', pe_qty:'Cantidad comprada (ej. 12 huevos, 500 g)', pe_unit:'O sea {x}', pe_hint:'✎ para corregir el nombre, la tienda, el precio o la cantidad.', rc_t:'Escanear un tique de compra', rc_short:'Tique', rc_gal:'Galería', rc_reading:'Leyendo el tique… (unos segundos)', rc_none:'No se ha reconocido ningún producto. Prueba con una foto más nítida y recta.', rc_review:'Revisa el tique', rc_review_d:'Desmarca las líneas que no quieras y corrige los nombres si hace falta: la app lo recordará en el próximo tique.', rc_disc:'descuento aplicado', rc_inlist:'en tu lista: se quitará', rc_new:'no reconocido: revisa el nombre', rc_sum:'Marcado: {s}', rc_total:'total del tique: {t}', rc_gap:'diferencia {g}', rc_exp:'Contar en los gastos', rc_exp_dup:'Ya contado en los gastos ese día (modo compra): marca para contarlo igualmente', rc_take:'Quitar de la lista los productos comprados', rc_more:'Siguiente foto', rc_save:'Guardar {n} precios', rc_done:'{n} precios guardados desde el tique', ls_focus:'Solo el precio grande', ls_focus_h:'Pon el precio grande en el marco amarillo pequeño y toca «Leer la etiqueta».', e_only:'Solo en', e_only_ph:'cualquier tienda', e_urg:'⚡ Urgente', urgent:'Urgente', lg_urg:'{w}: ⚡ {x} es urgente', pv_good:'✓ Buen precio: un {p} % más barato de lo habitual', pv_high:'↑ un {p} % más caro de lo habitual', pv_usual:'Precio habitual', pv_cheaper:'más barato en {c} ({p})', paste_t:'Pegar una lista', paste_d:'Un producto por línea. Se ignoran viñetas, emojis y títulos.', paste_btn:'Añadir {n} producto(s)', paste_ph:'Leche\n2 kg tomates\nPan x2', m_theme:'Colores', pal_coral:'Coral', pal_sage:'Salvia', pal_lav:'Lavanda', pal_sky:'Cielo', st_unk_s:'Desconocido', ch_t:'Lo más barato:', mg_btn:'Mismo producto que otro…', mg_t:'Fusionar con…', mg_d:'Elige el producto idéntico a «{x}». Se juntarán sus precios, su historial y su sitio en la lista, y la app recordará que son el mismo.', mg_none:'No se ha encontrado ningún producto', mg_keep:'¿Qué conservar?', mg_pick:'Toca la versión que quieres conservar para cada elemento. El nombre descartado sigue reconocido (tiques, etiquetas, escritura).', mg_name:'Nombre', mg_img:'Imagen', mg_ray:'Sección', mg_sl:'Conservación', mg_prices:'Precios a conservar ({n})', mg_go:'Fusionar', mg_n:'{n} precios', mg_done:'«{a}» fusionado en «{b}»', st_nowhere:'Lugar desconocido', al_dup:'Buscar duplicados en mis precios', al_dupd:'Nombres de tiques que se parecen a uno de tus productos (misma sección, precio parecido). Marca los que sí son el mismo producto; la palabra se puede cambiar.', al_dupnone:'No se han encontrado duplicados probables', al_built:'Formas de tique reconocidas de serie ({n})', al_builtd:'Abreviaturas habituales de los tiques españoles, reconocidas sin hacer nada. Para cambiar una, añade tu propia equivalencia con la misma palabra: la tuya va primero.', al_t:'Mis equivalencias', al_s:'{n} equivalencia(s) · nombres del tique → mis nombres', al_d:'Cuando esta palabra aparece en un tique, una etiqueta, un código de barras o en la barra Añadir, la app usa tu nombre (y su icono). Los precios antiguos se agrupan.', al_w:'Palabra del tique', al_n:'Mi producto', al_add:'Añadir la equivalencia', al_none:'Todavía no hay equivalencias.', al_req:'Indica una palabra (mín. 3 letras) y tu producto', al_ok:'«{w}» → {n}', al_moved:'{n} precios agrupados', al_q:'¿Recordar estas equivalencias?', al_qd:'Has corregido estos nombres. Con esta palabra, la app los reconocerá sola en los próximos tiques (palabra modificable).', al_no:'No, gracias', al_yes:'Recordar', al_saved:'{n} equivalencia(s) guardada(s)', al_from:'Crear una equivalencia hacia uno de mis productos', st_short:'Tiendas',  st_manage:'Tiendas de los precios', st_d:'Toca una tienda para corregir su nombre (los precios se agrupan con el nuevo nombre) o eliminarla.', st_n:'{n} precios', st_unk:'cadena desconocida', st_new:'Nuevo nombre', st_del:'Eliminar sus {n} precios', st_del_c:'¿Eliminar los {n} precios de «{x}»?', st_done:'«{a}» → «{b}»', rc_which:'¿Qué tienda?', pe_sall:'Cambiar también «{x}» en los otros {n} precios', e_more:'Más opciones', m_adv:'Avanzado', ttl_prices:'Precios y consejos', p_sort:'Orden:', bud_add:'＋ Presupuesto', apk_s:'Descargar la última versión', pal_berry:'Frambuesa', pal_honey:'Miel', pal_teal:'Laguna', pal_ink:'Grafito', m_tools:'Herramientas', took:'{x} cogido', a_undo:'Deshacer la última acción', trip_go:'Tienda', sh_off:'Aún no compartida', sh_msgs:'Mensajes, actividad, código de invitación', ver:'Versión {v}', ver_check:'Buscar actualización', ver_ok:'Tienes la última versión', ver_new:'Versión {v} disponible', undone:'Deshecho: {x}', recent:'Cogidos recientemente ({n})', e_price_d:'Con la tienda, el precio se guarda en el historial y sirve para comparar.', upd:'Nueva versión disponible', upd_btn:'Actualizar', c_hint:'Toca un producto cuando lo cojas · mantén pulsado para editarlo',
+  m_settings:'Ajustes', m_lang:'Idioma', m_look:'Apariencia', th_auto:'Auto', th_light:'Claro', th_dark:'Oscuro', m_order:'Orden de las secciones', trip_locating:'Buscando la tienda…', trip_cart:'Carro', trip_scan:'Escanear', trip_end:'Salir', trip_ended:'Compra guardada · {x}', trip_nostore:'No hay tiendas cerca: indícala.', trip_pick:'¿En qué tienda estás?', trip_empty:'Aún no hay nada en el carro.', trip_end_c:'¿Has terminado la compra? El total y los precios se guardan.', price_of:'Precio de «{x}»', last_at:'Último precio aquí: {p} ({d})', skip:'Sin precio', add_cart:'Añadir al carro', scan_label:'Leer la etiqueta', scan_reading:'Leyendo la etiqueta…', scan_first:'Primera vez: descargando el módulo de lectura (unos MB)…', ocr_none:'No se ha leído ningún precio: acércate, evita reflejos o escríbelo.', ocr_err:'Módulo de lectura no disponible (¿conexión?). Escribe el precio.', ocr_pick:'Precios leídos: toca el correcto', unit_p:'por kg/L', code_found:'Producto: {x}', bc_price:'código de barras', bc_weighed:'Producto pesado: precio leído en el código de barras ({p})', ocr_raw:'Ver el texto leído', ocr_der:'calculado', src_bc:'Precio leído en el código de barras', src_lbl:'Precio leído en la etiqueta', src_calc:'Precio calculado', src_ok:'coherente con el precio por kilo', src_warn:'a comprobar: no coincide con precio por kilo × peso', ocr_blank:'No se ha leído ningún texto: acércate a la etiqueta y evita reflejos.', ocr_photo:'Foto…', sl_t:'Escanear un producto', sl_hint:'Encuadra la etiqueta del precio (y el código de barras si quieres) y toca «Leer la etiqueta».', in_cart:'{x} al carro · total {t}', tab_pantry:'Despensa', ps_ray:'Sección', ps_az:'A-Z', ps_exp_a:'Caduc. ↑', ps_exp_d:'Caduc. ↓', sl_lbl:'Conservación tras la compra', sl_unit:'días', sl_days:'auto: {n} d', sl_none:'auto: sin fecha', cv_hint:'Sirve para fechar el producto cuando pasa a la despensa. Déjalo vacío para la estimación automática, 0 = sin fecha.', ap_exp:'Fecha de caducidad (opcional)', tab_menus:'Menús', p_add_ph:'Añadir a la despensa…', p_exp:'Fecha de caducidad', p_hint:'Toca un producto consumido: pasa a la lista. Mantén pulsado para editarlo (fecha, cantidad).', pan_empty_t:'La despensa está vacía', pan_empty_d:'Apunta lo que tenéis en casa, con la fecha de caducidad si hace falta.<br>Cuando se acabe un producto, tócalo: pasa a la lista.', p_soon:'Consumir pronto', p_auto:'Guardar en la despensa los productos cogidos de la lista', p_done:'Se acabó: añadir a la lista', p_moved:'{x}: se acabó, añadido a la lista', px_out:'caducado', px_today:'hoy', px_in:'{n} d', p_alert:'⏳ {n} producto(s) de la despensa para consumir pronto', mn_week:'Esta semana', mn_lunch:'Comida', mn_dinner:'Cena', mn_pers:'Personas', mn_add_week:'Ingredientes de la semana → lista', mn_recipes:'Recetas', mn_new:'Nueva receta', mn_serv:'Número de personas de la receta', mn_serv_n:'{n} pers.', mn_free:'…o un plato sin receta', mn_free_ph:'ej. Sobras, Restaurante', mn_clear:'Borrar', mn_paste_d:'Puedes pegar los ingredientes de una receta de internet: un ingrediente por línea.', mn_preview_d:'Desmarca lo que ya tenéis. Las cantidades se ajustan al número de personas.', mn_in_pantry:'en la despensa', mn_in_list:'ya en la lista', mn_nothing:'No hay recetas previstas', x_title:'Gastos', x_empty:'Los gastos se calculan con el modo compra: coge los productos con su precio y toca «Listo».', x_month:'Este mes', x_vs:'vs mes pasado', x_by_store:'Por tienda', x_by_ray:'Por sección', x_p1:'Este mes', x_p3:'3 meses', x_p12:'12 meses', x_trips:'{n} compra(s)', ph_take:'Foto', ph_change:'Cambiar la foto', ph_del:'Quitar', ph_err:'No se pudo hacer la foto', m_stores:'Tiendas cerca de mí', srv_old:'Hay que actualizar el script', srv_old_d:'Para compartir también despensa, menús, precios, gastos y fotos.', srv_steps:'1. Abre tu hoja de Google › Extensiones › Apps Script.<br>2. Sustituye todo el código por este y guarda.<br>3. Implementar › Gestionar implementaciones › ✎ Editar › Versión: Nueva versión › Implementar.<br>La URL no cambia: nada que hacer en los móviles.', bc_install:'Instalando el lector de códigos de Google… inténtalo de nuevo en un momento.', a_scan_s:'Código de barras', nt_tomorrow:'Consumir mañana: {x}', nt_today:'Caduca hoy: {x}', apk_t:'App Android', rc_hint:'Sujeta el móvil en vertical, con el tique plano dentro del marco vertical, y toca «Hacer la foto». Tique largo: primero la parte de arriba y luego «Siguiente foto».', rc_next_h:'Encuadra el resto del tique y toca «Hacer la foto».', rc_shot:'Hacer la foto', rc_back:'Volver a la revisión', rc_nocam:'Cámara no disponible: «Hacer la foto» abre la cámara del móvil.', sc_t:'¿Qué quieres escanear?', sc_lbl:'Etiqueta de estantería', sc_lbl_d:'Precio y nombre de un producto en la tienda', sc_rc:'Tique de compra', sc_rc_d:'Todos los precios a la vez, después de la compra', em_lbl:'Imagen', em_t:'Imagen de «{x}»', em_custom:'Elegido por ti', em_auto:'Automático', em_more:'Otros', em_other:'Otro emoji', em_type:'Escribe o pega un emoji', em_img:'Imagen propia', em_img_d:'Una imagen encontrada o creada en internet (PNG, mejor cuadrada y con fondo transparente): desde la galería o pegando su enlace.', em_link:'Enlace', em_link_err:'No se puede abrir la imagen desde este enlace: descárgala y elígela en la galería.', em_reset:'Automático ({x})', p_exact:'Fecha exacta impresa (opcional)', p_exp_is:'Caduca el {d}', p_bought_exp:'Comprado el {b} → consumir antes del {d}', rc_n:'Número', rc_pack:'Contenido', rc_pantry:'Guardar los productos comprados en la despensa', rc_shelved:'guardados en la despensa', pe_t:'Editar el precio', pe_all:'Renombrar también los otros {n} precios de este producto', pe_qty:'Cantidad comprada (ej. 12 huevos, 500 g)', pe_unit:'O sea {x}', pe_hint:'✎ para corregir el nombre, la tienda, el precio o la cantidad.', rc_t:'Escanear un tique de compra', rc_short:'Tique', rc_gal:'Galería', rc_reading:'Leyendo el tique… (unos segundos)', rc_none:'No se ha reconocido ningún producto. Prueba con una foto más nítida y recta.', rc_review:'Revisa el tique', rc_review_d:'Desmarca las líneas que no quieras y corrige los nombres si hace falta: la app lo recordará en el próximo tique.', rc_disc:'descuento aplicado', rc_inlist:'en tu lista: se quitará', rc_new:'no reconocido: revisa el nombre', rc_sum:'Marcado: {s}', rc_total:'total del tique: {t}', rc_gap:'diferencia {g}', rc_exp:'Contar en los gastos', rc_exp_dup:'Ya contado en los gastos ese día (modo compra): marca para contarlo igualmente', rc_take:'Quitar de la lista los productos comprados', rc_more:'Siguiente foto', rc_save:'Guardar {n} precios', rc_done:'{n} precios guardados desde el tique', ls_focus:'Solo el precio grande', ls_focus_h:'Pon el precio grande en el marco amarillo pequeño y toca «Leer la etiqueta».', e_only:'Solo en', e_only_ph:'cualquier tienda', e_urg:'⚡ Urgente', urgent:'Urgente', lg_urg:'{w}: ⚡ {x} es urgente', pv_good:'✓ Buen precio: un {p} % más barato de lo habitual', pv_high:'↑ un {p} % más caro de lo habitual', pv_usual:'Precio habitual', pv_cheaper:'más barato en {c} ({p})', paste_t:'Pegar una lista', paste_d:'Un producto por línea. Se ignoran viñetas, emojis y títulos.', paste_btn:'Añadir {n} producto(s)', paste_ph:'Leche\n2 kg tomates\nPan x2', m_theme:'Colores', pal_coral:'Coral', pal_sage:'Salvia', pal_lav:'Lavanda', pal_sky:'Cielo', st_unk_s:'Desconocido', ch_t:'Lo más barato:', mg_btn:'Mismo producto que otro…', mg_t:'Fusionar con…', mg_d:'Elige el producto idéntico a «{x}». Se juntarán sus precios, su historial y su sitio en la lista, y la app recordará que son el mismo.', mg_none:'No se ha encontrado ningún producto', mg_keep:'¿Qué conservar?', mg_pick:'Toca la versión que quieres conservar para cada elemento. El nombre descartado sigue reconocido (tiques, etiquetas, escritura).', mg_name:'Nombre', mg_img:'Imagen', mg_ray:'Sección', mg_sl:'Conservación', mg_prices:'Precios a conservar ({n})', mg_go:'Fusionar', mg_n:'{n} precios', mg_done:'«{a}» fusionado en «{b}»', st_nowhere:'Lugar desconocido', al_dup:'Buscar duplicados en mis precios', al_dupd:'Nombres de tiques que se parecen a uno de tus productos (misma sección, precio parecido). Marca los que sí son el mismo producto; la palabra se puede cambiar.', al_dupnone:'No se han encontrado duplicados probables', al_built:'Formas de tique reconocidas de serie ({n})', al_builtd:'Abreviaturas habituales de los tiques españoles, reconocidas sin hacer nada. Para cambiar una, añade tu propia equivalencia con la misma palabra: la tuya va primero.', al_t:'Mis equivalencias', al_s:'{n} equivalencia(s) · nombres del tique → mis nombres', al_d:'Cuando esta palabra aparece en un tique, una etiqueta, un código de barras o en la barra Añadir, la app usa tu nombre (y su icono). Los precios antiguos se agrupan.', al_w:'Palabra del tique', al_n:'Mi producto', al_add:'Añadir la equivalencia', al_none:'Todavía no hay equivalencias.', al_req:'Indica una palabra (mín. 3 letras) y tu producto', al_ok:'«{w}» → {n}', al_moved:'{n} precios agrupados', al_q:'¿Recordar estas equivalencias?', al_qd:'Has corregido estos nombres. Con esta palabra, la app los reconocerá sola en los próximos tiques (palabra modificable).', al_no:'No, gracias', al_yes:'Recordar', al_saved:'{n} equivalencia(s) guardada(s)', al_from:'Crear una equivalencia hacia uno de mis productos', st_short:'Tiendas',  st_manage:'Tiendas de los precios', st_d:'Toca una tienda para corregir su nombre (los precios se agrupan con el nuevo nombre) o eliminarla.', st_n:'{n} precios', st_unk:'cadena desconocida', st_new:'Nuevo nombre', st_del:'Eliminar sus {n} precios', st_del_c:'¿Eliminar los {n} precios de «{x}»?', st_done:'«{a}» → «{b}»', rc_which:'¿Qué tienda?', pe_sall:'Cambiar también «{x}» en los otros {n} precios', e_more:'Más opciones', m_adv:'Avanzado', ttl_prices:'Precios y consejos', p_sort:'Orden:', bud_add:'＋ Presupuesto', apk_s:'Descargar la última versión', pal_berry:'Frambuesa', pal_honey:'Miel', pal_teal:'Laguna', pal_ink:'Grafito', m_tools:'Herramientas', took:'Cogido: {x}', a_undo:'Deshacer la última acción', trip_go:'Voy', sh_off:'Aún no compartida', sh_msgs:'Mensajes, actividad, código de invitación', ver:'Versión {v}', ver_check:'Buscar actualización', ver_ok:'Tienes la última versión', ver_new:'Versión {v} lista', undone:'Deshecho: {x}', recent:'Cogidos recientemente ({n})', e_price_d:'Con la tienda, el precio se guarda en el historial y sirve para comparar.', upd:'Nueva versión disponible', upd_btn:'Reiniciar', c_hint:'Toca un producto cuando lo cojas · mantén pulsado para editarlo',
   
   m_sync:'Compartir en directo', m_sync_ph:'URL del script para compartir (Apps Script)', m_me:'Tu nombre (visible en el otro móvil)',
-  m_data:'Datos', m_stats:'{p} precios · {h} compras · {c} productos conocidos. Todo se queda en tu móvil.', m_exp:'Exportar', m_imp:'Importar', m_clear:'Borrar el historial de precios',
+  m_data:'Datos', m_stats:'{p} precios · {h} compras · {c} productos conocidos. Todo se queda en tu móvil.', m_exp:'Guardar copia', m_imp:'Restaurar', m_clear:'Borrar el historial de precios',
   m_install:'Instalar la app', m_credits:'Tiendas © OpenStreetMap · Productos Open Food Facts · Precios Open Prices (ODbL)',
   empty_list:'La lista está vacía', imported:'Datos importados', bad_file:'Archivo no válido',
   confirm_clear:'¿Borrar todos los precios y el historial de compras?', cleared:'Historial borrado',
@@ -640,14 +752,15 @@ es:{
   sh_t:'Compartir en directo', sh_intro:'Comparte esta lista con otro móvil: cada producto añadido o marcado aparece en el otro en pocos segundos, y podéis enviaros mensajes.',
   sh_setup:'Configuración (una sola vez)', sh_steps:'1. Crea una hoja de Google Sheets.<br>2. Extensiones › Apps Script: pega el script de abajo.<br>3. Implementar › Nueva implementación › Aplicación web — Ejecutar como: yo; Acceso: cualquier usuario.<br>4. Pega aquí la URL obtenida. El otro móvil la recibirá con la invitación.',
   sh_show_gs:'Mostrar el script', sh_need_url:'Pega primero la URL del script', sh_need_me:'Indica tu nombre',
-  sh_create:'Compartir «{x}»', sh_code:'Código para compartir', sh_invite:'Invitar por WhatsApp', sh_invite_msg:'🛒 Únete a mi lista de la compra «{x}» en Cabas:\n{l}\n(código {c})',
+  sh_create:'Compartir «{x}»', sh_code:'Código para compartir', sh_invite:'Invitar por WhatsApp', sh_invite_msg:'🛒 Nuestra lista de la compra en directo (Cabas)\n{l}\n\nES: abre este enlace, escribe tu nombre y toca «Unirse». Con la app Android: Más › Compartir en directo y pega este mensaje.\nFR : ouvre ce lien, écris ton prénom, touche « Rejoindre ». Avec l\'appli Android : Plus › Partage en direct, puis colle ce message.\n(código / code: {c})',
   sh_members:'Con: {x}', sh_alone:'Nadie se ha unido todavía.', sh_stop:'Dejar de compartir en este móvil', sh_stop_c:'¿Dejar de compartir? La lista se queda en este móvil pero ya no se sincroniza.',
-  sh_join:'Unirse a una lista', sh_join_ph:'Código o enlace de invitación', sh_join_btn:'Unirse', sh_join_t:'Unirse a la lista {c}', sh_nf:'Lista no encontrada: revisa el código',
+  sh_join:'Unirse a una lista', sh_join_ph:'Código o enlace de invitación', sh_join_btn:'Unirse', sh_join_t:'Unirse a la lista compartida', sh_nf:'Lista no encontrada: revisa el código',
   sh_err:'No se pudo compartir: revisa la URL del script', sh_joined:'Te has unido a «{x}»', sh_created:'Lista compartida', sh_activity:'Actividad', sh_msg_ph:'Escribe un mensaje…', 
   sh_bar_wait:'Compartida · esperando al otro móvil', sh_note:'Los mensajes llegan cuando la app está abierta (sin notificación con la app cerrada).',
   q1:'Me voy a hacer la compra 🛒', q2:'Compra hecha ✓', q3:'¿Falta algo?', q4:'Estoy en la tienda',
   lg_add:'{w} ha añadido {x}', lg_chk:'{w} ha cogido {x}', lg_done:'{w} ha terminado la compra ({x})', lg_join:'{w} se ha unido a la lista', lg_msg:'{w}: {x}',
-  lg_adds:'{w}: +{n} producto(s)', lg_chks:'{w} ha cogido {n} producto(s)', someone:'Alguien'
+  lg_adds:'{w}: +{n} producto(s)', lg_chks:'{w} ha cogido {n} producto(s)', someone:'Alguien',
+  sy_ok:'Lista al día', sy_off:'Sin conexión', sy_pend:'{n} por enviar', sy_nf:'Error al compartir', sh_already:'Ya compartes esta lista', sh_net:'Sin red: no se ha cambiado nada, inténtalo de nuevo', sh_need_link:'Pega el enlace de invitación completo', sh_join_d:'Veréis la misma lista, en directo, en los dos móviles.', sh_join_add:'Veréis la misma lista, en directo. Se añadirán los productos que ya tienes aquí.', sh_join_sw:'Atención: este móvil ya comparte otra lista. Si continúas, la dejará y se unirá a esta con sus productos.', sh_join_apk:'¿Tienes la app Android Cabas? Ábrela, ve a Más › Compartir en directo y pega este enlace.', bk_t:'Guardar una copia', bk_d:'Este texto contiene tu lista, tus precios y tus ajustes (sin las fotos). Cópialo y guárdalo en una nota privada: también da acceso a la lista compartida.', bk_copy:'Copiar la copia de seguridad', bk_ok:'Copia de seguridad copiada', bk_file:'Descargar un archivo', rs_t:'Restaurar', rs_d:'Pega aquí el texto de tu copia. Sustituye lo que hay en este móvil.', rs_file:'Elegir un archivo', rs_go:'Restaurar', rs_c:'¿Sustituir los datos de este móvil por esta copia ({a} productos, {p} precios)?', m_stats_sh:'{p} precios · {h} compras · {c} productos conocidos. Guardados en tu móvil y en vuestra hoja de Google compartida.', ver_net:'Sin conexión: inténtalo más tarde', upd_wait:'Descargando…', ls_price:'Precio de un paquete (€)', ls_cont:'Contenido', ls_n:'Número', trip_choose:'Elegir la tienda', till_n:'{n} producto(s)', till_miss:'{n} sin precio', trip_fin:'Listo', c_noprice:'sin precio', put_back:'{x}: devuelto a la lista', sc_bc:'Código de barras', sc_bc_d:'Añadir un producto a la lista', left_n:'Quedan {n}', taken_n:'{n} en el carro', about:'unos {x}', all_t:'Ya lo tienes todo', all_d:'Comprueba el total abajo y toca «Listo».', sugg:'Sugerencias'
 }};
 let LANG = 'fr', LOC = 'fr-FR';
 function t(k, v){ let s = T[LANG][k] ?? T.fr[k] ?? k; if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; }
@@ -750,6 +863,14 @@ const SEED_RAW = {
   ani:"Croquettes chat/Pienso para gatos|Croquettes chien/Pienso para perros|Pâtée chat/Comida húmeda para gatos|Litière/Arena para gatos"
 };
 
+/* Mots courants sans précision (ajoutés après coup) : le nom tapé reste tel quel dans sa langue */
+const SEED_GEN = {
+  fl:"Poivrons/Pimientos|Petits pois/Guisantes|Légumes/Verduras|Fruits/Fruta", cre:"Yaourt/Yogur|Fromage/Queso",
+  via:"Poulet/Pollo|Poisson/Pescado|Viande/Carne", tra:"Jambon/Jamón", sal:"Thon/Atún|Huile/Aceite", suc:"Café/Café|Chocolat/Chocolate",
+  boi:"Vin/Vino|Jus/Zumo"
+};
+/* Autres formes du même mot */
+const SEED_ALT = {'Yogures':'Yaourt', 'Frutas':'Fruits', 'Jamones':'Jambon'};
 /* Saisonnalité indicative en Espagne : [fr, es, mois] — clés fr et es reconnues */
 const SEASON = [
   ['Fraises','Fresas',[2,3,4,5,6]],['Oranges','Naranjas',[11,12,1,2,3,4,5]],['Mandarines','Mandarinas',[10,11,12,1,2]],['Clémentines','Clementinas',[10,11,12,1,2]],
@@ -781,10 +902,14 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function norm(s){ return String(s||'').toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/['’\-]/g,' ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); }
-const keyOf = name => norm(name).split(' ').map(w => w.length > 3 && /[sx]$/.test(w) ? w.slice(0,-1) : w).join(' ');
+/* « Pâté / Paté » et « Pâtes » se confondent sans accents */
+const keyOf = name => /^p[aâ]t[ée]́?s?$/i.test(String(name || '').trim()) && /[é́]/i.test(name) ? 'pate de campagne' : norm(name).split(' ').map(w => w.length > 3 && /[sx]$/.test(w) ? w.slice(0,-1) : w).join(' ');
 const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 const eur = n => n == null || isNaN(n) ? '' : n.toLocaleString(LOC, {style:'currency', currency:'EUR'});
-const num = v => { const n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; };
+const num = v => { let s = String(v ?? '').replace(/[^\d.,-]/g, ''); if (/\.\d{3},\d/.test(s)) s = s.replace(/\./g, ''); const n = parseFloat(s.replace(',', '.')); return isNaN(n) ? null : n; };
+const r2 = n => Math.round(n * 100) / 100;
+/* Prix tel qu'affiché dans un champ : virgule décimale */
+const pIn = n => n == null ? '' : n.toFixed(2).replace('.', ',');
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 /* Requête réseau avec délai maximal : une connexion bloquée ne fige plus le partage */
 const fetchT = (url, opt = {}, ms = 30000) => { const c = new AbortController(), tm = setTimeout(() => c.abort(), ms); return fetch(url, {...opt, signal:c.signal}).finally(() => clearTimeout(tm)); };
@@ -801,6 +926,12 @@ for (const r in SEED_RAW) SEED_RAW[r].split('|').forEach(p => {
   const [fr, es] = p.split('/'); const e = {k: keyOf(fr), fr, es, r, nf: keyOf(fr), ne: keyOf(es)};
   SEED.push(e); if (!SEEDK[e.nf]) SEEDK[e.nf] = e; if (!SEEDK[e.ne]) SEEDK[e.ne] = e; SEEDX[norm(fr)] = SEEDX[norm(fr)] || e; SEEDX[norm(es)] = SEEDX[norm(es)] || e;
 });
+for (const r in SEED_GEN) SEED_GEN[r].split('|').forEach(p => {
+  const [fr, es] = p.split('/'); const e = {k:keyOf(fr), fr, es, r, nf:keyOf(fr), ne:keyOf(es), gen:1};
+  if (SEEDK[e.nf]) return;
+  SEED.push(e); SEEDK[e.nf] = e; if (!SEEDK[e.ne]) SEEDK[e.ne] = e; SEEDX[norm(fr)] = SEEDX[norm(fr)] || e; SEEDX[norm(es)] = SEEDX[norm(es)] || e;
+});
+for (const a in SEED_ALT) SEEDK[keyOf(a)] = SEEDK[keyOf(a)] || SEEDK[keyOf(SEED_ALT[a])];
 const SEASONN = [];
 SEASON.forEach(([fr, es, m]) => { const v = {fr, es, m}; SEASONN.push({k:keyOf(fr), v}, {k:keyOf(es), v}); });
 SEASON_EXCL.forEach(x => SEASONN.push({k:keyOf(x), v:null}));
@@ -850,7 +981,13 @@ function shelfDays(it){
 
 /* Identité produit commune FR/ES : « Lait » et « Leche » = même produit */
 const canonK = name => { const k = keyOf(name); return SEEDK[k] ? SEEDK[k].k : k; };
-const trName = name => { const s = SEEDK[keyOf(name)]; return s ? s[LANG] : name; };
+const trName = name => { const k = keyOf(name), s = SEEDK[k]; return !s ? name : s.gen && k === s[LANG === 'es' ? 'ne' : 'nf'] ? name : s[LANG]; };
+/* Anciennes clés (avant l'ajout d'un mot au catalogue) → clé commune FR/ES */
+const reK = k => SEEDK[k] && SEEDK[k].k !== k ? SEEDK[k].k : k;
+/* Recettes livrées avec l'appli */
+const REC_ES = {'Petit-déjeuner':'Desayuno', 'Spaghetti carbonara (4 pers.)':'Espaguetis a la carbonara (4 pers.)'};
+const trRec = n => LANG === 'es' ? (REC_ES[n] || n) : n;
+const trLine = l => { const p = parseInput(l), q = qtyLabel(p); return (q ? q.replace('×', '') + ' ' : '') + trName(p.name); };
 const dn = it => trName(it.name);
 
 /* ================= État ================= */
@@ -865,7 +1002,7 @@ function defaults(){
       {id:uid(), name:'Petit-déjeuner', items:['Lait','Pain de mie','Beurre','Confiture','Café moulu','Jus d\'orange']},
       {id:uid(), name:'Spaghetti carbonara (4 pers.)', items:['500 g spaghetti','200 g lardons','4 œufs','100 g parmesan','Poivre']}
     ],
-    settings:{theme:'auto', radius:2000, food:false, storeMode:false, lang:(navigator.language || 'fr').startsWith('es') ? 'es' : 'fr', sync:'', me:'', autoPantry:true, pSort:'ray'}
+    settings:{theme:'dark', radius:2000, food:false, storeMode:false, lang:(navigator.language || 'fr').startsWith('es') ? 'es' : 'fr', sync:'', me:'', autoPantry:true, pSort:'ray'}
   };
 }
 function load(){
@@ -901,6 +1038,19 @@ let S = load();
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
 })();
 S.lists.forEach(l => { l.items = l.items.filter(i => !i.checked); });
+/* v3 : clés communes FR/ES pour les mots ajoutés, prix rattachés à leur quantité */
+(function mig3(){
+  if (S.mig3) return; S.mig3 = 1;
+  const fk = o => { if (!o || !o.k) return; const nm = o.n || o.name; o.k = o.k === 'pate de campagne' && nm ? canonK(nm) : reK(o.k); };
+  S.prices.forEach(fk); (S.recent || []).forEach(fk); S.history.forEach(h => (h.items || []).forEach(fk));
+  if (S.trip) (S.trip.lines || []).forEach(fk);
+  S.lists.forEach(l => { l.items.forEach(i => { if (i.price != null && i.pq == null) i.pq = i.qty || 1; }); (l.pantry || []).forEach(fk); });
+  for (const k of Object.keys(S.catalog)){ const n = k === 'pate de campagne' ? canonK(S.catalog[k].name || k) : reK(k); if (n === k) continue;
+    const c = S.catalog[k], d = S.catalog[n]; delete S.catalog[k];
+    if (!d) S.catalog[n] = c; else { d.b = (d.b || 0) + (c.b || 0); d.n = (d.n || 0) + (c.n || 0); for (const f in c) if (d[f] == null || d[f] === '') d[f] = c[f]; } }
+  if (S.settings.theme === 'auto') S.settings.theme = 'dark';
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
+})();
 function setLang(l){ LANG = l === 'es' ? 'es' : 'fr'; LOC = LANG === 'es' ? 'es-ES' : 'fr-FR'; document.documentElement.lang = LANG; }
 setLang(S.settings.lang);
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){ toast(t('mem_full')); } if (typeof scheduleExpiry === 'function') scheduleExpiry(); if (typeof queueData === 'function' && curList().shared) queueData(); }
@@ -942,8 +1092,27 @@ function seasonOf(name){
 }
 function inSeason(name){ const s = seasonOf(name); return s ? s.m.includes(new Date().getMonth() + 1) : null; }
 
+/* « deux litres de lait », « medio kilo de », « una docena de » → « 2 l lait », « 0,5 kg », « 12 » */
+const UNIT_W = [[/^(kg|kilogrammes?|kilogramos?|kilos?)$/, 'kg'], [/^(g|grammes?|gramos?|grs?)$/, 'g'], [/^(ml|millilitres?|mililitros?)$/, 'ml'], [/^(cl|centilitres?|centilitros?)$/, 'cl'], [/^(l|litres?|litros?)$/, 'l']];
+const NUM_W = {
+  fr:{un:1, une:1, deux:2, trois:3, quatre:4, cinq:5, six:6, sept:7, huit:8, neuf:9, dix:10, douze:12},
+  es:{un:1, una:1, uno:1, dos:2, tres:3, cuatro:4, cinco:5, seis:6, siete:7, ocho:8, nueve:9, diez:10, doce:12}
+};
+function wordsToNum(txt){
+  const w = txt.replace(/^(?:une?\s+)?(?:demi|demie|medio|media)[\s-]+(?=kilo|litr|gram|douz|docen)/i, '0,5 ').split(' '); if (w.length < 2) return txt;
+  const N = NUM_W[LANG], unitOf = x => { const u = UNIT_W.find(([re]) => re.test(norm(x || ''))); return u ? u[1] : null; };
+  let q = null;
+  if (w[0] === '1/2') q = .5; else if (/^\d+([.,]\d+)?$/.test(w[0])) q = num(w[0]); else if (norm(w[0]) in N) q = N[norm(w[0])];
+  if (q == null) return txt;
+  const nx = w[1], rest = w.slice(2).join(' ').replace(/^(de\s+|d['’]\s*)/i, '');
+  if (/^(douzaines?|docenas?)$/i.test(nx || '') && rest) return `${Math.round(q * 12)} ${rest}`;
+  const u = unitOf(nx);
+  if (u && rest) return `${String(q).replace('.', ',')} ${u} ${rest}`;
+  /* « un », « medio » seuls ne donnent pas une quantité */
+  return q >= 2 && !/^\d/.test(w[0]) && !/^quarts?$/i.test(nx) ? `${q} ${w.slice(1).join(' ')}` : txt;
+}
 function parseInput(txt){
-  txt = txt.trim().replace(/\s+/g, ' ');
+  txt = wordsToNum(txt.trim().replace(/\s+/g, ' '));
   let qty = null, unit = '', name = txt, m;
   if ((m = txt.match(/^(\d+(?:[.,]\d+)?)\s*(kg|g|gr|l|cl|ml|x)?\.?\s+(?:de\s+|d['’]\s*)?(.+)$/i))){ qty = num(m[1]); unit = (m[2] || '').toLowerCase(); name = m[3]; }
   else if ((m = txt.match(/^(.+?)\s*(?:x|×)\s*(\d+)$/i))){ name = m[1]; qty = num(m[2]); }
@@ -962,22 +1131,26 @@ function toBase(qty, unit){
 const unitPrice = (p, qty, unit) => { const b = toBase(qty, unit); return {up: p / b.v, uu: b.u}; };
 S.lists.forEach(l => l.items.forEach(i => { if (i.price != null){ const c = S.catalog[canonK(i.name)]; if (!c || c.lp == null){ const {up, uu} = unitPrice(i.price, i.qty, i.unit); const cc = S.catalog[canonK(i.name)] || (S.catalog[canonK(i.name)] = {name:i.name, rayon:null, n:0, b:0}); Object.assign(cc, {lp:i.price, lup:up, lu:uu}); } } }));
 const fmtUnit = (up, uu) => up == null ? '' : eur(up) + (uu === 'pce' ? (LANG === 'es' ? '/ud' : '/pce') : '/' + uu);
-const qtyLabel = it => it.qty ? (it.unit ? `${String(it.qty).replace('.', ',')} ${it.unit}` : `×${String(it.qty).replace('.', ',')}`) : '';
+const qtyLabel = it => it.qty ? (it.unit ? `${String(it.qty).replace('.', ',')} ${it.unit === 'l' ? 'L' : it.unit}` : `×${String(it.qty).replace('.', ',')}`) : '';
 
 function recordsOf(k){ return S.prices.filter(r => r.k === k).sort((a, b) => b.d.localeCompare(a.d)); }
 function lastPrice(k, chain){ return recordsOf(k).find(r => !chain || r.c === chain) || null; }
+/* Prix connu pour un paquet (500 g, 1 L…) et quantité en nombre : prix × nombre. Au poids (vrac), on ne sait pas. */
+const looseKg = (r, rayon) => r.u === 'kg' && ['fl', 'via', 'tra'].includes(rayon);
 function suggestPrice(it, chain){
   const b = toBase(it.qty, it.unit);
   const r = lastPrice(it.k, chain);
   if (!r){
     const c = !chain && S.catalog[it.k];
     if (!c || c.lp == null) return null;
-    return c.lu === b.u ? c.lup * b.v : c.lp;
+    return c.lu === b.u ? c.lup * b.v : b.u === 'pce' && !(c.lu === 'kg' && ['fl', 'via', 'tra'].includes(it.rayon)) ? c.lp * b.v : c.lp;
   }
-  return r.uu === b.u ? r.up * b.v : r.p;
+  return r.uu === b.u ? r.up * b.v : b.u === 'pce' && !looseKg(r, it.rayon) ? r.p * b.v : r.p;
 }
+/* Prix noté sur l'article : valable pour la quantité « pq » du moment, il suit les changements de quantité */
+const itemPrice = it => it.price == null ? null : r2(it.price * (it.pq != null ? (it.qty || 1) / it.pq : 1));
 function estPrice(it){
-  if (it.price != null) return {v: it.price, est:false};
+  if (it.price != null) return {v: itemPrice(it), est:false};
   const v = suggestPrice(it); return v == null ? null : {v, est:true};
 }
 function learn(name, patch){
@@ -989,7 +1162,75 @@ function learn(name, patch){
 }
 
 /* --- Modifications suivies (pour le partage en direct) --- */
-function touch(L, it){ it.u = Date.now(); it.by = S.dev; if (L.shared){ it.dirty = it.u; queueSync(); } }
+/* Chaque champ garde sa date (f) ; la quantité = valeur posée (q0) + les « + / − » de chaque téléphone (qd).
+   La fusion se fait sur les téléphones : le script Google n'a pas à changer. */
+const SNAP = new WeakMap(), NOSYNC = new Set(['id', 'u', 'by', 'dirty', 'f', 'fv', 'q0', 'qd', 'qty', 'ts', 'checked', 'k', 'del']);
+const fieldsOf = it => Object.keys(it).filter(k => k[0] !== '_' && !NOSYNC.has(k));
+const snapOf = it => { const o = {qty:it.qty ?? null}; fieldsOf(it).forEach(k => o[k] = JSON.stringify(it[k] ?? null)); return o; };
+const snap = it => { SNAP.set(it, snapOf(it)); return it; };
+function effQty(it){
+  const t0 = (it.f && it.f.qty) || 0, ds = Object.values(it.qd || {}).filter(d => d.t === t0 && d.d);
+  if (!ds.length) return it.q0 ?? null;
+  const st = STEP[it.unit || ''] || 1; let v = (it.q0 ?? (it.unit ? st : 1)) + ds.reduce((a, d) => a + d.d, 0);
+  v = Math.max(st, Math.round(v * 1000) / 1000);
+  return !it.unit && v === 1 ? null : v;
+}
+const sameV = (a, b) => { const e = v => v === undefined || v === 'null' || v === '""' || v === 'false' ? '' : v; return e(a) === e(b); };
+function track(it, dq){
+  const old = SNAP.get(it), now = Math.max(Date.now(), (it.u || 0) + 1);
+  if (!old){ it.f = {qty:now}; it.q0 = it.qty ?? null; it.qd = {}; }
+  else {
+    if (!it.f || it.fv !== it.u){ it.f = {qty:it.u || 0}; it.q0 = old.qty; it.qd = {}; }
+    const cur = snapOf(it);
+    new Set([...Object.keys(cur), ...Object.keys(old)]).forEach(k => { if (k !== 'qty' && !sameV(old[k], cur[k])) it.f[k] = now; });
+    if (dq){ const t0 = it.f.qty || 0, d = it.qd[S.dev]; it.qd[S.dev] = {t:t0, d:Math.round(((d && d.t === t0 ? d.d : 0) + dq) * 1000) / 1000, u:now}; }
+    else if ((it.qty ?? null) !== old.qty){ it.f.qty = now; it.q0 = it.qty ?? null; it.qd = {}; }
+  }
+  it.u = now; it.fv = now; it.by = S.dev; snap(it);
+}
+/* Fusionne la version reçue (s) dans la mienne (li). Rend true si l'affichage change. */
+function mergeItem(li, s){
+  const isNew = x => x.f && x.fv === x.u;
+  if (!isNew(s) || !isNew(li)){ /* téléphone resté sur l'ancienne version : la plus récente l'emporte en entier */
+    if (li.dirty || (s.u || 0) <= (li.u || 0)) return false;
+    ['f', 'fv', 'q0', 'qd'].forEach(k => { delete li[k]; }); Object.assign(li, s); li.k = canonK(li.name); snap(li); return true;
+  }
+  let ch = false, mine = false;
+  new Set([...fieldsOf(li), ...fieldsOf(s)]).forEach(k => {
+    const a = li.f[k] || 0, b = s.f[k] || 0;
+    if (b > a){ if (JSON.stringify(li[k] ?? null) !== JSON.stringify(s[k] ?? null)) ch = true; if (k in s) li[k] = s[k]; else delete li[k]; li.f[k] = b; }
+    else if (a > b) mine = true;
+  });
+  const a = li.f.qty || 0, b = s.f.qty || 0;
+  if (b > a){ li.f.qty = b; li.q0 = s.q0 ?? null; } else if (a > b) mine = true;
+  li.qd = li.qd || {}; const sq = s.qd || {};
+  new Set([...Object.keys(li.qd), ...Object.keys(sq)]).forEach(d => { const x = li.qd[d]?.u || 0, y = sq[d]?.u || 0; if (y > x) li.qd[d] = sq[d]; else if (x > y) mine = true; });
+  const q = effQty(li); if (q !== (li.qty ?? null)){ li.qty = q; ch = true; }
+  li.k = canonK(li.name);
+  if (mine){ li.u = Math.max(Date.now(), (s.u || 0) + 1, li.u || 0); li.fv = li.u; li.by = S.dev; li.dirty = li.u; queueSync(); }
+  else { li.u = li.fv = s.u; li.by = s.by; }
+  snap(li); return ch;
+}
+/* Même produit ajouté des deux côtés : les deux téléphones gardent la même ligne (la plus ancienne) */
+function dedupe(L){
+  let ch = false; const byK = new Map();
+  [...L.items].sort((a, b) => (a.ts || 0) - (b.ts || 0) || (a.id < b.id ? -1 : 1)).forEach(it => {
+    const w = byK.get(it.k); if (!w){ byK.set(it.k, it); return; }
+    if ((w.unit || '') === (it.unit || '') && (it.qty || 1) > (w.qty || 1)) w.qty = it.qty;
+    ['note', 'st', 'price', 'pq', 'code', 'brand', 'ns'].forEach(f => { if ((w[f] == null || w[f] === '') && it[f] != null && it[f] !== '') w[f] = it[f]; });
+    if (it.urg) w.urg = true;
+    const s0 = SNAP.get(w), s1 = snapOf(w); if (!s0 || JSON.stringify(s0) !== JSON.stringify(s1)) touch(L, w);
+    removeItem(L, it); ch = true;
+  });
+  return ch;
+}
+function dedupePantry(L){
+  let ch = false; const by = new Map();
+  [...L.pantry].sort((a, b) => a.id < b.id ? -1 : 1).forEach(p => { if (!p.src) return; if (!by.has(p.src)){ by.set(p.src, p); return; } premove(p); ch = true; });
+  return ch;
+}
+function touch(L, it, dq){ track(it, dq); if (L.shared){ it.dirty = it.u; queueSync(); } }
+S.lists.forEach(l => [...l.items, ...(l.pantry || [])].forEach(snap));
 function removeItem(L, it){
   const i = L.items.indexOf(it); if (i >= 0) L.items.splice(i, 1);
   if (L.shared){ L.gone.push({id:it.id, u:Date.now(), del:true, dirty:1}); if (L.gone.length > 300) L.gone.splice(0, L.gone.length - 300); queueSync(); }
@@ -1212,9 +1453,10 @@ function addItem(text, extra = {}){
   const k = canonK(p.name);
   const ex = L.items.find(i => i.k === k && !i.checked);
   if (ex){
-    if (!ex.unit && !p.unit) ex.qty = (ex.qty || 1) + (p.qty || 1);
+    let dq = 0;
+    if (!ex.unit && !p.unit){ dq = p.qty || 1; ex.qty = (ex.qty || 1) + dq; }
     else if (p.qty) { ex.qty = p.qty; ex.unit = p.unit; }
-    touch(L, ex); save(); renderList(); toast(t('qty_upd', {x: dn(ex)}));
+    touch(L, ex, dq); save(); renderList(); toast(t('qty_upd', {x: dn(ex)}));
     return ex;
   }
   const cat = S.catalog[k];
@@ -1286,12 +1528,12 @@ let showRecent = false;
 /* Article pris : il quitte la liste, l'achat est noté en arrière-plan */
 function toPantry(it){
   const n = shelfDays(it), d = today();
-  const p = addPantry('', {name:it.name, qty:it.qty, unit:it.unit, rayon:it.rayon, exp: n != null ? addDays(d, n) : '', est: n != null, bought:d});
+  const p = addPantry('', {name:it.name, qty:it.qty, unit:it.unit, rayon:it.rayon, exp: n != null ? addDays(d, n) : '', est: n != null, bought:d, src:it.id});
   if (p) it._pid = p.id;
   return p;
 }
 function takeItem(L, it){
-  const idx = L.items.indexOf(it);
+  const idx = L.items.indexOf(it), lnB = S.trip ? JSON.stringify(S.trip.lines.find(l => l.k === it.k) || null) : 'null';
   removeItem(L, it); logEv(L, 'chk', it.name);
   const d = today();
   let hst = S.history.find(x => x.auto && x.d === d && (x.dev || S.dev) === S.dev);
@@ -1303,6 +1545,7 @@ function takeItem(L, it){
   const pBefore = new Set(pantry().map(x => x.id));
   const pAdded = S.settings.autoPantry ? toPantry(it) : null;
   const pNew = pAdded && !pBefore.has(pAdded.id);
+  it._pnew = pNew ? pAdded.id : null;
   save(); renderList();
   if (!L.items.length) confetti();
   const t0 = Date.now();
@@ -1313,8 +1556,8 @@ function takeItem(L, it){
     S.recent = S.recent.filter(r => r.k !== it.k);
     if (pNew && pantry().includes(pAdded)) premove(pAdded);
     if (S.trip){
-      const ln = S.trip.lines.find(l => l.k === it.k && l.t >= t0);
-      if (ln){ S.trip.lines = S.trip.lines.filter(l => l !== ln); if (ln.p != null && !ln.est) dropPrices(r => !(r.k === ln.k && r.c === S.trip.chain && r.d === today() && r.p === ln.p)); }
+      const ln = S.trip.lines.find(l => l.k === it.k && l.t >= t0), b = JSON.parse(lnB);
+      if (ln){ S.trip.lines = b ? S.trip.lines.map(l => l === ln ? b : l) : S.trip.lines.filter(l => l !== ln); if (ln.p != null && !ln.est) dropPrices(r => !(r.k === ln.k && r.c === S.trip.chain && r.d === today() && r.p === ln.p)); }
     }
     if (sheetOpen) closeSheet();
     touch(L, it); save(); renderList();
@@ -1347,18 +1590,22 @@ function bestStore(it){
   const lbl = uu === b.u && it.qty ? eur(best.up * b.v) : uu === 'pce' ? eur(best.up) : fmtUnit(best.up, uu);
   return {c:best.c, v:best.up * (uu === b.u ? b.v : 1), lbl, n:arr.length, cmp:arr.length >= 2 && !same};
 }
-let cheapF = '';
+let cheapF = '', qOpen = '', qTimer = null;
 function carnetRow(it){
-  const e = estPrice(it);
+  const e = estPrice(it), tr = S.trip;
   const s = it.rayon === 'fl' ? inSeason(it.name) : null;
-  const tr = S.trip && S.trip.chain;
-  const other = tr && it.st && !sameChain(it.st, S.trip.chain), here = tr && it.st && !other;
+  const other = tr && tr.chain && it.st && !sameChain(it.st, tr.chain), here = tr && tr.chain && it.st && !other;
   const em = photoOf(it.name) ? `<span class="em ph" data-a="photo">${iconHtml(it.name, it.rayon)}</span>` : `<span class="em">${iconHtml(it.name, it.rayon)}</span>`;
-  const q = it.qty ? qtyLabel(it) : '×1';
-  const bs = !it.st ? bestStore(it) : null;
-  const sub = [q ? `<span class="sq">${esc(q)}</span>` : '', e && !bs ? `<span class="pz">${t('st_unk_s')} ${eur(e.v)}</span>` : '', it.note ? `<span class="nt">${esc(it.note)}</span>` : ''].filter(Boolean).join('');
-  const cst = [it.st ? `<span class="stt">${esc(it.st)}</span>` : '', bs ? `<span data-a="bst" class="bst${bs.cmp ? '' : ' one'}${S.trip && S.trip.chain && sameChain(bs.c, S.trip.chain) || (cheapF && bs.cmp && bs.c === cheapF) ? ' here' : ''}">${bs.cmp ? '💡 ' : ''}${esc(bs.c || t('st_unk_s'))} ${bs.lbl}</span>` : ''].filter(Boolean).join('');
-  return `<button class="citem${it.urg ? ' urg' : ''}${other ? ' other' : ''}${here ? ' here' : ''}${it.id === freshId && !calm() ? ' fresh' : ''}" data-id="${it.id}" data-a="take">${em}<span class="cbd"><span class="ctop"><span class="nm">${esc(dn(it))}</span>${/^[a-e]$/.test(it.ns || '') ? `<i class="ns ns-${it.ns}" title="Nutri-Score ${it.ns.toUpperCase()}">${it.ns}</i>` : ''}${it.urg ? '<span class="zap">⚡</span>' : ''}</span>${sub || s === true ? `<span class="csub">${s === true ? '<span class="tg">🍃</span>' : ''}${sub}</span>` : ''}${cst ? `<span class="cst">${cst}</span>` : ''}</span><span class="stp"><i data-a="minus">−</i><i data-a="plus">+</i></span></button>`;
+  const q = it.qty ? qtyLabel(it) : '×1', bs = !it.st && it.price == null && !tr ? bestStore(it) : null;
+  const sub = [tr ? `<span class="sq">${esc(q)}</span>` : '', s === true ? '<span class="tg">🍃</span>' : '',
+    it.st ? `<span class="stt">${esc(it.st)}</span>` : '',
+    bs ? `<span data-a="bst" class="bst${bs.cmp ? '' : ' one'}${cheapF && bs.cmp && bs.c === cheapF ? ' here' : ''}">${bs.c ? esc(bs.c) + ' ' : ''}${bs.lbl}</span>` : !tr && e ? `<span class="pz">${e.est ? '≈ ' : ''}${eur(e.v)}</span>` : '',
+    it.note ? `<span class="nt">${esc(it.note)}</span>` : ''].filter(Boolean).join('');
+  const p = tr ? (tr.chain ? suggestPrice(it, tr.chain) : null) : null;
+  const right = tr ? `<span class="tpr${p == null ? ' no' : ''}">${p == null ? t('c_noprice') : eur(p)}</span><span class="ck"></span>`
+    : qOpen === it.id ? `<span class="qst"><i data-a="minus" role="button" aria-label="−">−</i><b>${esc(q)}</b><i data-a="plus" role="button" aria-label="+">+</i></span>`
+    : `<span class="qb" data-a="qty" role="button" aria-label="${t('e_qty')} ${esc(q)}">${esc(q)}</span>`;
+  return `<div class="citem${it.urg ? ' urg' : ''}${other ? ' other' : ''}${here ? ' here' : ''}${it.id === freshId && !calm() ? ' fresh' : ''}" role="button" tabindex="0" data-id="${it.id}" data-a="take">${em}<span class="cbd"><span class="ctop"><span class="nm">${esc(dn(it))}</span>${/^[a-e]$/.test(it.ns || '') ? `<i class="ns ns-${it.ns}" title="Nutri-Score ${it.ns.toUpperCase()}">${it.ns}</i>` : ''}${it.urg ? '<span class="zap">⚡</span>' : ''}</span>${sub ? `<span class="csub">${sub}</span>` : ''}</span>${right}</div>`;
 }
 function openBudget(){
   const L = curList();
@@ -1372,27 +1619,24 @@ function renderSum(){
   L.items.forEach(it => { const e = estPrice(it); if (e){ known++; est += e.v; } });
   const todo = L.items.length;
   const pct = L.budget ? Math.min(100, est / L.budget * 100) : 0;
-  $('#sum').innerHTML = L.items.length ? `<div class="sum card">
-    <div class="sn"><b>${todo}</b><small>${t('s_todo')}</small></div>
-    <div class="se"><small>${t('s_est')}${known && known < L.items.length ? ` (${known}/${L.items.length})` : ''}</small><b>${est ? eur(est) : '—'}</b>
-      ${L.budget ? `<div class="bar ${est > L.budget ? 'over' : ''}"><i style="width:${pct}%"></i></div><small>${t('budget')} ${eur(L.budget)}</small>` : `<small class="bud">${t('bud_add')}</small>`}</div>
-    </div>` : '';
+  $('#sum').innerHTML = L.items.length ? `<button class="sum"><b>${S.trip ? t('left_n', {n:todo}) : t('articles', {n:todo})}</b><span>${S.trip ? t('taken_n', {n:S.trip.lines.length}) : (est ? t('about', {x:eur(est)}) + (known < todo ? ` (${known}/${todo})` : '') + ' · ' : '') + (L.budget ? `${t('budget')} ${eur(L.budget)}` : t('bud_add'))}</span>
+    ${L.budget && !S.trip ? `<div class="bar ${est > L.budget ? 'over' : ''}"><i style="width:${pct}%"></i></div>` : ''}</button>` : '';
   const sc = $('#sum .sum'); if (sc) sc.onclick = openBudget;
 }
 function renderList(){
   const L = curList();
   if ($('#tab-list').classList.contains('on')) $('#title').textContent = t('def_list');
-  renderTrip(); renderSum(); renderChips(); renderShBar();
+  renderTrip(); renderSum(); renderShBar();
   const todo = L.items;
   let h = '';
-  if (!todo.length) h += `<div class="empty"><div class="big">🧺</div><b>${t('empty_t')}</b>${t('empty_d')}</div>`;
+  if (!todo.length) h += `<div class="empty"><div class="big">🧺</div><b>${t(S.trip && S.trip.lines.length ? 'all_t' : 'empty_t')}</b>${S.trip && S.trip.lines.length ? t('all_d') : t('empty_d')}</div>`;
   if (todo.length){
     /* résumé : où chaque article est le moins cher (seulement s'il y a une vraie comparaison) */
     const bsOf = {}, tally = {};
     todo.forEach(i => { const b = i.st ? null : bestStore(i); if (b && b.cmp && b.c){ bsOf[i.id] = b.c; tally[b.c] = (tally[b.c] || 0) + 1; } });
     const tl = Object.entries(tally).sort((a, b) => b[1] - a[1]);
     if (cheapF && !tally[cheapF]) cheapF = '';
-    if (tl.length) h += `<div class="cheap"><span class="small muted">💡 ${t('ch_t')}</span>${tl.map(([c, n]) => `<button class="chip${cheapF === c ? ' due' : ''}" data-cheap="${esc(c)}">${esc(c)} · ${n}</button>`).join('')}</div>`;
+    if (tl.length && !S.trip) h += `<div class="cheap"><span class="small muted">💡 ${t('ch_t')}</span>${tl.map(([c, n]) => `<button class="chip${cheapF === c ? ' due' : ''}" data-cheap="${esc(c)}">${esc(c)} · ${n}</button>`).join('')}</div>`;
     const isOther = i => (S.trip && S.trip.chain && i.st && !sameChain(i.st, S.trip.chain) ? 1 : 0) + (cheapF && bsOf[i.id] !== cheapF ? .5 : 0);
     const urg = todo.filter(i => i.urg);
     if (urg.length) h += `<div class="sec urgsec"><div class="cgh"><span class="e">⚡</span>${t('urgent')}<span class="n">${urg.length}</span></div>${urg.map(carnetRow).join('')}</div>`;
@@ -1400,7 +1644,7 @@ function renderList(){
       const its = todo.filter(i => i.rayon === rid && !i.urg).sort((a, b) => isOther(a) - isOther(b) || a.ts - b.ts);
       if (!its.length) return;
       const r = RAY[rid];
-      h += `<div class="sec"><div class="cgh" style="background:${r.c}26">${rn(rid)}<span class="n">${its.length}</span></div>${its.map(carnetRow).join('')}</div>`;
+      h += `<div class="sec" style="--s:${r.c}"><div class="cgh">${rn(rid)}<span class="n">${its.length}</span></div>${its.map(carnetRow).join('')}</div>`;
     });
     if ((S.settings.nTake || 0) < 5) h += `<p class="chint">${t('c_hint')}</p>`;
   }
@@ -1411,16 +1655,15 @@ function renderList(){
     h += `<button class="donebar" data-a="toggleRecent" style="width:calc(100% - 8px)"><span>↺ ${t('recent', {n:rec.length})}</span><span>${showRecent ? t('hide') : t('show')}</span></button>`;
     if (showRecent) h += `<div class="chips" style="flex-wrap:wrap;padding-top:0">${rec.map(r => `<button class="chip" data-readd="${esc(r.k)}">＋ ${esc(trName(r.name))}${r.qty ? ` <span class="muted">${esc(qtyLabel(r))}</span>` : ''}</button>`).join('')}</div>`;
   }
+  if (!S.trip){ const c = chipsHtml(); if (c) h += `<div class="h2">${t('sugg')}</div><div class="chips" style="flex-wrap:wrap;padding-top:0">${c}</div>`; }
   $('#list').innerHTML = h;
   freshId = null;
 }
-function renderChips(){
+function chipsHtml(){
   const rem = reminders().slice(0, 6), remK = new Set(rem.map(r => r.k));
   const fr = frequent().filter(f => !remK.has(f.k)).slice(0, 10);
-  const h = rem.map(r => `<button class="chip due" data-add="${esc(trName(r.name))}" title="${esc(t('bought_every', {n:r.avg}))}">⏰ ${esc(trName(r.name))}</button>`).join('')
+  return rem.map(r => `<button class="chip due" data-add="${esc(trName(r.name))}" title="${esc(t('bought_every', {n:r.avg}))}">⏰ ${esc(trName(r.name))}</button>`).join('')
     + fr.map(f => `<button class="chip" data-add="${esc(trName(f.name))}">＋ ${esc(trName(f.name))}</button>`).join('');
-  $('#chips').innerHTML = h;
-  $('#chips').style.display = h ? '' : 'none';
 }
 
 /* ================= Feuilles & toasts ================= */
@@ -1440,6 +1683,7 @@ function closeSheet(fromPop){
   $('#sw').classList.remove('on');
   if (onSheetClose){ const f = onSheetClose; onSheetClose = null; f(); }
   if (!fromPop && history.state && history.state.sheet) history.back();
+  if (listStale){ listStale = false; if ($('#tab-list').classList.contains('on')) renderList(); }
 }
 window.addEventListener('popstate', () => { if (sheetOpen) closeSheet(true); });
 $('#bd').onclick = () => closeSheet();
@@ -1471,7 +1715,7 @@ function editItem(id){
     <label class="f">${t('e_name')}</label><input id="fName" value="${esc(dn(it))}">
     <div class="grid2"><div><label class="f">${t('e_qty')}</label><input id="fQty" inputmode="decimal" value="${it.qty ?? ''}" placeholder="1"></div><div><label class="f">${t('e_unit')}</label>${unitSelect(it.unit)}</div></div>
     <label class="f">${t('e_ray')}</label>${rayonSelect(it.rayon)}
-    <div class="grid2"><div><label class="f">${t('e_price')}</label><input id="fPrice" inputmode="decimal" value="${it.price ?? ''}" placeholder="${suggestPrice(it) != null ? '≈ ' + suggestPrice(it).toFixed(2) : '€'}"></div>
+    <div class="grid2"><div><label class="f">${t('e_price')}</label><input id="fPrice" inputmode="decimal" value="${pIn(itemPrice(it))}" placeholder="${suggestPrice(it) != null ? '≈ ' + pIn(suggestPrice(it)) : '€'}"></div>
     <div><label class="f">${t('store')}</label><input id="fStore" list="dlStore" value="${esc(S.settings.lastStore || '')}" placeholder="Mercadona"><datalist id="dlStore">${[...new Set([...S.prices.map(r => r.c), ...S.favStores.map(chainOf), ...(S.storesCache?.list || []).slice(0, 10).map(chainOf)])].map(c => `<option value="${esc(c)}">`).join('')}</datalist></div></div>
     <button class="btn full mt ${it.urg ? 'pri' : ''}" id="fUrg" data-on="${it.urg ? 1 : 0}">${t('e_urg')}</button>
     <button class="btn full mt" id="fMg">🔗 ${t('mg_btn')}</button>
@@ -1498,12 +1742,14 @@ function editItem(id){
     if (urg && !it.urg) logEv(L, 'urg', it.name);
     const slv = $('#fSl').value.trim(); const sl = slv === '' ? null : Math.max(0, Math.round(num(slv) ?? 0));
     if (sl != null && sl !== shelfDays({...it, name, rayon, sl:null})) learn(name, {sl});
-    Object.assign(it, {name, k:canonK(name), qty:num($('#fQty').value), unit:$('#fUnit').value, rayon, note:$('#fNote').value.trim(), price:np, st:$('#fOnly').value.trim(), urg, sl});
-    if (np != null && np !== it._p0) notePrice(name, np, it.qty, it.unit);
-    if (np != null && st && np !== it._p0){ recordPrice(it.name, it.k, np, it.qty, it.unit, st); S.settings.lastStore = st; }
+    const nq = num($('#fQty').value), nu = $('#fUnit').value, same = np != null && np === p0 && nu === (it.unit || '');
+    Object.assign(it, {name, k:canonK(name), qty:nq, unit:nu, rayon, note:$('#fNote').value.trim(), st:$('#fOnly').value.trim(), urg, sl});
+    if (np == null){ it.price = null; delete it.pq; } else if (!same) Object.assign(it, {price:np, pq:nq || 1});
+    if (np != null && np !== p0) notePrice(name, np, it.qty, it.unit);
+    if (np != null && st && np !== p0){ recordPrice(it.name, it.k, np, it.qty, it.unit, st); S.settings.lastStore = st; }
     touch(L, it); save(); renderList(); closeSheet();
   };
-  it._p0 = it.price;
+  const p0 = itemPrice(it);
   sh.querySelector('#fEmo').onclick = () => openEmoPicker(it.name, it.rayon, () => editItem(it.id));
   sh.querySelector('#fMg').onclick = () => openMerge(it.name, () => {});
   sh.querySelector('#fUrg').onclick = e => { const b = e.currentTarget; const on = b.dataset.on !== '1'; b.dataset.on = on ? '1' : '0'; b.classList.toggle('pri', on); };
@@ -1524,7 +1770,7 @@ function editItem(id){
 
 /* ================= Open Food Facts / Open Prices ================= */
 async function offProduct(code){
-  const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=code,product_name,product_name_fr,product_name_es,generic_name,brands,nutriscore_grade,quantity,categories_tags`);
+  const r = await fetchT(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=code,product_name,product_name_fr,product_name_es,generic_name,brands,nutriscore_grade,quantity,categories_tags`, {}, 8000);
   const j = await r.json();
   if (j.status !== 1 || !j.product) return null;
   const p = j.product;
@@ -1616,7 +1862,7 @@ function toggleMic(){
 /* ================= Envoi (WhatsApp) ================= */
 function listText(){
   const L = curList(); const todo = L.items.filter(i => !i.checked);
-  let s = `🛒 *${L.name}* (${t('articles', {n:todo.length})})\n`;
+  let s = `🛒 *${t('def_list')}* (${t('articles', {n:todo.length})})\n`;
   S.rayonOrder.forEach(rid => {
     const its = todo.filter(i => i.rayon === rid); if (!its.length) return;
     s += `\n${RAY[rid].e} *${rn(rid)}*\n` + its.map(i => `• ${dn(i)}${qtyLabel(i) ? ' — ' + qtyLabel(i) : ''}${i.note ? ' (' + i.note + ')' : ''}`).join('\n') + '\n';
@@ -1642,11 +1888,10 @@ function chainOf(s){ return s.brand || s.name || t('store'); }
 
 /* ================= Mode magasin ================= */
 let wakeLock = null;
-function renderStoreBtn(){ const b = $('#storeBtn'); if (b) b.innerHTML = S.trip ? `${ic('check')} ${t('trip_end')}` : `${ic('pin')} ${t('trip_go')}`; }
+function renderStoreBtn(){ const b = $('#storeBtn'); if (b) b.innerHTML = `${ic('cart')} ${t('trip_go')}`; }
 async function setStoreMode(on){
   S.settings.storeMode = on; save();
   document.body.classList.toggle('store', on);
-  $('#storeBtn').classList.toggle('on', on);
   renderStoreBtn();
   try {
     if (on && 'wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen');
@@ -1724,7 +1969,7 @@ async function searchStores(lat, lon, where){
   const eps = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
   let data = null;
   for (const ep of eps){
-    try { const r = await fetch(ep, {method:'POST', body:'data=' + encodeURIComponent(q), headers:{'Content-Type':'application/x-www-form-urlencoded'}}); if (r.ok){ data = await r.json(); break; } } catch(e){}
+    try { const r = await fetchT(ep, {method:'POST', body:'data=' + encodeURIComponent(q), headers:{'Content-Type':'application/x-www-form-urlencoded'}}, 15000); if (r.ok){ data = await r.json(); break; } } catch(e){}
   }
   if (!data){ toast(t('map_down')); renderStores(); return; }
   const list = data.elements.map(e => {
@@ -1738,9 +1983,17 @@ async function searchStores(lat, lon, where){
   S.favStores.forEach(f => { const l = list.find(x => x.id === f.id); if (l) f.dist = l.dist; });
   save(); renderStores();
 }
+let mapP = null;
+function loadMap(){
+  return mapP = mapP || new Promise((res, rej) => {
+    const base = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.';
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'css'; document.head.appendChild(l);
+    const s = document.createElement('script'); s.src = base + 'js'; s.onload = res; s.onerror = () => { mapP = null; rej(new Error('map')); }; document.head.appendChild(s);
+  });
+}
 function drawMap(){
   const c = S.storesCache;
-  if (!window.L){ setTimeout(drawMap, 400); return; }
+  if (!window.L){ loadMap().then(() => { if (window.L && S.storesCache === c) drawMap(); }).catch(() => { const m = $('#map'); if (m) m.style.display = 'none'; }); return; }
   const el = $('#map'); if (!el) return;
   if (map){ map.remove(); map = null; }
   map = L.map(el, {zoomControl:false}).setView([c.lat, c.lon], 14);
@@ -1924,7 +2177,7 @@ function renderTips(){
   const seasonal = SEASON.filter(s => s[2].includes(month)).map(s => LANG === 'es' ? s[1] : s[0]);
   const offSeason = items.filter(i => i.rayon === 'fl' && inSeason(i.name) === false);
   const near = c => { const all = [...S.favStores, ...(S.storesCache?.list || [])].filter(s => chainOf(s) === c && s.dist != null); return all.length ? Math.min(...all.map(s => s.dist)) : null; };
-  let h = `<div class="h2">${t('t_where', {x:esc(L.name)})}</div><div class="card">`;
+  let h = `<div class="h2">${t('t_where')}</div><div class="card">`;
   if (!items.length) h += `<p class="pad muted">${t('t_empty')}</p>`;
   else if (!an) h += `<div class="tip"><span class="e">🧮</span><p>${t('t_nodata')}</p></div>`;
   else {
@@ -2042,10 +2295,11 @@ function doPost(e){
     return out_({ok:true, ver:VER, doc:d});
   } finally { lock.releaseLock(); }
 }`;
-let syncBusy = false, syncTimer = null, syncState = '';
-function setSyncState(s){ syncState = s; const b = $('#syncBtn'); b.classList.remove('ok', 'busy', 'err'); if (s) b.classList.add(s); }
+let listStale = false, syncBusy = false, syncTimer = null, syncState = '';
+function setSyncState(s, why){ if (s === 'busy') return; syncState = s; syncWhy = why || ''; renderShBar(); }
+let syncWhy = '';
 function queueSync(){ clearTimeout(syncTimer); syncTimer = setTimeout(() => { const L = curList(); if (L.shared) syncList(L); }, 700); }
-const strip = it => { const o = {...it}; delete o.dirty; return o; };
+const strip = it => { const o = {...it}; delete o.dirty; for (const k in o) if (k[0] === '_') delete o[k]; return o; };
 async function syncList(L, mode){
   const url = S.settings.sync;
   if (!L.shared || !url || syncBusy) return false;
@@ -2075,7 +2329,7 @@ async function syncList(L, mode){
       res = await (await fetchT(url + (url.includes('?') ? '&' : '?') + 'room=' + encodeURIComponent(L.shared.room))).json();
     }
     if (res.ver) S.srvVer = res.ver; else if (res.ok) S.srvVer = 1;
-    if (!res.ok){ setSyncState('err'); return res; }
+    if (!res.ok){ setSyncState('err', 'nf'); return res; }
     mergeDoc(L, res.doc, posted); setSyncState('ok');
     if ((S.srvVer || 1) >= 2) dataSync();
     return res;
@@ -2093,17 +2347,19 @@ function mergeColl(arr, gone, map, isItems){
       if (gi < 0 && !arr.find(i => i.id === id)) gone.push({id, u:s.u, del:true});
       continue;
     }
-    if (li){ if (!li.dirty && (s.u || 0) > (li.u || 0)){ Object.assign(li, s); li.k = canonK(li.name); changed = true; } }
+    if (li){ if (s.u !== li.u && mergeItem(li, s)) changed = true; }
     else if (gi >= 0 && gone[gi].u >= (s.u || 0)) { /* supprimé ici plus récemment */ }
     else if (isItems && s.checked) { }
-    else { const n = {...s, k:canonK(s.name)}; arr.push(n); if (gi >= 0) gone.splice(gi, 1); changed = true; }
+    else { const n = snap({...s, k:canonK(s.name)}); arr.push(n); if (gi >= 0) gone.splice(gi, 1); changed = true; }
   }
   return changed;
 }
 function mergeDoc(L, doc, wrote = true){
   let changed = mergeColl(L.items, L.gone, doc.items, true);
+  if (dedupe(L)) changed = true;
   pantry();
-  const pch = mergeColl(L.pantry, L.pgone, doc.pantry, false);
+  let pch = mergeColl(L.pantry, L.pgone, doc.pantry, false);
+  if (dedupePantry(L)) pch = true;
   emoLearn(L.items); emoLearn(L.pantry);
   let mch = false;
   if (doc.plan && (doc.plan.u || 0) > ((L.plan && L.plan.u) || 0) && !L.planDirty){ L.plan = doc.plan; mch = true; }
@@ -2115,6 +2371,7 @@ function mergeDoc(L, doc, wrote = true){
   if (L.log.length) L.seen = Math.max(L.seen || 0, ...L.log.map(l => l.t));
   if (fresh.length) notifyLog(fresh);
   if (changed || pch || mch || fresh.length || wrote) save(); /* rien de neuf : pas de réécriture toutes les 6 s */
+  if (changed && sheetOpen) listStale = true;
   if (changed && $('#tab-list').classList.contains('on') && !sheetOpen) renderList();
   else if ($('#tab-list').classList.contains('on')) renderShBar();
 }
@@ -2137,7 +2394,20 @@ function notifyLog(fresh){
   }
 }
 function members(L){ const m = new Map(); (L.log || []).forEach(l => { if (l.by !== S.dev && l.w) m.set(l.by, l.w); }); return [...m.values()]; }
-function renderShBar(){ $('#syncBtn').style.display = 'none'; $('#shbar').innerHTML = ''; }
+const pendingN = L => L.items.filter(i => i.dirty).length + (L.gone || []).filter(g => g.dirty).length;
+/* Voyant du partage : à jour / modifications en attente / hors ligne / partage introuvable */
+function renderShBar(){
+  const b = $('#syncBtn'), L = curList(); if (!b) return;
+  if (!L.shared || !$('#tab-list').classList.contains('on')){ b.style.display = 'none'; return; }
+  const n = pendingN(L), who = members(L)[0] || '', bad = syncState === 'err';
+  const st = bad ? (syncWhy === 'nf' ? 'err' : 'off') : syncState === 'ok' ? 'ok' : 'wait';
+  const txt = st === 'err' ? t('sy_nf') : st === 'off' ? (n ? t('sy_pend', {n}) : t('sy_off')) : who ? who : t('sy_ok');
+  b.className = 'live ' + st; b.style.display = '';
+  b.innerHTML = `<i></i><span>${esc(txt)}</span>`;
+  b.setAttribute('aria-label', t('a_sync') + ' : ' + (st === 'ok' ? t('sy_ok') : txt));
+}
+window.addEventListener('offline', () => { if (curList().shared) setSyncState('err'); });
+window.addEventListener('online', () => { const L = curList(); if (L.shared) syncList(L); });
 const roomCode = () => { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 6; i++) s += a[Math.floor(Math.random() * a.length)]; return s; };
 const inviteLink = room => `${location.origin}${location.pathname}?join=${room}&srv=${encodeURIComponent(S.settings.sync)}`;
 function setupFields(){
@@ -2175,25 +2445,36 @@ function openLive(){
     askNotif();
   };
   sh.querySelector('#shJoinBtn').onclick = () => {
-    const v = $('#shJoin').value.trim(); let room = v.toUpperCase();
-    if (/join=/i.test(v)){ try { const u = new URL(v); room = (u.searchParams.get('join') || '').toUpperCase(); const srv = u.searchParams.get('srv'); if (srv && /^https:\/\/script\.google(usercontent)?\.com\//.test(srv)){ S.settings.sync = srv; const ui = $('#shUrl'); if (ui) ui.value = srv; } } catch(e){} }
-    if (!readSetup()) return; joinRoom(room);
+    const {room, srv} = parseInvite($('#shJoin').value), me = $('#shMe').value.trim(), u = ($('#shUrl')?.value || '').trim();
+    if (!me) return toast(t('sh_need_me'));
+    const url = srv || (SRV_RE.test(u) ? u : '') || S.settings.sync;
+    if (!url) return toast(t('sh_need_link'));
+    S.settings.me = me; save(); joinRoom(room, url);
   };
 }
-async function joinRoom(room){
+const SRV_RE = /^https:\/\/script\.google(usercontent)?\.com\//;
+/* Code seul, lien, ou message WhatsApp entier collé */
+function parseInvite(v){
+  v = String(v || '').trim(); const m = v.match(/https?:\/\/\S*[?&]join=\S*/i); let room = v.toUpperCase(), srv = '';
+  if (m) try { const u = new URL(m[0]); room = (u.searchParams.get('join') || '').toUpperCase(); srv = u.searchParams.get('srv') || ''; } catch(e){}
+  return {room, srv: SRV_RE.test(srv) ? srv : ''};
+}
+async function joinRoom(room, url = S.settings.sync){
   if (!/^[A-Z0-9]{6}$/.test(room)) return toast(t('sh_nf'));
-  const L0 = curList();
-  if (L0.shared && L0.shared.room === room){ closeSheet(); showTab('list'); return; }
-  setSyncState('busy');
+  const L0 = curList(), same = L0.shared && L0.shared.room === room;
+  if (same && url === S.settings.sync){ closeSheet(); showTab('list'); toast(t('sh_already')); return; }
   let res = null;
-  try { const u = S.settings.sync; res = await (await fetch(u + (u.includes('?') ? '&' : '?') + 'room=' + room)).json(); } catch(e){}
-  if (!res || !res.ok){ setSyncState('err'); toast(res ? t('sh_nf') : t('sh_err')); return; }
+  try { res = await (await fetchT(url + (url.includes('?') ? '&' : '?') + 'room=' + room, {}, 20000)).json(); } catch(e){}
+  if (!res || !res.ok || !res.doc){ toast(res ? t('sh_nf') : t('sh_net')); return; }
+  S.settings.sync = url;
+  if (same){ save(); closeSheet(); showTab('list'); toast(t('sh_already')); syncList(L0); return; }
+  S.dataSince = 0; S.prices.forEach(r => { r.sy = false; }); S.history.forEach(h => { delete h._sig; });
   const L = L0;
   Object.assign(L, {shared:{room}, gone:L.gone || [], log:[], outLog:[], seen:Date.now(), mu:res.doc.u || 0, budget:res.doc.budget || L.budget || 0});
   const local = L.items.slice(); L.items = [];
   mergeDoc(L, res.doc);
-  local.forEach(i => { if (!L.items.some(x => x.k === i.k)){ i.u = Date.now(); i.by = S.dev; i.dirty = i.u; L.items.push(i); } });
-  pantry().forEach(i => { i.u = Date.now(); i.dirty = i.u; });
+  local.forEach(i => { if (!L.items.some(x => x.k === i.k)){ L.items.push(i); touch(L, i); } });
+  pantry().forEach(i => { if (!(res.doc.pantry || {})[i.id]) touch(L, i); });
   if (res.doc.plan){
     const mine = L.plan; L.plan = JSON.parse(JSON.stringify(res.doc.plan)); L.planDirty = false;
     const extra = (mine?.data?.recipes || []).filter(r => !L.plan.data.recipes.some(x => x.name === r.name));
@@ -2229,7 +2510,7 @@ function openActivity(){
   $$('[data-q]', sh).forEach(b => b.onclick = () => send('q:' + b.dataset.q));
   sh.querySelector('#msgSend').onclick = () => send($('#msgIn').value);
   sh.querySelector('#msgIn').onkeydown = e => { if (e.key === 'Enter') send(e.target.value); };
-  sh.querySelector('#shInv').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent(t('sh_invite_msg', {x:L.name, l:inviteLink(L.shared.room), c:L.shared.room})), '_blank');
+  sh.querySelector('#shInv').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent(t('sh_invite_msg', {l:inviteLink(L.shared.room), c:L.shared.room})), '_blank');
   sh.querySelector('#shStop').onclick = () => { if (!confirm(t('sh_stop_c'))) return; L.shared = null; L.outLog = []; L.items.forEach(i => delete i.dirty); save(); closeSheet(); renderList(); };
   syncList(L);
 }
@@ -2243,16 +2524,18 @@ document.addEventListener('visibilitychange', () => {
 /* Invitation reçue par lien */
 function handleInvite(){
   const p = new URLSearchParams(location.search);
-  const room = (p.get('join') || '').toUpperCase(), srv = p.get('srv');
-  if (!room) return;
+  if (!p.get('join')) return;
+  const {room, srv} = parseInvite(location.href);
   history.replaceState(null, '', location.pathname);
-  if (srv && /^https:\/\/script\.google(usercontent)?\.com\//.test(srv)) S.settings.sync = srv;
-  save();
-  if (!S.settings.sync) return openLive();
-  if (S.settings.me) return joinRoom(room);
-  const sh = openSheet(`<h3>${t('sh_join_t', {c:room})}</h3><label class="f">${t('m_me')}</label><input id="shMe">
-    <button class="btn pri full mt" id="jOk">${t('sh_join_btn')}</button>`);
-  sh.querySelector('#jOk').onclick = () => { const me = $('#shMe').value.trim(); if (!me) return toast(t('sh_need_me')); S.settings.me = me; save(); joinRoom(room); };
+  const L = curList(), url = srv || S.settings.sync;
+  if (!url) return openLive();
+  if (L.shared && L.shared.room === room) return joinRoom(room, url);
+  const sh = openSheet(`<h3>${t('sh_join_t')}</h3><p class="small muted">${t(L.shared ? 'sh_join_sw' : L.items.length ? 'sh_join_add' : 'sh_join_d')}</p>
+    <label class="f" for="shMe">${t('m_me')}</label><input id="shMe" autocomplete="given-name" value="${esc(S.settings.me)}">
+    <p class="small muted">${t('sh_join_apk')}</p>
+    <div class="acts"><button class="btn ghost" id="jNo">${t('cancel')}</button><button class="btn pri" id="jOk">${t('sh_join_btn')}</button></div>`);
+  sh.querySelector('#jNo').onclick = () => closeSheet();
+  sh.querySelector('#jOk').onclick = async e => { const me = $('#shMe').value.trim(); if (!me) return toast(t('sh_need_me')); S.settings.me = me; save(); const b = e.currentTarget; b.disabled = true; await joinRoom(room, url); b.disabled = false; };
 }
 
 /* ================= Plus ================= */
@@ -2289,16 +2572,15 @@ function renderMore(){
     </div>
     <div class="h2">${t('m_data')}</div>
     <div class="card pad">
-      <p class="small muted" style="margin-top:0">${t('m_stats', {p:S.prices.length, h:S.history.length, c:Object.keys(S.catalog).length})}</p>
+      <p class="small muted" style="margin-top:0">${t(L.shared ? 'm_stats_sh' : 'm_stats', {p:S.prices.length, h:S.history.length, c:Object.keys(S.catalog).length})}</p>
       <div class="row"><button class="btn" id="mExp">${t('m_exp')}</button><button class="btn" id="mImp">${t('m_imp')}</button></div>
-      <input type="file" id="mFile" accept="application/json,.json" style="display:none">
       <button class="btn danger full mt" id="mClear">${t('m_clear')}</button>
     </div>
     </details>
     ${installEvt ? `<button class="btn pri full mt" id="mInst">${t('m_install')}</button>` : ''}
     <p class="small muted" style="text-align:center;margin:20px 0 0">${t('m_credits')}</p>
     <div class="verbox"><b>Cabas · ${t('ver', {v:APP_VERSION})}</b><button class="btn sm" id="mVer">${t('ver_check')}</button></div>`;
-  $('#mVer').onclick = async () => { const v = await remoteVersion(); if (v && v !== APP_VERSION) hardUpdate(); else toast(v ? t('ver_ok') : t('ver_check') + ' : ✗'); };
+  $('#mVer').onclick = async () => { const v = await remoteVersion(); if (v && newer(v)) showUpd(v); else toast(v ? t('ver_ok') : t('ver_net')); };
   $('#mLive').onclick = openLive;
   $$('#langSeg button').forEach(b => b.onclick = () => { S.settings.lang = b.dataset.l; setLang(b.dataset.l); save(); applyStatic(); renderMore(); });
   $$('#themeSeg button').forEach(b => b.onclick = () => { S.settings.theme = b.dataset.t; save(); applyTheme(); renderMore(); });
@@ -2311,11 +2593,57 @@ function renderMore(){
   $('#mOrder').onclick = orderForm;
   $('#mMe').onchange = e => { S.settings.me = e.target.value.trim(); save(); };
   $('#mSync').onchange = e => { S.settings.sync = e.target.value.trim(); save(); };
-  $('#mExp').onclick = () => { const b = new Blob([JSON.stringify(S, null, 1)], {type:'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `cabas-${today()}.json`; a.click(); };
-  $('#mImp').onclick = () => $('#mFile').click();
-  $('#mFile').onchange = async e => { try { const j = JSON.parse(await e.target.files[0].text()); if (!j.lists) throw 0; localStorage.setItem(KEY, JSON.stringify(j)); S = load(); setLang(S.settings.lang); applyTheme(); applyStatic(); renderAll(); toast(t('imported')); } catch(err){ toast(t('bad_file')); } };
+  $('#mExp').onclick = openBackup;
+  $('#mImp').onclick = openRestore;
   $('#mClear').onclick = () => { if (confirm(t('confirm_clear'))){ S.prices = []; S.history = []; save(); renderMore(); toast(t('cleared')); } };
   const ins = $('#mInst'); if (ins) ins.onclick = async () => { installEvt.prompt(); await installEvt.userChoice; installEvt = null; renderMore(); };
+}
+/* ================= Sauvegarde : un texte compact à copier, partout (l'APK ne sait pas télécharger un fichier) ================= */
+const b64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 32768) s += String.fromCharCode.apply(null, u8.subarray(i, i + 32768)); return btoa(s); };
+const pipe = async (data, tr) => new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(tr)).arrayBuffer());
+async function packState(){
+  const j = JSON.stringify(S);
+  return typeof CompressionStream === 'function' ? 'CABAS1:' + b64(await pipe(j, new CompressionStream('gzip'))) : j;
+}
+async function unpackState(txt){
+  txt = String(txt || '').trim(); let j = txt;
+  if (txt.startsWith('CABAS1:')){ const bin = atob(txt.slice(7).replace(/\s+/g, '')); j = new TextDecoder().decode(await pipe(Uint8Array.from(bin, c => c.charCodeAt(0)), new DecompressionStream('gzip'))); }
+  const o = JSON.parse(j);
+  if (!o || !Array.isArray(o.lists) || !o.lists.length || !Array.isArray(o.lists[0].items) || (o.prices && !Array.isArray(o.prices)) || (o.history && !Array.isArray(o.history))) throw new Error('format');
+  return o;
+}
+async function openBackup(){
+  const txt = await packState(), name = `cabas-${today()}.txt`;
+  let file = null; try { file = new File([txt], name, {type:'text/plain'}); } catch(e){}
+  const canShare = !!(file && navigator.canShare && navigator.canShare({files:[file]}));
+  const sh = openSheet(`<h3>${t('bk_t')}</h3><p class="small muted">${t('bk_d')}</p>
+    <textarea id="bkT" rows="5" readonly aria-label="${t('bk_t')}"></textarea>
+    <button class="btn pri full mt" id="bkC">${t('bk_copy')}</button>
+    ${canShare ? `<button class="btn full mt" id="bkS">${t('other_app')}</button>` : ''}${NATIVE ? '' : `<button class="btn full mt" id="bkF">${t('bk_file')}</button>`}`);
+  const ta = sh.querySelector('#bkT'); ta.value = txt;
+  sh.querySelector('#bkC').onclick = async () => {
+    let ok = false; try { await navigator.clipboard.writeText(txt); ok = true; } catch(e){ ta.focus(); ta.select(); try { ok = document.execCommand('copy'); } catch(e2){} }
+    toast(ok ? t('bk_ok') : t('copy_err'));
+  };
+  const s = sh.querySelector('#bkS'); if (s) s.onclick = () => navigator.share({files:[file]}).catch(() => {});
+  const f = sh.querySelector('#bkF'); if (f) f.onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; a.click(); };
+}
+function openRestore(){
+  const sh = openSheet(`<h3>${t('rs_t')}</h3><p class="small muted">${t('rs_d')}</p>
+    <textarea id="rsT" rows="5" placeholder="CABAS1:…" aria-label="${t('rs_t')}"></textarea>
+    <input type="file" id="rsF" accept=".txt,.json,text/plain,application/json" style="display:none">
+    <button class="btn full mt" id="rsP">${t('rs_file')}</button>
+    <div class="acts"><button class="btn ghost" id="rsX">${t('cancel')}</button><button class="btn pri" id="rsO">${t('rs_go')}</button></div>`);
+  sh.querySelector('#rsX').onclick = () => closeSheet();
+  sh.querySelector('#rsP').onclick = () => $('#rsF').click();
+  sh.querySelector('#rsF').onchange = async e => { const f = e.target.files[0]; if (f) $('#rsT').value = await f.text(); };
+  sh.querySelector('#rsO').onclick = async () => {
+    let o; try { o = await unpackState($('#rsT').value); } catch(e){ return toast(t('bad_file')); }
+    if (!confirm(t('rs_c', {a:o.lists[0].items.length, p:(o.prices || []).length}))) return;
+    o.dev = S.dev; const prev = localStorage.getItem(KEY);
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){ if (prev) localStorage.setItem(KEY, prev); return toast(t('mem_full')); }
+    location.reload();
+  };
 }
 function orderForm(){
   const draw = () => {
@@ -2353,10 +2681,12 @@ function noteBought(name, k, qty, unit, rayon){
 }
 const tripTotal = () => (S.trip?.lines || []).reduce((s, l) => s + (l.p || 0), 0);
 async function fetchShops(lat, lon, radius){
+  const end = Date.now() + 9000;
   const q = `[out:json][timeout:20];nwr["shop"~"^(supermarket|convenience|department_store)$"](around:${radius},${lat},${lon});out center tags 40;`;
   for (const ep of ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter']){
+    if (end - Date.now() < 500) break;
     try {
-      const r = await fetch(ep, {method:'POST', body:'data=' + encodeURIComponent(q), headers:{'Content-Type':'application/x-www-form-urlencoded'}});
+      const r = await fetchT(ep, {method:'POST', body:'data=' + encodeURIComponent(q), headers:{'Content-Type':'application/x-www-form-urlencoded'}}, Math.min(5000, end - Date.now()));
       if (!r.ok) continue;
       const j = await r.json();
       return j.elements.map(e => { const la = e.lat ?? e.center?.lat, lo = e.lon ?? e.center?.lon, g = e.tags || {}; return la == null ? null : {id:e.type[0] + e.id, name:g.name || '', brand:g.brand || '', kind:g.shop || '', lat:la, lon:lo, dist:hav(lat, lon, la, lo)}; })
@@ -2366,19 +2696,31 @@ async function fetchShops(lat, lon, radius){
   return null;
 }
 function startTrip(){
-  S.trip = {start:Date.now(), store:'', chain:'', lines:[], near:[]};
-  setStoreMode(true); save(); renderList();
-  if (!navigator.geolocation){ pickStore(); return; }
-  toast(t('trip_locating'));
+  const trip = S.trip = {start:Date.now(), store:'', chain:'', lines:[], near:[]}; tripSeek = true;
+  setStoreMode(true); save(); renderList(); window.scrollTo(0, 0);
+  const ask = () => { if (S.trip !== trip || !tripSeek) return; tripSeek = false; renderTrip(); if (!trip.chain && !sheetOpen) pickStore(); };
+  if (!navigator.geolocation) return ask();
+  setTimeout(ask, 6000); /* réseau ou GPS bloqué : on choisit à la main, sans attendre */
   navigator.geolocation.getCurrentPosition(async p => {
     const near = await fetchShops(p.coords.latitude, p.coords.longitude, 300);
-    if (!S.trip) return;
-    S.trip.near = (near || []).slice(0, 8);
-    const big = s => s.kind === 'supermarket' || !!chainIn(s.brand + ' ' + s.name, 0);
-    const best = S.trip.near.find(big);
-    if (best && best.dist < 200){ S.trip.store = storeLabel(best); S.trip.chain = chainOf(best); save(); renderList(); toast('📍 ' + S.trip.store); }
-    else { save(); pickStore(); }
-  }, () => pickStore(), {enableHighAccuracy:true, timeout:12000, maximumAge:30000});
+    if (S.trip !== trip) return;
+    trip.near = (near || []).slice(0, 8); save();
+    if (trip.chain) return; /* déjà choisi à la main */
+    const best = trip.near.find(s => s.kind === 'supermarket' || !!chainIn(s.brand + ' ' + s.name, 0));
+    if (best && best.dist < 200){ const open = !tripSeek && $('#stOther'); tripSeek = false; if (open) closeSheet(); setTripStore(storeLabel(best), chainOf(best)); toast('📍 ' + trip.store); }
+    else ask();
+  }, ask, {enableHighAccuracy:true, timeout:5500, maximumAge:30000});
+}
+let tripSeek = false;
+/* Magasin connu : les articles déjà pris retrouvent leur prix dans ce magasin */
+function setTripStore(store, chain){
+  const tr = S.trip; if (!tr) return;
+  const was = tr.chain; tr.store = store; tr.chain = chain; tripSeek = false;
+  tr.lines.forEach(l => {
+    if (l.p == null || l.est){ const s = suggestPrice(l, chain); l.p = s != null ? r2(s) : null; l.est = s != null; }
+    else if (!was && l.pk) recordPrice(l.name, l.k, l.pk.p, l.pk.q, l.pk.u, chain);
+  });
+  save(); renderList();
 }
 function pickStore(){
   if (!S.trip) return;
@@ -2390,8 +2732,8 @@ function pickStore(){
   const sh = openSheet(`<h3>${t('trip_pick')}</h3>
     <div class="card mt">${arr.map((o, i) => `<button class="li" data-st="${i}"><i class="radio ${S.trip.store === o.s ? 'on' : ''}"></i><div class="bd2"><b>${esc(o.s)}</b>${o.d != null ? `<div class="small muted">${fmtDist(o.d)}</div>` : ''}</div></button>`).join('') || `<p class="pad muted small">${t('trip_nostore')}</p>`}</div>
     <div class="row mt"><input id="stOther" placeholder="${t('fin_ph')}"><button class="btn pri" id="stOk" style="flex:none">${t('ok')}</button></div>`);
-  $$('[data-st]', sh).forEach(b => b.onclick = () => { const o = arr[+b.dataset.st]; S.trip.store = o.s; S.trip.chain = o.c; save(); closeSheet(); renderList(); });
-  sh.querySelector('#stOk').onclick = () => { const v = $('#stOther').value.trim(); if (!v) return; S.trip.store = S.trip.chain = v; save(); closeSheet(); renderList(); };
+  $$('[data-st]', sh).forEach(b => b.onclick = () => { const o = arr[+b.dataset.st]; closeSheet(); setTripStore(o.s, o.c); });
+  sh.querySelector('#stOk').onclick = () => { const v = $('#stOther').value.trim(); if (!v) return; closeSheet(); setTripStore(v, v); };
 }
 function endTrip(){
   if (!S.trip) return;
@@ -2404,86 +2746,96 @@ function endTrip(){
 }
 function renderTrip(){
   const el = $('#tripbar'); if (!el) return;
-  if (!S.trip){ el.innerHTML = ''; return; }
-  const tr = S.trip, tot = tripTotal(), L = curList();
+  const on = !!S.trip; $('#title').classList.toggle('tstore', on);
+  if (!on){ el.innerHTML = ''; return; }
+  const tr = S.trip, tot = tripTotal(), L = curList(), miss = tr.lines.filter(l => l.p == null).length, est = tr.lines.some(l => l.est);
+  if ($('#tab-list').classList.contains('on')) $('#title').textContent = tr.store || t(tripSeek ? 'trip_locating' : 'trip_choose');
   const pct = L.budget ? Math.min(100, tot / L.budget * 100) : 0;
-  el.innerHTML = `<div class="trip">
-    <div class="trow"><button class="tstore" id="tStore"><small>📍 ${t('store')}</small><b>${tr.store ? esc(tr.store) : t('trip_locating')}</b></button><button class="ttot" id="tCart"><small>${t('trip_cart')} · ${tr.lines.length}</small><b>${eur(tot) || eur(0)}</b></button><button class="btn pri" id="tScan" style="flex:none">${ic('scan')} ${t('trip_scan')}</button></div>
-    ${L.budget ? `<div class="bar ${tot > L.budget ? 'over' : ''}"><i style="width:${pct}%"></i></div>` : ''}</div>`;
-  $('#tStore').onclick = pickStore;
+  el.innerHTML = `${L.budget ? `<div class="bar ${tot > L.budget ? 'over' : ''}"><i style="width:${pct}%"></i></div>` : ''}
+    <button class="tt" id="tCart"><small>${t('till_n', {n:tr.lines.length})}${miss ? `, <em>${t('till_miss', {n:miss})}</em>` : ''}</small><strong>${est ? '≈ ' : ''}${eur(tot)}</strong></button>
+    <button class="btn pri" id="tScan">${ic('scan')} ${t('trip_scan')}</button><button class="btn out" id="tEnd">${t('trip_fin')}</button>`;
   $('#tCart').onclick = openCart;
-  $('#tScan').onclick = chooseScan;
+  $('#tScan').onclick = () => openLabelScan({});
+  $('#tEnd').onclick = () => { if (!S.trip.lines.length || confirm(t('trip_end_c'))) endTrip(); };
 }
+/* Article scanné ou saisi en magasin. o.p = prix d'un paquet, o.qty/o.unit = contenu du paquet, o.n = nombre de paquets */
 function addLine(o){
   const tr = S.trip; if (!tr) return;
-  const name = cap(aliasName(o.name || t('product'))), k = canonK(name);
-  tr.lines.push({id:uid(), name, k, qty:o.qty ?? null, unit:o.unit || '', p:o.p ?? null, rayon:o.rayon || guessRayon(name), code:o.code || null, t:Date.now()});
-  recordPrice(name, k, o.p, o.qty, o.unit, tr.chain);
+  const name = cap(aliasName(o.name || t('product'))), k = canonK(name), n = o.n || 1, L = curList();
+  const it = L.items.find(i => i.k === k), rayon = it?.rayon || guessRayon(name);
+  const p = o.p == null ? null : r2(o.p * n);
+  const q = o.qty && (o.unit || o.qty !== 1) ? {qty:Math.round(o.qty * n * 1000) / 1000, unit:o.unit || ''} : {qty:n > 1 ? n : null, unit:''};
+  const old = S.prices.slice(), pk = o.p != null ? {p:o.p, q:o.qty ?? null, u:o.unit || ''} : null;
+  let ln = tr.lines.find(l => l.k === k), before = ln ? JSON.parse(JSON.stringify(ln)) : null;
+  if (ln){
+    if (ln.p == null || ln.est) Object.assign(ln, q, {p: p ?? ln.p, est: p == null && ln.est}); /* déjà coché : on remplace l'estimation */
+    else { ln.p = r2(ln.p + (p || 0)); if ((ln.unit || '') === q.unit) ln.qty = Math.round(((ln.qty || 1) + (q.qty || 1)) * 1000) / 1000; } /* un paquet de plus */
+    if (pk) ln.pk = pk; if (o.code) ln.code = o.code;
+  } else { ln = {id:uid(), name, k, ...q, p, rayon, code:o.code || null, t:Date.now(), ...(pk ? {pk} : {})}; tr.lines.push(ln); }
+  if (pk) recordPrice(name, k, pk.p, pk.q, pk.u, tr.chain);
   if (o.code) learn(name, {code:o.code, ...(o.ns ? {ns:o.ns} : {})});
-  if (!o.fromList){
-    const L = curList(); const it = L.items.find(i => i.k === k);
-    if (it){ removeItem(L, it); logEv(L, 'chk', it.name); }
-    noteBought(name, k, o.qty, o.unit, o.rayon || guessRayon(name));
-    if (S.settings.autoPantry) toPantry({name, qty:o.qty ?? null, unit:o.unit || '', rayon:o.rayon || guessRayon(name)});
-    const ln = tr.lines[tr.lines.length - 1];
-    save(); renderList(); vib(15);
-    offerUndo(t('in_cart', {x:trName(name), t:eur(tripTotal())}), () => {
-      if (S.trip){ S.trip.lines = S.trip.lines.filter(l => l !== ln); if (ln.p != null) dropPrices(r => !(r.k === ln.k && r.c === S.trip.chain && r.d === today() && r.p === ln.p)); }
-      if (it && !L.items.includes(it)){ L.items.push(it); L.gone = L.gone.filter(g => g.id !== it.id); touch(L, it); }
-      save(); renderList();
-    });
-    return;
+  let pNew = null;
+  if (it){ ln.src = strip(it); removeItem(L, it); logEv(L, 'chk', it.name); }
+  if (!before){
+    noteBought(name, k, ln.qty, ln.unit, rayon);
+    if (S.settings.autoPantry){ const ids = new Set(pantry().map(x => x.id)), a = toPantry({id:it?.id, name, qty:ln.qty, unit:ln.unit, rayon}); if (a && !ids.has(a.id)){ pNew = a; ln.pid = a.id; } }
   }
   save(); renderList(); vib(15);
-  toast(t('in_cart', {x:trName(name), t:eur(tripTotal())}));
+  offerUndo(t('in_cart', {x:trName(name), t:eur(tripTotal())}), () => {
+    if (S.trip){ const i = S.trip.lines.indexOf(ln); if (i >= 0){ if (before) S.trip.lines[i] = before; else S.trip.lines.splice(i, 1); } }
+    if (pk && tr.chain){ const ids = new Set(old.map(r => r.id)), d = today(); dropPrices(r => ids.has(r.id) || r.k !== k || r.c !== tr.chain || r.d !== d); old.forEach(r => { if (!S.prices.includes(r)){ S.dataOut = (S.dataOut || []).filter(x => x.id !== r.id); r.sy = false; r.e = Date.now(); S.prices.push(r); } }); }
+    if (pNew && pantry().includes(pNew)) premove(pNew);
+    if (it && !L.items.includes(it)){ L.items.push(it); L.gone = L.gone.filter(g => g.id !== it.id); touch(L, it); }
+    save(); renderList();
+  });
+}
+/* Reposer un article : il quitte le chariot et le placard, et revient dans la liste s'il en venait */
+function dropLine(id){
+  const tr = S.trip, i = tr.lines.findIndex(l => l.id === id); if (i < 0) return;
+  const l = tr.lines[i], L = curList(), p = l.pid && pantry().find(x => x.id === l.pid);
+  tr.lines.splice(i, 1); if (p) premove(p);
+  let back = null;
+  if (l.src && !L.items.some(x => x.k === l.k)){ back = {...l.src}; L.items.push(back); L.gone = L.gone.filter(g => g.id !== back.id); snap(back); touch(L, back); }
+  const h = S.history.find(x => x.auto && x.d === today() && (x.dev || S.dev) === S.dev);
+  if (h) h.items = h.items.filter(x => x.k !== l.k);
+  S.recent = (S.recent || []).filter(r => r.k !== l.k);
+  save(); renderList(); openCart();
+  offerUndo(t(back ? 'put_back' : 'deleted', {x:trName(l.name)}), () => {
+    if (S.trip) S.trip.lines.splice(Math.min(i, S.trip.lines.length), 0, l);
+    if (back && L.items.includes(back)) removeItem(L, back);
+    if (p && !pantry().includes(p)){ pantry().push(p); L.pgone = L.pgone.filter(g => g.id !== p.id); ptouch(p); }
+    noteBought(l.name, l.k, l.qty, l.unit, l.rayon);
+    save(); renderList(); if (sheetOpen && $('#cTot')) openCart();
+  });
 }
 function openCart(){
   const tr = S.trip; if (!tr) return;
   const sh = openSheet(`<h3>${t('trip_cart')} · ${esc(tr.store || '')}</h3>
-    <div class="card mt">${tr.lines.length ? tr.lines.slice().reverse().map(l => `<div class="li"><div class="bd2"><b>${esc(trName(l.name))}</b>${qtyLabel(l) ? `<div class="small muted">${esc(qtyLabel(l))}</div>` : ''}</div><input class="clp${l.est ? ' est' : ''}" data-id="${l.id}" inputmode="decimal" value="${l.p != null ? l.p.toFixed(2) : ''}" placeholder="€" style="width:92px;flex:none;text-align:right"><button class="ib" data-cdel="${l.id}" style="color:var(--muted)">${ic('trash')}</button></div>`).join('') : `<p class="pad muted">${t('trip_empty')}</p>`}</div>
+    <div class="card mt">${tr.lines.length ? tr.lines.slice().reverse().map(l => `<div class="li"><div class="bd2"><b>${esc(trName(l.name))}</b>${qtyLabel(l) ? `<div class="small muted">${esc(qtyLabel(l))}</div>` : ''}</div><input class="clp${l.est ? ' est' : ''}" data-id="${l.id}" inputmode="decimal" value="${pIn(l.p)}" placeholder="${t('c_noprice')}" aria-label="${esc(trName(l.name))} €" style="width:104px;flex:none;text-align:right"><button class="ib" data-cdel="${l.id}" aria-label="${t('delete')}" style="color:var(--muted)">${ic('trash')}</button></div>`).join('') : `<p class="pad muted">${t('trip_empty')}</p>`}</div>
     <div class="row mt" style="justify-content:space-between"><b>${t('total')}</b><b id="cTot" style="text-align:right">${eur(tripTotal())}</b></div>
     <div class="acts"><button class="btn" id="cScan">${ic('scan')} ${t('trip_scan')}</button><button class="btn pri" id="cOk">${t('done')}</button></div>`);
   $$('.clp', sh).forEach(i => i.onchange = () => {
     const l = tr.lines.find(x => x.id === i.dataset.id); l.p = num(i.value); l.est = false; i.classList.remove('est');
-    recordPrice(l.name, l.k, l.p, l.qty, l.unit, tr.chain); save(); $('#cTot').textContent = eur(tripTotal()); renderTrip();
+    delete l.pk; if (l.p != null){ i.value = pIn(l.p); recordPrice(l.name, l.k, l.p, l.qty, l.unit, tr.chain); } save(); $('#cTot').textContent = eur(tripTotal()); renderTrip();
   });
-  $$('[data-cdel]', sh).forEach(b => b.onclick = () => { tr.lines = tr.lines.filter(x => x.id !== b.dataset.cdel); save(); renderTrip(); openCart(); });
+  $$('[data-cdel]', sh).forEach(b => b.onclick = () => dropLine(b.dataset.cdel));
   sh.querySelector('#cScan').onclick = () => openLabelScan({});
   sh.querySelector('#cOk').onclick = () => closeSheet();
 }
 /* Article pris pendant le mode magasin : directement dans le chariot, sans fiche à fermer.
    Prix connu dans ce magasin → compté dans le total (estimation, modifiable dans le chariot). */
-function toCart(it){
+function toCart(it, src){
   const tr = S.trip; if (!tr) return;
   const sug = tr.chain ? suggestPrice(it, tr.chain) : null;
-  tr.lines.push({id:uid(), name:it.name, k:it.k, qty:it.qty ?? null, unit:it.unit || '', p:sug != null ? +sug.toFixed(2) : null, est:sug != null, rayon:it.rayon, code:it.code || null, t:Date.now()});
-  save(); renderTrip();
+  const ex = tr.lines.find(l => l.k === it.k);
+  if (ex){ /* déjà au chariot (repris puis recoché) : on complète la ligne */
+    if ((ex.unit || '') === (it.unit || '')) ex.qty = (ex.qty || 1) + (it.qty || 1);
+    if (ex.p != null && sug != null) ex.p = r2(ex.p + sug); else if (ex.p == null && sug != null){ ex.p = r2(sug); ex.est = true; }
+    ex.t = Date.now(); save(); renderTrip(); renderSum(); return;
+  }
+  tr.lines.push({src, pid:it._pnew || null, id:uid(), name:it.name, k:it.k, qty:it.qty ?? null, unit:it.unit || '', p:sug != null ? r2(sug) : null, est:sug != null, rayon:it.rayon, code:it.code || null, t:Date.now()});
+  save(); renderTrip(); renderSum();
 }
-/* Prix d'un article pris dans la liste pendant le mode courses */
-function askPrice(it){
-  const tr = S.trip; if (!tr) return;
-  const last = tr.chain ? lastPrice(it.k, tr.chain) : null;
-  const sug = tr.chain ? suggestPrice(it, tr.chain) : null;
-  const pp = it._pid ? pantry().find(x => x.id === it._pid) : null;
-  const sh = openSheet(`<h3>${t('price_of', {x:esc(dn(it))})}</h3>
-    ${last ? `<p class="small muted">${t('last_at', {p:eur(last.p), d:fdate(last.d)})}</p>` : ''}
-    <div class="row mt"><input id="apP" inputmode="decimal" placeholder="${sug != null ? '≈ ' + sug.toFixed(2) : '€'}" value=""><button class="btn" id="apScan" style="flex:none">${ic('scan')} ${t('scan_label')}</button></div>
-    <div id="apV"></div>
-    ${sug != null ? `<button class="chip mt" id="apSug">≈ ${eur(sug)}</button>` : ''}
-    ${pp ? `<label class="f">${t('ap_exp')}</label><input id="apX" type="date" value="${esc(pp.exp || '')}">` : ''}
-    <div class="acts"><button class="btn ghost" id="apSkip">${t('skip')}</button><button class="btn pri" id="apOk">${t('add_cart')}</button></div>`);
-  const done = p => {
-    const x = $('#apX');
-    if (pp && x && x.value && x.value !== pp.exp){ pp.exp = x.value; pp.est = false; const dd = daysBetween(pp.bought || today(), x.value); if (dd > 0) learn(it.name, {sl:dd}); ptouch(pp); }
-    closeSheet(); addLine({name:it.name, qty:it.qty, unit:it.unit, rayon:it.rayon, p, code:it.code, fromList:true});
-  };
-  sh.querySelector('#apOk').onclick = () => done(num($('#apP').value));
-  sh.querySelector('#apP').oninput = e => { $('#apV').innerHTML = verdictHtml(priceVerdict(it.k, num(e.target.value), it.qty, it.unit, tr.chain)); };
-  sh.querySelector('#apSkip').onclick = () => done(null);
-  const sb = sh.querySelector('#apSug'); if (sb) sb.onclick = () => done(+sug.toFixed(2));
-  sh.querySelector('#apScan').onclick = () => openLabelScan({name:it.name, qty:it.qty, unit:it.unit, rayon:it.rayon, code:it.code, fromList:true});
-}
-
 /* --- Lecture d'étiquette (Tesseract, sur le téléphone) --- */
 let tessP = null, tessW = null;
 function loadTess(){
@@ -2546,9 +2898,14 @@ function parseLabel(text){
   return {prices, main, qty:w.qty, unit:w.unit, name:''};
 }
 function weightOf(text){
-  const qm = (text || '').replace(DATE_RE, ' ').match(/(\d+(?:[.,]\d+)?)\s?(kg|g|gr|grs|ml|cl|l|lt|litros?)\b(?!\s*\/)/i);
+  const s = (text || '').replace(DATE_RE, ' ');
+  const nu = u => u.toLowerCase().replace(/^(gr|grs)$/, 'g').replace(/^(lt|litros?)$/, 'l');
+  /* Lot : « 4 x 125 g », « 6X1L » → contenu total */
+  const mp = s.match(/(?<![\d.,])(\d{1,2})\s?(?:uds?\.?\s?)?[x×]\s?(\d+(?:[.,]\d+)?)\s?(kg|g|gr|grs|ml|cl|l|lt|litros?)\b(?!\s*\/)/i);
+  if (mp && +mp[1] > 1) return {qty:Math.round(+mp[1] * num(mp[2]) * 1000) / 1000, unit:nu(mp[3])};
+  const qm = s.match(/(\d+(?:[.,]\d+)?)\s?(kg|g|gr|grs|ml|cl|l|lt|litros?)\b(?!\s*\/)/i);
   if (!qm) return {qty:null, unit:''};
-  return {qty:num(qm[1]), unit:qm[2].toLowerCase().replace(/^(gr|grs)$/, 'g').replace(/^(lt|litros?)$/, 'l')};
+  return {qty:num(qm[1]), unit:nu(qm[2])};
 }
 /* Lecture avec la taille des mots : le prix de vente est le plus gros chiffre */
 function ocrWords(data){
@@ -2618,16 +2975,18 @@ function reconcile(res, bcRaw, formQ, formU){
   const exp = kgL ? prices.filter(p => p.unit).map(p => Math.round(p.v * kgL * 100) / 100) : [];
   const near = (v, e) => Math.abs(v - e) <= Math.max(.03, e * .02);
   const cands = [...(bc != null ? [{v:bc, unit:false, bc:true}] : []), ...prices.filter(p => !p.unit)];
-  let main = null, src = '', warn = false;
+  let main = null, src = '', warn = false, mult = 1;
   if (exp.length){
     main = cands.find(c => exp.some(e => near(c.v, e)));
+    /* Lot dont seul le contenu d'un pot a été lu : prix affiché = 2 à 24 fois le prix calculé */
+    if (!main && bc == null && cands[0]){ const e = exp.find(x => { const k = Math.round(cands[0].v / x); return k >= 2 && k <= 24 && Math.abs(cands[0].v - k * x) <= .02 + k * .005; }); if (e){ main = cands[0]; mult = Math.round(main.v / e); } }
     if (main) src = main.bc ? 'bc' : 'lbl';
     else if (bc != null){ main = cands[0]; src = 'bc'; warn = true; }
     else { main = {v:exp[0], unit:false, der:true}; src = 'calc'; warn = cands.length > 0; }
   } else if (cands.length){ main = cands[0]; src = main.bc ? 'bc' : 'lbl'; }
   const list = [...cands, ...prices.filter(p => p.unit)];
   if (main && main.der) list.unshift(main);
-  return {main, src, warn, ok: !!(main && exp.length && !warn && !main.der), list, bcW, kgL, up: prices.find(p => p.unit)};
+  return {main, src, warn, ok: !!(main && exp.length && !warn && !main.der), list, bcW, kgL, mult, up: prices.find(p => p.unit)};
 }
 let lsStream = null, lsLoop = null;
 function stopLs(){ if (lsLoop) cancelAnimationFrame(lsLoop); lsLoop = null; if (lsStream) lsStream.getTracks().forEach(x => x.stop()); lsStream = null; }
@@ -2636,19 +2995,26 @@ async function openLabelScan(pre){
   const sh = openSheet(`<h3>${t('sl_t')}</h3>
     <div class="cam lbl"><video id="lvid" playsinline muted></video></div>
     <p class="small muted" id="lsMsg">${t('sl_hint')}</p>
-    <div class="row" style="margin:8px 0;justify-content:flex-start"><button class="chip ${S.settings.lsFocus ? 'due' : ''}" id="lsFocus" style="flex:none">🎯 ${t('ls_focus')}</button>${NATIVE && !('BarcodeDetector' in window) ? `<button class="chip" id="lsBc" style="flex:none">▮▮ ${t('a_scan_s')}</button>` : ''}</div>
+    <div class="row" style="margin:8px 0;justify-content:flex-start"><button class="chip ${S.settings.lsFocus ? 'due' : ''}" id="lsFocus" style="flex:none">🎯 ${t('ls_focus')}</button>${NATIVE && !('BarcodeDetector' in window) ? `<button class="chip" id="lsBc" style="flex:none">▮▮ ${t('a_scan_s')}</button>` : ''}${S.trip ? `<button class="chip" id="lsTk" style="flex:none">🧾 ${t('sc_rc')}</button>` : ''}</div>
     <button class="btn pri full" id="lsRead">📷 ${t('scan_label')}</button>
     <div id="lsPr"></div>
     <label class="f">${t('e_name')}</label><input id="lsN" value="${esc(pre.name ? trName(pre.name) : '')}">
-    <div class="grid2"><div><label class="f">${t('pf_price')}</label><input id="lsP" inputmode="decimal"><div class="small muted" id="lsSrc" style="margin-top:4px"></div></div><div><label class="f">${t('e_qty')}</label><div class="row"><input id="lsQ" inputmode="decimal" value="${pre.qty ?? ''}" placeholder="1"><select id="lsU" style="flex:.9">${[['', LANG === 'es' ? 'ud' : 'pce'],['kg','kg'],['g','g'],['l','L'],['cl','cl'],['ml','ml']].map(([k, n]) => `<option value="${k}" ${k === (pre.unit || '') ? 'selected' : ''}>${n}</option>`).join('')}</select></div></div></div>
+    <div class="grid2"><div><label class="f" for="lsP">${t('ls_price')}</label><input id="lsP" inputmode="decimal"><div class="small muted" id="lsSrc" style="margin-top:4px"></div></div><div><label class="f" for="lsQ">${t('ls_cont')}</label><div class="row"><input id="lsQ" inputmode="decimal" value="" placeholder="—"><select id="lsU" style="flex:.9">${[['', LANG === 'es' ? 'ud' : 'pce'],['kg','kg'],['g','g'],['l','L'],['cl','cl'],['ml','ml']].map(([k, n]) => `<option value="${k}" ${k === (pre.unit || '') ? 'selected' : ''}>${n}</option>`).join('')}</select></div></div></div>
+    <div class="nbr"><label for="lsC">${t('ls_n')}</label><button class="qb" id="lsM" aria-label="−">−</button><input id="lsC" inputmode="numeric" value="1"><button class="qb" id="lsA" aria-label="+">+</button><b id="lsT"></b></div>
     ${S.trip ? '' : `<label class="f">${t('store')}</label><input id="lsS" list="dlLs" value="${esc(S.settings.lastStore || '')}" placeholder="${t('pf_store_ph')}"><datalist id="dlLs">${[...new Set([...S.prices.map(r => r.c), ...S.favStores.map(chainOf)])].map(c => `<option value="${esc(c)}">`).join('')}</datalist>`}
     <div id="lsV"></div>
     <input type="file" id="lsFile" accept="image/*" capture="environment" style="display:none">
     <div class="acts"><button class="btn ghost" id="lsX">${t('cancel')}</button><button class="btn pri" id="lsOk">${S.trip ? t('add_cart') : t('add_list')}</button></div>`, stopLs);
-  let code = null, offInfo = null; const preCode = pre.code || null;
+  let code = null, offInfo = null, bcRaw = null; const preCode = pre.code || null;
   const msg = s => { const m = $('#lsMsg'); if (m) m.textContent = s; };
-  const upV = () => { const v = $('#lsV'); if (v) v.innerHTML = verdictHtml(priceVerdict(canonK($('#lsN').value || ''), num($('#lsP').value), num($('#lsQ').value), $('#lsU').value, S.trip?.chain || ($('#lsS')?.value || '').trim())); };
-  let lastText = '', bcRaw = null, lastRes = null, focusOn = !!S.settings.lsFocus;
+  /* Nombre de paquets : repris de la liste si le produit y est */
+  let nTouched = false; const nOf = () => Math.max(1, Math.round(num($('#lsC')?.value) || 1));
+  const upV = () => {
+    const k = canonK($('#lsN').value || ''), it = curList().items.find(i => i.k === k) || (S.trip ? S.trip.lines.find(l => l.k === k && (l.p == null || l.est)) : null);
+    if (!nTouched && document.activeElement !== $('#lsC')) $('#lsC').value = it && !it.unit && it.qty > 1 && bcRaw == null ? it.qty : 1;
+    const p = num($('#lsP').value), n = nOf(); $('#lsT').textContent = p != null && n > 1 ? '= ' + eur(r2(p * n)) : '';
+    const v = $('#lsV'); if (v) v.innerHTML = verdictHtml(priceVerdict(canonK($('#lsN').value || ''), num($('#lsP').value), num($('#lsQ').value), $('#lsU').value, S.trip?.chain || ($('#lsS')?.value || '').trim())); };
+  let lastText = '', lastRes = null, focusOn = !!S.settings.lsFocus;
   const rawBtn = () => lastText.trim() ? `<button class="btn sm ghost mt" id="lsRaw">${t('ocr_raw')}</button>` : '';
   const bindRaw = () => { const b = $('#lsRaw'); if (b) b.onclick = () => { b.outerHTML = `<pre class="small muted" style="white-space:pre-wrap;max-height:160px;overflow:auto;background:var(--soft);padding:8px;border-radius:10px">${esc(lastText)}</pre>`; }; };
   const setSrc = (h, warn) => { const e = $('#lsSrc'); if (e){ e.innerHTML = h; e.style.color = warn ? 'var(--danger)' : ''; } };
@@ -2658,17 +3024,18 @@ async function openLabelScan(pre){
     if (!$('#lsN').value && res.name) $('#lsN').value = res.name;
     const R = reconcile(res, bcRaw, num($('#lsQ').value), $('#lsU').value);
     if (R.bcW && !$('#lsQ').value){ $('#lsQ').value = R.kgL; $('#lsU').value = 'kg'; }
-    if (res.qty && (!$('#lsQ').value || R.kgL)){ $('#lsQ').value = res.qty; $('#lsU').value = res.unit; }
-    $('#lsP').value = R.main ? R.main.v.toFixed(2) : '';
+    if (res.qty && (!$('#lsQ').value || R.kgL)){ $('#lsQ').value = String(Math.round(res.qty * R.mult * 1000) / 1000).replace('.', ','); $('#lsU').value = res.unit; }
+    $('#lsP').value = R.main ? pIn(R.main.v) : '';
     if (!R.list.length){ box.innerHTML = rawBtn(); bindRaw(); setSrc(''); msg(t(lastText.trim() ? 'ocr_none' : 'ocr_blank')); upV(); return; }
     msg(t('ocr_pick'));
     box.innerHTML = `<div class="chips" style="flex-wrap:wrap">${R.list.map((p, i) => `<button class="chip ${p === R.main ? 'due' : ''}" data-pp="${i}">${eur(p.v)}${p.unit ? ` <span class="muted">${t('unit_p')}</span>` : p.der ? ` <span class="muted">${t('ocr_der')}</span>` : p.bc ? ` <span class="muted">${t('bc_price')}</span>` : ''}</button>`).join('')}</div>`;
-    $$('[data-pp]', box).forEach(b => b.onclick = () => { const p = R.list[+b.dataset.pp]; $('#lsP').value = p.v.toFixed(2); $$('[data-pp]', box).forEach(x => x.classList.remove('due')); b.classList.add('due'); setSrc(''); upV(); });
+    $$('[data-pp]', box).forEach(b => b.onclick = () => { const p = R.list[+b.dataset.pp]; $('#lsP').value = pIn(p.v); $$('[data-pp]', box).forEach(x => x.classList.remove('due')); b.classList.add('due'); setSrc(''); upV(); });
     box.insertAdjacentHTML('beforeend', rawBtn()); bindRaw();
     const calc = R.up && R.kgL ? ` (${eur(R.up.v)} × ${String(R.kgL).replace('.', ',')})` : '';
     setSrc(!R.main ? '' : R.src === 'calc' ? t('src_calc') + calc + (R.warn ? ' — ' + t('src_warn') : '') : t('src_' + R.src) + (R.ok ? ' ✓ ' + t('src_ok') : R.warn ? ' — ⚠️ ' + t('src_warn') + calc : ''), R.warn);
     setTimeout(upV, 0);
   };
+  setTimeout(() => { if ($('#lsC')) upV(); }, 0);
   /* Code-barres détecté (vidéo ou photo) */
   const onCode = async c => {
     if (code === c) return;
@@ -2681,7 +3048,7 @@ async function openLabelScan(pre){
       msg(t('bc_weighed', {p:eur(raw / 100)})); return;
     }
     msg(t('code_found', {x:c}));
-    if (!pre.fromList && /^\d{8,14}$/.test(c)){ const p = await offProduct(c).catch(() => null); offInfo = p; if (p && p.name && !$('#lsN').value) $('#lsN').value = cap(p.name); if (p && p.name) msg(t('code_found', {x:p.name})); }
+    if (!pre.fromList && /^\d{8,14}$/.test(c)){ const p = await offProduct(c).catch(() => null); offInfo = p; if (p && p.name && !$('#lsN').value) $('#lsN').value = cap(p.name); if (p && p.name) msg(t('code_found', {x:p.name})); if ($('#lsC')) upV(); }
   };
   const runOcr = async src => {
     const btn = $('#lsRead'); btn.disabled = true;
@@ -2726,22 +3093,30 @@ async function openLabelScan(pre){
   const bcb = sh.querySelector('#lsBc');
   if (bcb) bcb.onclick = async () => { stopLs(); const c = await nativeScan(); if (c) await onCode(c); startCam(); };
   sh.querySelector('#lsP').addEventListener('input', () => setSrc(''));
+  const bump = d => { nTouched = true; $('#lsC').value = Math.max(1, nOf() + d); upV(); };
+  sh.querySelector('#lsM').onclick = () => bump(-1); sh.querySelector('#lsA').onclick = () => bump(1);
+  sh.querySelector('#lsC').oninput = () => { nTouched = true; upV(); };
+  const tk = sh.querySelector('#lsTk'); if (tk) tk.onclick = () => openReceipt();
   ['#lsP', '#lsN', '#lsQ', '#lsU', '#lsS'].forEach(s => { const el = sh.querySelector(s); if (el){ el.addEventListener('input', upV); el.addEventListener('change', upV); } });
   sh.querySelector('#lsOk').onclick = () => {
     const name = $('#lsN').value.trim(); const p = num($('#lsP').value);
     if (!name && p == null) return;
+    const n = nOf(), q0 = num($('#lsQ').value);
     closeSheet();
     if (!S.trip){
-      const q = num($('#lsQ').value), u = $('#lsU').value, st = ($('#lsS')?.value || '').trim();
-      const it = addItem('', {name: cap(name || t('product')), qty:q, unit:u, code: code && weighedPrice(code) == null ? code : preCode, ns:offInfo?.ns, brand:offInfo?.brands, cats:offInfo?.cats});
+      const q = q0, u = q0 ? $('#lsU').value : '', st = ($('#lsS')?.value || '').trim(), nm = aliasName(cap(name || t('product')));
+      /* déjà dans la liste : on complète son prix sans ajouter une unité */
+      const had = curList().items.find(i => i.k === canonK(nm)), it = had || addItem('', {name:nm, qty: n > 1 || !q ? (n > 1 ? n : null) : q, unit: n > 1 || !q ? '' : u, code: code && weighedPrice(code) == null ? code : preCode, ns:offInfo?.ns, brand:offInfo?.brands, cats:offInfo?.cats});
       if (it && p != null){
-        const L = curList(); it.price = p; touch(L, it);
-        if (st){ recordPrice(it.name, it.k, p, it.qty, it.unit, st); S.settings.lastStore = st; }
+        const L = curList(), b = toBase(it.qty, it.unit), pk = toBase(q, u);
+        if (had && nTouched && !it.unit) it.qty = n > 1 ? n : null;
+        it.price = q && b.u === pk.u && b.u !== 'pce' ? r2(p / pk.v * b.v) : it.unit ? p : r2(p * (it.qty || 1)); it.pq = it.qty || 1; touch(L, it);
+        if (st){ recordPrice(it.name, it.k, p, q, u, st); S.settings.lastStore = st; } else notePrice(it.name, p, q, u);
         save(); renderList();
       }
       return;
     }
-    addLine({name: name || t('product'), p, qty:num($('#lsQ').value), unit:$('#lsU').value, rayon: pre.rayon, code: code && weighedPrice(code) == null ? code : preCode, ns:offInfo?.ns, fromList: !!pre.fromList});
+    addLine({name: name || t('product'), p, n, qty:q0, unit:q0 ? $('#lsU').value : '', code: code && weighedPrice(code) == null ? code : preCode, ns:offInfo?.ns});
   };
   async function startCam(){
     try {
@@ -3074,8 +3449,10 @@ function openReceipt(append){
 }
 function chooseScan(){
   const sh = openSheet(`<h3>${t('sc_t')}</h3>
-    <button class="card li" id="scL" style="margin-top:12px;border-radius:var(--r)"><span style="font-size:28px">🏷️</span><div class="bd2"><b>${t('sc_lbl')}</b><div class="small muted">${t('sc_lbl_d')}</div></div></button>
+    <button class="card li" id="scB" style="margin-top:12px;border-radius:var(--r)"><span style="font-size:28px">🛒</span><div class="bd2"><b>${t('sc_bc')}</b><div class="small muted">${t('sc_bc_d')}</div></div></button>
+    <button class="card li" id="scL" style="margin-top:10px;border-radius:var(--r)"><span style="font-size:28px">🏷️</span><div class="bd2"><b>${t('sc_lbl')}</b><div class="small muted">${t('sc_lbl_d')}</div></div></button>
     <button class="card li" id="scR" style="margin-top:10px;border-radius:var(--r)"><span style="font-size:28px">🧾</span><div class="bd2"><b>${t('sc_rc')}</b><div class="small muted">${t('sc_rc_d')}</div></div></button>`);
+  sh.querySelector('#scB').onclick = () => openScan();
   sh.querySelector('#scL').onclick = () => openLabelScan({});
   sh.querySelector('#scR').onclick = () => openReceipt();
 }
@@ -3244,26 +3621,30 @@ function iconHtml(name, rayon){
   const g = e || emojiOf(name) || RAY[rayon]?.e || '🛒', k = 'e:' + g; lumAsk(k, g);
   return `<span class="eg${lumClass(k)}" data-lk="${esc(k)}">${esc(g)}</span>`;
 }
-/* Halo de contraste : contour clair autour des images sombres, sombre autour des images claires */
+/* Liseret : une image dont le bord est sombre reçoit un fin trait clair (hd) ; en thème clair, une image très claire reçoit un trait sombre (hl) */
 const LUM = {}, lumQ = new Set();
 const lumClass = k => LUM[k] && LUM[k] !== '-' ? ' ' + LUM[k] : '';
+function lumOf(d, w, h){
+  const op = (x, y) => x >= 0 && y >= 0 && x < w && y < h && d[(y * w + x) * 4 + 3] > 90;
+  let n = 0, dk = 0, e = 0, ed = 0, el = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++){
+    if (!op(x, y)) continue;
+    const i = (y * w + x) * 4, l = .2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2]; n++; if (l < 75) dk++;
+    if (!op(x - 2, y) || !op(x + 2, y) || !op(x, y - 2) || !op(x, y + 2)){ e++; if (l < 85) ed++; else if (l > 205) el++; }
+  }
+  return !n ? '' : (e && ed / e >= .18) || dk / n >= .3 ? 'hd' : e && el / e >= .5 ? 'hl' : '';
+}
 function lumAsk(key, src){
   if (LUM[key] !== undefined || lumQ.has(key)) return; lumQ.add(key);
-  const c = document.createElement('canvas'); c.width = c.height = 32;
+  const N = 64, c = document.createElement('canvas'); c.width = c.height = N;
   const x = c.getContext('2d', {willReadFrequently:true});
   const done = () => {
-    let v = '';
-    try {
-      /* part de points sombres / clairs : une image en partie noire (bocal, sachet) compte comme sombre */
-      const d = x.getImageData(0, 0, 32, 32).data; let n = 0, dk = 0, lt = 0;
-      for (let i = 0; i < d.length; i += 4){ if (d[i + 3] < 40) continue; const l = .2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2]; n++; if (l < 75) dk++; else if (l > 210) lt++; }
-      if (n) v = dk / n >= .22 ? 'hd' : lt / n >= .5 ? 'hl' : '';
-    } catch(e){}
+    let v = ''; try { v = lumOf(x.getImageData(0, 0, N, N).data, N, N); } catch(e){}
     LUM[key] = v || '-';
     if (v) $$('[data-lk]').forEach(el => { if (el.dataset.lk === key) el.classList.add(v); });
   };
-  if (key[0] === 'e') setTimeout(() => { x.font = '26px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(src, 16, 17); done(); }, 0);
-  else { const im = new Image(); im.onload = () => { x.drawImage(im, 0, 0, 32, 32); done(); }; im.onerror = () => lumQ.delete(key); im.src = src; }
+  if (key[0] === 'e') setTimeout(() => { x.font = '50px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(src, N / 2, N / 2 + 2); done(); }, 0);
+  else { const im = new Image(); im.onload = () => { x.drawImage(im, 0, 0, N, N); done(); }; im.onerror = () => lumQ.delete(key); im.src = src; }
 }
 function shrinkIcon(blob){
   return new Promise((res, rej) => {
@@ -3370,9 +3751,9 @@ function stepQty(L, it, dir){
   if (n < st) n = st;
   if (!it.unit && n === 1) n = null;
   if (n === it.qty) return;
-  const before = it.qty;
-  it.qty = n; touch(L, it); save(); renderList(); vib(6);
-  UNDO.push({msg:dn(it), fn:() => { it.qty = before; touch(L, it); save(); renderList(); }}); if (UNDO.length > 20) UNDO.shift(); renderUndo();
+  const before = it.qty, dq = Math.round((n ?? (it.unit ? st : 1)) * 1000 - cur * 1000) / 1000;
+  it.qty = n; touch(L, it, dq); save(); renderList(); vib(6);
+  UNDO.push({msg:dn(it), fn:() => { it.qty = before; touch(L, it, -dq); save(); renderList(); }}); if (UNDO.length > 20) UNDO.shift(); renderUndo();
 }
 const sameChain = (a, b) => { const x = norm(a), y = norm(b); return !!x && !!y && (x.includes(y) || y.includes(x)); };
 const knownChains = () => [...new Set([...S.prices.map(r => r.c), ...S.favStores.map(chainOf), ...(S.storesCache?.list || []).slice(0, 10).map(chainOf), ...curList().items.map(i => i.st).filter(Boolean)])].filter(Boolean);
@@ -3454,14 +3835,14 @@ function confetti(){
 
 /* ================= Thèmes de couleur ================= */
 const PALETTES = {
-  coral:{l:['#e5795c','#fdeee8','#fbf7f3'], d:['#f09479','#3c2a24','#1d1917']},
-  sage:{l:['#4f9470','#e3f0e8','#f5f8f4'], d:['#7cc39a','#22352a','#151a17']},
-  lav:{l:['#8070c4','#eeeafa','#f8f6fc'], d:['#a898e6','#2e2944','#18161f']},
-  sky:{l:['#3f86c4','#e3eff9','#f4f8fc'], d:['#6fb0e6','#1f3144','#141a20']},
-  berry:{l:['#cf4f7d','#fbe7ee','#fcf6f8'], d:['#f08fb0','#3d2430','#1c1619']},
-  honey:{l:['#b7790f','#faedcf','#fbf8ef'], d:['#f0bd5a','#3b2f18','#1b1813']},
-  teal:{l:['#1c8a85','#dcf2f0','#f2f9f8'], d:['#62c9c2','#1c3534','#131a1a']},
-  ink:{l:['#3d4654','#e8ebf0','#f6f7f8'], d:['#c3ccd9','#2b3038','#15171a']}
+  coral:{l:['#a8431f','#f8e3d8','#fbf6f0'], d:['#f2a07b','#4a2e22','#211915']},
+  sage:{l:['#356b4f','#e3f0e8','#f5f8f4'], d:['#7cc39a','#22352a','#171d19']},
+  lav:{l:['#6151ab','#eeeafa','#f8f6fc'], d:['#b3a5ec','#322c49','#1b1923']},
+  sky:{l:['#27679f','#e3eff9','#f4f8fc'], d:['#7ab7ea','#1f3144','#161d24']},
+  berry:{l:['#b03361','#fbe7ee','#fcf6f8'], d:['#f08fb0','#432634','#20181c']},
+  honey:{l:['#855607','#faedcf','#fbf8ef'], d:['#f0bd5a','#3f3319','#1f1b14']},
+  teal:{l:['#136a66','#dcf2f0','#f2f9f8'], d:['#62c9c2','#1c3534','#151d1d']},
+  ink:{l:['#3d4654','#e8ebf0','#f6f7f8'], d:['#c3ccd9','#2f353f','#181b1f']}
 };
 
 /* ================= Raccourcis de l'icône ================= */
@@ -3479,7 +3860,7 @@ function handleShortcut(){
 
 /* ================= Placard (garde-manger) ================= */
 function pantry(){ const L = curList(); L.pantry = L.pantry || []; L.pgone = L.pgone || []; return L.pantry; }
-function ptouch(p){ const L = curList(); p.u = Date.now(); p.by = S.dev; if (L.shared){ p.dirty = p.u; queueSync(); } }
+function ptouch(p, dq){ touch(curList(), p, dq); }
 function premove(p){
   const L = curList(); pantry(); L.pantry = L.pantry.filter(x => x !== p);
   if (L.shared){ L.pgone.push({id:p.id, u:Date.now(), del:true, dirty:1}); if (L.pgone.length > 300) L.pgone.splice(0, L.pgone.length - 300); queueSync(); }
@@ -3490,12 +3871,13 @@ function addPantry(text, extra = {}){
   const k = canonK(p.name), exp = extra.exp || '', est = !!(exp && extra.est);
   const ex = pantry().find(x => x.k === k && (x.exp || '') === exp);
   if (ex){
-    if (!ex.unit && !p.unit) ex.qty = (ex.qty || 1) + (p.qty || 1);
+    let dq = 0;
+    if (!ex.unit && !p.unit){ dq = p.qty || 1; ex.qty = (ex.qty || 1) + dq; }
     else if (p.qty && ex.unit === p.unit) ex.qty = Math.round(((ex.qty || 0) + p.qty) * 1000) / 1000;
     else if (p.qty){ ex.qty = p.qty; ex.unit = p.unit; }
-    ptouch(ex); save(); renderPantry(); return ex;
+    ptouch(ex, dq); save(); renderPantry(); return ex;
   }
-  const it = {id:uid(), name:p.name, k, qty:p.qty, unit:p.unit, exp, est, bought:extra.bought || today(), rayon:extra.rayon || guessRayon(p.name), ts:Date.now()};
+  const it = {id:uid(), name:p.name, k, qty:p.qty, unit:p.unit, exp, est, bought:extra.bought || today(), rayon:extra.rayon || guessRayon(p.name), ts:Date.now(), ...(extra.src ? {src:extra.src} : {})};
   pantry().push(it); ptouch(it); save(); renderPantry(); return it;
 }
 const daysLeft = d => d ? daysBetween(today(), d) : null;
@@ -3518,7 +3900,7 @@ function renderPantry(){
   const soon = pantrySoon().sort((a, b) => a.exp.localeCompare(b.exp));
   const keepFocus = document.activeElement && document.activeElement.id === 'pIn';
   let h = `<div class="add"><div class="addrow"><input id="pIn" placeholder="${t('p_add_ph')}" autocomplete="off" autocapitalize="sentences" enterkeyhint="done"></div>${(S.settings.nPan || 0) < 3 ? `<p class="small muted" style="margin:6px 4px 0">${t('p_hint')}</p>` : ''}</div>`;
-  if (!P.length) h += `<div class="empty"><div class="big">🥫</div><b>${t('p_empty_t')}</b>${t('p_empty_d')}</div>`;
+  if (!P.length) h += `<div class="empty"><div class="big">🥫</div><b>${t('pan_empty_t')}</b>${t('pan_empty_d')}</div>`;
   const ps = S.settings.pSort || 'ray';
   if (P.length > 1) h += `<label class="psel">${t('p_sort')} <select id="pSort">${['ray','az','exp_a','exp_d'].map(m => `<option value="${m}" ${ps === m ? 'selected' : ''}>${t('ps_' + m)}</option>`).join('')}</select></label>`;
   if (ps === 'ray'){
@@ -3527,7 +3909,7 @@ function renderPantry(){
       const its = P.filter(p => p.rayon === rid && !soon.includes(p)).sort((a, b) => trName(a.name).localeCompare(trName(b.name)));
       if (!its.length) return;
       const r = RAY[rid];
-      h += `<div class="sec"><div class="cgh" style="background:${r.c}26">${rn(rid)}<span class="n">${its.length}</span></div>${its.map(pantryRow).join('')}</div>`;
+      h += `<div class="sec" style="--s:${r.c}"><div class="cgh">${rn(rid)}<span class="n">${its.length}</span></div>${its.map(pantryRow).join('')}</div>`;
     });
   } else if (P.length){
     const az = (a, b) => trName(a.name).localeCompare(trName(b.name), LOC);
@@ -3649,7 +4031,7 @@ const dayLabel = iso => new Date(iso + 'T12:00:00').toLocaleDateString(LOC, {wee
 function slotLabel(s){
   if (!s) return `<span class="muted">＋</span>`;
   const r = s.rid && plan().recipes.find(x => x.id === s.rid);
-  return `${esc(r ? r.name : (s.txt || ''))}${s.pers ? ` <span class="muted">· 👥${s.pers}</span>` : ''}`;
+  return `${esc(r ? trRec(r.name) : (s.txt || ''))}${s.pers ? ` <span class="muted">· 👥${s.pers}</span>` : ''}`;
 }
 function renderMenus(){
   const el = $('#tab-menus'); if (!el) return;
@@ -3663,21 +4045,21 @@ function renderMenus(){
       <button class="mslot" data-day="${iso}" data-slot="d" aria-label="${t('mn_dinner')}">${slotLabel(day.d)}</button></div>`;
   }).join('') + `</div>`;
   h += `<button class="btn pri full mt" id="mnWeek">${ic('cart')} ${t('mn_add_week')}</button>`;
-  h += `<div class="h2">${t('mn_recipes')}</div><div class="card">${d.recipes.length ? d.recipes.map(r => `<div class="li"><div class="bd2"><b>${esc(r.name)}</b><div class="small muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.serv ? t('mn_serv_n', {n:r.serv}) + ' · ' : ''}${esc(r.items.map(trName).join(', '))}</div></div><button class="btn sm" data-radd="${r.id}">${t('m_add')}</button><button class="ib" data-redit="${r.id}" style="color:var(--muted)">✎</button></div>`).join('') : `<p class="pad muted">${t('m_notpl')}</p>`}</div>
+  h += `<div class="h2">${t('mn_recipes')}</div><div class="card">${d.recipes.length ? d.recipes.map(r => `<div class="li"><div class="bd2"><b>${esc(trRec(r.name))}</b><div class="small muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.serv ? t('mn_serv_n', {n:r.serv}) + ' · ' : ''}${esc(r.items.map(trLine).join(', '))}</div></div><button class="btn sm" data-radd="${r.id}">${t('m_add')}</button><button class="ib" data-redit="${r.id}" style="color:var(--muted)">✎</button></div>`).join('') : `<p class="pad muted">${t('m_notpl')}</p>`}</div>
     <div class="row mt"><button class="btn" id="mnNew">${ic('plus')} ${t('mn_new')}</button><button class="btn" id="mnFrom">${t('m_tfrom')}</button></div>`;
   el.innerHTML = h;
   $$('.mslot', el).forEach(b => b.onclick = () => editSlot(b.dataset.day, b.dataset.slot));
   $('#mnWeek').onclick = () => previewIngredients(weekIngredients(), t('mn_add_week'));
   $('#mnNew').onclick = () => recipeForm(null);
   $('#mnFrom').onclick = () => { const its = curList().items.map(i => (i.qty ? `${i.qty}${i.unit ? ' ' + i.unit : ''} ` : '') + dn(i)); if (!its.length) return toast(t('empty_list')); recipeForm({id:null, name:'', serv:null, items:its}); };
-  $$('[data-radd]', el).forEach(b => b.onclick = () => { const r = d.recipes.find(x => x.id === b.dataset.radd); previewIngredients(ingredientsOf([{r, factor:1}]), r.name); });
+  $$('[data-radd]', el).forEach(b => b.onclick = () => { const r = d.recipes.find(x => x.id === b.dataset.radd); previewIngredients(ingredientsOf([{r, factor:1}]), trRec(r.name)); });
   $$('[data-redit]', el).forEach(b => b.onclick = () => recipeForm(d.recipes.find(x => x.id === b.dataset.redit)));
 }
 function editSlot(iso, slot){
   const d = plan(); const cur = (d.days[iso] || {})[slot] || {};
   let rid = cur.rid || null, pers = cur.pers || d.pers;
   const sh = openSheet(`<h3>${esc(cap(dayLabel(iso)))} · ${slot === 'l' ? t('mn_lunch') : t('mn_dinner')}</h3>
-    <div class="chips" style="flex-wrap:wrap" id="slR">${d.recipes.map(r => `<button class="chip ${r.id === rid ? 'due' : ''}" data-r="${r.id}">${esc(r.name)}</button>`).join('') || `<span class="small muted">${t('m_notpl')}</span>`}</div>
+    <div class="chips" style="flex-wrap:wrap" id="slR">${d.recipes.map(r => `<button class="chip ${r.id === rid ? 'due' : ''}" data-r="${r.id}">${esc(trRec(r.name))}</button>`).join('') || `<span class="small muted">${t('m_notpl')}</span>`}</div>
     <label class="f">${t('mn_free')}</label><input id="slT" value="${esc(cur.txt || '')}" placeholder="${t('mn_free_ph')}">
     <label class="f">${t('mn_pers')}</label>
     <div class="row" style="justify-content:flex-start;gap:14px"><button class="btn sm" id="slM" style="flex:none">−</button><b id="slP" style="flex:none;font-size:20px">${pers}</b><button class="btn sm" id="slA" style="flex:none">+</button></div>
@@ -3864,7 +4246,7 @@ async function dataSync(force){
     S.dataOut = (S.dataOut || []).filter(o => !outs.includes(o));
     let ch = false;
     (res.data || []).forEach(x => {
-      const kind = x.kind; delete x.kind;
+      const kind = x.kind; delete x.kind; if (x.k) x.k = reK(x.k); (x.items || []).forEach(i => { if (i.k) i.k = reK(i.k); });
       if (kind === 'p'){
         const i = S.prices.findIndex(r => r.id === x.id);
         if (x.del){ if (i >= 0){ S.prices.splice(i, 1); ch = true; } }
@@ -3884,7 +4266,7 @@ async function dataSync(force){
     });
     S.dataSince = res.now || S.dataSince;
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
-    if (ch){ if ($('#tab-prices').classList.contains('on') && !sheetOpen) renderPrices(); if ($('#tab-list').classList.contains('on') && !sheetOpen) renderChips(); }
+    if (ch){ if ($('#tab-prices').classList.contains('on') && !sheetOpen) renderPrices(); if ($('#tab-list').classList.contains('on') && !sheetOpen) renderList(); }
     if (S.prices.some(r => !r.sy) || S.history.some(h => h._sig !== hsig(h)) || (S.dataOut || []).length) queueData();
   } catch(e){}
   finally { dataBusy = false; }
@@ -3898,18 +4280,17 @@ function applyStatic(){
   $('#addIn').placeholder = t('add_ph');
   $('#storeBtn').setAttribute('aria-label', t('a_store'));
   $('#shareBtn').setAttribute('aria-label', t('a_send'));
-  $('#syncBtn').setAttribute('aria-label', t('a_sync'));
   $('#undoBtn').setAttribute('aria-label', t('a_undo'));
   renderStoreBtn();
   $('#micBtn').setAttribute('aria-label', t('a_mic'));
-  $('#lblBtn').setAttribute('aria-label', t('scan_label'));
+  $('#plusBtn').setAttribute('aria-label', t('add_ph'));
+  $('#addIn').setAttribute('aria-label', t('add_ph'));
   $('#scanBtn').setAttribute('aria-label', t('a_scan'));
 }
 function showTab(tb){
   $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tb));
   $$('.tab').forEach(s => s.classList.toggle('on', s.id === 'tab-' + tb || (tb === 'prices' && s.id === 'tab-tips')));
-  $('#listActs').style.display = tb === 'list' ? '' : 'none';
-  $('#titleChev').style.display = 'none';
+  $('#listActs').style.display = tb === 'list' ? '' : 'none'; document.body.dataset.tab = tb;
   $('#title').textContent = tb === 'list' ? t('def_list') : tb === 'prices' ? t('ttl_prices') : t('tab_' + tb);
   if (tb === 'list') renderList();
   if (tb === 'stores') renderStores();
@@ -3924,26 +4305,26 @@ $$('#nav button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
 
 renderStoreBtn();
 $('#shareBtn').innerHTML = ic('share');
-$('#syncBtn').innerHTML = ic('users');
 $('#undoBtn').innerHTML = ic('undo');
 $('#undoBtn').onclick = doUndo;
 $('#micBtn').innerHTML = ic('mic');
-$('#lblBtn').innerHTML = ic('tag');
-$('#lblBtn').onclick = chooseScan;
+$('#plusBtn').innerHTML = ic('plus');
+$('#plusBtn').onclick = () => { const on = !document.body.classList.contains('adding'); document.body.classList.toggle('adding', on); if (on) addIn.focus(); else addIn.blur(); };
 $('#scanBtn').innerHTML = ic('scan');
 if (!SR) $('#micBtn').style.display = 'none';
-$('#storeBtn').onclick = () => { if (S.trip){ if (!S.trip.lines.length || confirm(t('trip_end_c'))) endTrip(); } else startTrip(); };
+$('#storeBtn').onclick = () => { if (!S.trip) startTrip(); };
+$('#titleBtn').onclick = () => { if (S.trip && $('#tab-list').classList.contains('on')) pickStore(); };
 $('#shareBtn').onclick = openShare;
 $('#syncBtn').onclick = openActivity;
 $('#micBtn').onclick = toggleMic;
-$('#scanBtn').onclick = openScan;
+$('#scanBtn').onclick = chooseScan;
 
 
 /* Autocomplétion : historique + catalogue de départ */
 const addIn = $('#addIn'), ac = $('#ac');
 function renderAC(){
   const raw = addIn.value.trim();
-  if (!raw){ ac.classList.remove('on'); return; }
+  if (!raw){ const c = chipsHtml(); ac.innerHTML = c ? `<div class="chips" style="flex-wrap:wrap;padding:10px">${c}</div>` : ''; ac.classList.toggle('on', !!c && document.activeElement === addIn); return; }
   const p = parseInput(raw); const pk = keyOf(p.name); if (!pk){ ac.classList.remove('on'); return; }
   const pre = p.qty ? p.qty + (p.unit ? ' ' + p.unit : '') + ' ' : '';
   const seen = new Set([canonK(p.name)]);
@@ -3964,15 +4345,22 @@ function renderAC(){
   ac.innerHTML = h; ac.classList.add('on');
 }
 addIn.oninput = renderAC;
+addIn.addEventListener('focus', () => { document.body.classList.add('typing'); renderAC(); });
+/* Clavier : la barre d'ajout reste au-dessus, même si le navigateur ne réduit pas la page */
+if (window.visualViewport){ let vh = visualViewport.height; visualViewport.addEventListener('resize', () => {
+  const v = visualViewport, kb = Math.max(0, innerHeight - v.height - v.offsetTop);
+  document.documentElement.style.setProperty('--kb', (kb > 80 ? kb : 0) + 'px');
+  if (v.height > vh + 120 && document.activeElement === addIn) addIn.blur(); /* clavier refermé par « retour » */
+  vh = v.height; }); }
 addIn.addEventListener('paste', e => {
   const txt = (e.clipboardData || window.clipboardData)?.getData('text') || '';
   if (/\n/.test(txt.trim())){ e.preventDefault(); openPaste(txt); }
 });
 addIn.onkeydown = e => { if (e.key === 'Enter' && addIn.value.trim()){ addItem(addIn.value); addIn.value = ''; ac.classList.remove('on'); } };
-addIn.onblur = () => setTimeout(() => ac.classList.remove('on'), 150);
+addIn.onblur = () => setTimeout(() => { if (document.activeElement === addIn) return; ac.classList.remove('on'); document.body.classList.remove('typing', 'adding'); }, 150);
 ac.addEventListener('pointerdown', e => e.preventDefault());
-ac.onclick = e => { const b = e.target.closest('[data-ac]'); if (!b) return; addItem(b.dataset.ac); addIn.value = ''; ac.classList.remove('on'); addIn.focus(); };
-$('#chips').onclick = e => { const b = e.target.closest('[data-add]'); if (b) addItem(b.dataset.add); };
+ac.onclick = e => { const c = e.target.closest('[data-add]'); if (c){ addItem(c.dataset.add); renderAC(); return; } const b = e.target.closest('[data-ac]'); if (!b) return; addItem(b.dataset.ac); addIn.value = ''; addIn.focus(); renderAC(); };
+$('#list').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (b) addItem(b.dataset.add); });
 
 $('#list').addEventListener('click', e => {
   const b = e.target.closest('[data-readd]'); if (!b) return;
@@ -3985,22 +4373,27 @@ $('#list').onclick = e => {
   const act = a.dataset.a;
   if (act === 'toggleRecent'){ showRecent = !showRecent; renderList(); return; }
   const L = curList(); const id = a.closest('.citem')?.dataset.id; const it = L.items.find(i => i.id === id); if (!it) return;
-  if (act === 'plus' || act === 'minus'){ e.stopPropagation(); if (lpFired){ lpFired = false; return; } stepQty(L, it, act === 'plus' ? 1 : -1); return; }
-  if (act === 'photo'){ if (lpFired){ lpFired = false; return; } showPhoto(it); return; }
+  if (act === 'qty'){ e.stopPropagation(); if (lpFired){ lpFired = false; return; } qOpen = it.id; renderList(); qLater(); return; }
+  if (act === 'plus' || act === 'minus'){ qLater(); e.stopPropagation(); if (lpFired){ lpFired = false; return; } stepQty(L, it, act === 'plus' ? 1 : -1); return; }
+  if (act === 'photo' && !S.trip){ if (lpFired){ lpFired = false; return; } showPhoto(it); return; }
   if (act === 'bst'){ e.stopPropagation(); if (lpFired){ lpFired = false; return; } openPriceDetail(it.k); return; }
-  if (act === 'take'){ S.settings.nTake = (S.settings.nTake || 0) + 1;
+  if (act === 'take' || act === 'photo'){ const row = a.closest('.citem'); S.settings.nTake = (S.settings.nTake || 0) + 1;
     if (lpFired){ lpFired = false; return; }
-    if (a.classList.contains('gone')) return;
-    a.classList.add('gone'); vib(12);
-    setTimeout(() => { takeItem(L, it); if (S.trip) toCart(it); }, 260);
+    if (row.classList.contains('gone')) return;
+    row.classList.add('gone'); vib(12);
+    setTimeout(() => { if (!L.items.includes(it)) return; const src = strip(it); takeItem(L, it); if (S.trip) toCart(it, src); }, 260);
     return;
   }
 };
 
+/* Le réglage de quantité se referme seul */
+function qLater(){ clearTimeout(qTimer); qTimer = setTimeout(() => { qOpen = ''; if ($('#tab-list').classList.contains('on') && !sheetOpen) renderList(); }, 4000); }
+$('#list').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('citem')){ e.preventDefault(); e.target.click(); } });
+
 /* Appui long sur une ligne du carnet : modifier */
 let lpTimer = null, lpFired = false, lpXY = null;
 $('#list').addEventListener('pointerdown', e => {
-  const r = e.target.closest('.citem'); if (!r) return;
+  const r = e.target.closest('.citem'); if (!r || e.target.closest('.qst')) return;
   lpFired = false; lpXY = [e.clientX, e.clientY];
   lpTimer = setTimeout(() => { lpFired = true; vib(25); editItem(r.dataset.id); }, 520);
 });
@@ -4047,39 +4440,49 @@ setTimeout(async () => {
   if (ch){ save(); renderList(); }
 }, 2500);
 if (curList().shared) syncList(curList());
-if ('serviceWorker' in navigator && location.protocol !== 'file:'){
-  const hadCtrl = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.register('./sw.js').then(reg => {
-    reg.update().catch(() => {});
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
-  }).catch(() => {});
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadCtrl) showUpd(null); });
-}
-/* Vérification de version indépendante du cache */
+/* ================= Mises à jour : rien n'est effacé, la nouvelle page est vérifiée puis enregistrée avant le redémarrage ================= */
+let touched = false, updBusy = false, updV = null;
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('./sw.js').then(reg => reg.update()).catch(() => {});
 async function remoteVersion(){
-  try {
-    const r = await fetch('./index.html?v=' + Date.now(), {cache:'no-store'});
-    const m = (await r.text()).match(/APP_VERSION = '([\d.]+)'/);
-    return m ? m[1] : null;
-  } catch(e){ return null; }
+  try { const r = await fetchT('./version.json?t=' + Date.now(), {cache:'no-store'}, 8000); const v = r.ok && (await r.json()).version; return /^\d+\.\d+\.\d+$/.test(v) ? v : null; } catch(e){ return null; }
 }
-async function hardUpdate(){
-  try { const regs = await navigator.serviceWorker?.getRegistrations() || []; await Promise.all(regs.map(r => r.unregister())); } catch(e){}
-  try { const ks = await caches.keys(); await Promise.all(ks.filter(k => k !== 'cabas-photos').map(k => caches.delete(k))); } catch(e){}
-  location.replace(location.pathname + '?v=' + Date.now());
+const newer = v => { const a = v.split('.').map(Number), b = APP_VERSION.split('.').map(Number); for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i]; return false; };
+/* Télécharge la page de la version v ; vrai seulement si elle est complète et enregistrée */
+async function fetchUpdate(v){
+  try {
+    const r = await fetchT('./index.html?v=' + Date.now(), {cache:'no-store'}, 25000); if (!r.ok) return false;
+    const txt = await r.text(); if (!txt.includes(`APP_VERSION = '${v}'`) || !txt.trimEnd().endsWith('</html>')) return false;
+    if ('caches' in window) for (const k of (await caches.keys()).filter(k => /^cabas-\d/.test(k))) await (await caches.open(k)).put('./index.html', new Response(txt, {headers:{'Content-Type':'text/html; charset=utf-8'}}));
+    return true;
+  } catch(e){ return false; }
+}
+async function applyUpdate(v){
+  if (updBusy) return; updBusy = true;
+  const ok = await fetchUpdate(v); updBusy = false;
+  if (!ok) return toast(t('ver_net'));
+  location.reload();
 }
 function showUpd(v){
-  if ($('.upd')) return;
-  const d = document.createElement('div'); d.className = 'upd';
-  d.innerHTML = `<span>✨ ${v ? t('ver_new', {v}) : t('upd')}</span><button class="btn pri sm">${t('upd_btn')}</button>`;
-  d.querySelector('button').onclick = hardUpdate;
-  document.body.appendChild(d);
+  updV = v; let d = $('.upd'); if (!d){ d = document.createElement('div'); d.className = 'upd'; document.body.appendChild(d); }
+  d.innerHTML = `<span>${t('ver_new', {v})}</span><button class="btn pri sm">${t('upd_btn')}</button>`;
+  d.querySelector('button').onclick = async e => { const b = e.currentTarget; b.disabled = true; b.textContent = t('upd_wait'); await applyUpdate(updV); b.disabled = false; b.textContent = t('upd_btn'); };
 }
+/* Au démarrage, à chaque retour et au retour du réseau, une fois par heure au plus.
+   Rien touché, aucune fiche ouverte, pas en courses : appliquée aussitôt. Sinon : bandeau. */
 let verLast = 0;
-async function checkVersion(){ if (Date.now() - verLast < 6e5) return; verLast = Date.now(); const v = await remoteVersion(); if (v && v !== APP_VERSION) showUpd(v); }
+async function autoUpdate(force){
+  if (!force && Date.now() - verLast < 36e5) return;
+  const v = await remoteVersion(); if (!v) return; verLast = Date.now();
+  if (!newer(v)) return;
+  let tried = ''; try { tried = localStorage.getItem('cabas.maj') || ''; } catch(e){}
+  if (!touched && !sheetOpen && !S.trip && document.activeElement !== addIn && tried !== v && await fetchUpdate(v) && !touched && !sheetOpen){ try { localStorage.setItem('cabas.maj', v); } catch(e){} location.reload(); return; }
+  showUpd(v);
+}
+['pointerdown', 'keydown', 'wheel'].forEach(ev => addEventListener(ev, () => { touched = true; }, {capture:true, passive:true}));
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible'){ touched = false; autoUpdate(); } });
+addEventListener('online', () => autoUpdate());
 if (/[?&]v=\d/.test(location.search)) history.replaceState(null, '', location.pathname);
-setTimeout(checkVersion, 1500);
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkVersion(); });
+setTimeout(() => autoUpdate(true), 4000);
 </script>
 </body>
 </html>
