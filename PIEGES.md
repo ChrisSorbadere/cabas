@@ -9,6 +9,8 @@
 - [2026-12-22] Les noms de produits choisis par Chris l'emportent sur ceux des tickets et du catalogue.
 
 ## Pièges rencontrés
+- [2026-12-22] Date sans année = produit qui paraît périmé : `fdateS` (ligne), `fdateY` (fiche), `fdate` ailleurs.
+- [2026-12-22] Le téléphone de Chris agrandit le texte (environ 130 %) : vérifier le menu du bas à cette taille.
 - [2026-12-22] « Pâtes » et « Paté » ont la même clé sans accents : cas traité dans `keyOf`.
 - [2026-12-22] Dans l'APK (WebView), le téléchargement d'un fichier `blob:` ne fait rien : la sauvegarde est un texte à copier.
 - [2026-12-22] Ajouter un mot au catalogue (`SEED_GEN`) change sa clé : `reK` rattache les anciens prix.

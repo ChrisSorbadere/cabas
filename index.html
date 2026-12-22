@@ -547,7 +547,8 @@ body.store .citem .ctop .nm{font-size:19px}
 .nav{left:0;right:0;bottom:0;max-width:none;height:var(--nav);padding:5px 6px env(safe-area-inset-bottom);border:0;border-top:1px solid var(--line);border-radius:0;background:var(--bar);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .nav button{border-radius:12px;padding:5px 0}
 .nav button.on{background:none}
-.nav button span{font-size:12.5px;font-weight:650}
+.nav{grid-template-columns:repeat(5,auto)}
+.nav button span{font-size:11.5px;font-weight:650;letter-spacing:-.01em;overflow:visible}
 .dock{display:none;position:fixed;z-index:39;left:0;right:0;bottom:var(--nav);gap:10px;padding:9px 12px;background:var(--bar);border-top:1px solid var(--line)}
 body[data-tab=list] .dock{display:flex}
 .dock+.till+.nav{border-top-color:transparent}
@@ -560,10 +561,11 @@ body.typing .nav{display:none}
 body.typing .dock{bottom:var(--kb)}
 body.typing .dock #storeBtn{display:none}
 .till{display:none}
-body.store[data-tab=list] .nav,body.store[data-tab=list] .dock{display:none}
+body.store[data-tab=list] .dock{display:none}
+body.store[data-tab=list]{padding-bottom:calc(var(--nav) + 100px)}
 body.store.adding[data-tab=list] .dock{display:flex;bottom:var(--kb)}
 body.store.adding[data-tab=list] .till,body.store .dock #storeBtn{display:none}
-body.store[data-tab=list] .till{display:flex;flex-wrap:wrap;align-items:center;gap:10px;position:fixed;z-index:40;left:0;right:0;bottom:0;padding:12px 12px calc(14px + env(safe-area-inset-bottom));background:var(--bar);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.14)}
+body.store[data-tab=list] .till{display:flex;flex-wrap:wrap;align-items:center;gap:10px;position:fixed;z-index:39;left:0;right:0;bottom:var(--nav);padding:10px 12px;background:var(--bar);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.14)}
 .till .bar{flex-basis:100%;margin:0}
 .till .tt{flex:1;min-width:0;text-align:left;min-height:54px}
 .till .tt small{display:block;font-size:13px;color:var(--muted);line-height:1.2}
@@ -575,7 +577,7 @@ body.store[data-tab=list] .till{display:flex;flex-wrap:wrap;align-items:center;g
 .toast{bottom:calc(var(--nav) + 84px);background:#4a372d;color:#fff;border:1px solid rgba(255,255,255,.18);font-size:15px;width:max-content;padding:4px 6px 4px 16px;min-height:50px}
 .toast button{color:#ffc7ad;filter:none;min-height:44px;padding:0 10px}
 .upd{top:auto;bottom:calc(var(--nav) + 82px);border:1px solid var(--edge)}
-body.store[data-tab=list] .upd,body.store[data-tab=list] .toast{bottom:calc(104px + env(safe-area-inset-bottom))}
+body.store[data-tab=list] .upd,body.store[data-tab=list] .toast{bottom:calc(var(--nav) + 88px)}
 body:has(.upd) .toast{margin-bottom:70px}
 body:has(.sw.on) .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
 .sheet .acts{box-shadow:0 -1px 0 var(--line)}
@@ -641,7 +643,7 @@ input,select,textarea{border-color:var(--edge)}
 
 <script>
 'use strict';
-const APP_VERSION = '3.1.0';
+const APP_VERSION = '3.1.1';
 const KEY = 'cabas.v1';
 
 /* ================= Traductions ================= */
@@ -927,7 +929,12 @@ const today = () => { const d = new Date(); return d.getFullYear() + '-' + Strin
 /* Requête réseau avec délai maximal : une connexion bloquée ne fige plus le partage */
 const fetchT = (url, opt = {}, ms = 30000) => { const c = new AbortController(), tm = setTimeout(() => c.abort(), ms); return fetch(url, {...opt, signal:c.signal}).finally(() => clearTimeout(tm)); };
 const daysBetween = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
-const fdate = d => new Date(d).toLocaleDateString(LOC, {day:'numeric', month:'short'});
+/* L'année est écrite dès qu'elle change, sauf pour une date à moins de trois mois */
+const farYear = d => new Date(d).getFullYear() !== new Date().getFullYear() && Math.abs(new Date(d) - Date.now()) > 92 * 864e5;
+const fdate = d => new Date(d).toLocaleDateString(LOC, {day:'numeric', month:'short', ...(farYear(d) ? {year:'numeric'} : {})});
+/* Date complète (fiches) et date courte (« nov. 2027 » si elle est lointaine) */
+const fdateY = d => new Date(d).toLocaleDateString(LOC, {day:'numeric', month:'short', year:'numeric'});
+const fdateS = d => farYear(d) ? new Date(d).toLocaleDateString(LOC, {month:'short', year:'numeric'}) : fdate(d);
 const ftime = ts => { const d = new Date(ts); const same = d.toDateString() === new Date().toDateString(); return same ? d.toLocaleTimeString(LOC, {hour:'2-digit', minute:'2-digit'}) : fdate(ts); };
 const monthName = m => new Date(2000, m - 1, 1).toLocaleDateString(LOC, {month:'long'});
 const vib = n => { try { navigator.vibrate && navigator.vibrate(n); } catch(e){} };
@@ -3900,7 +3907,7 @@ function expBadge(p){
   if (n === 0) return `<span class="xp bad">${t('px_today')}</span>`;
   const a = p.est ? '≈ ' : '';
   if (n <= 3) return `<span class="xp warn">${a}${t('px_in', {n})}</span>`;
-  return `<span class="xp">${a}${fdate(p.exp)}</span>`;
+  return `<span class="xp">${a}${fdateS(p.exp)}</span>`;
 }
 function pantryRow(p){
   const sub = [p.qty ? `<span class="sq">${esc(qtyLabel(p))}</span>` : '', expBadge(p)].filter(Boolean).join('');
@@ -3996,7 +4003,7 @@ function editPantry(p){
     <button class="btn full mt" id="peL">🛒 ${t('p_done')}</button>
     <div class="acts"><button class="btn danger" id="peD">${ic('trash')} ${t('delete')}</button><button class="btn pri" id="peO">${t('save')}</button></div>`);
   const base = p.bought || today();
-  const slInfo = () => { const v = $('#peSl').value.trim(), x = $('#peX').value; $('#peSlD').textContent = x ? t('p_exp_is', {d:fdate(x)}) : v !== '' && +v > 0 ? t('p_bought_exp', {b:fdate(base), d:fdate(addDays(base, Math.round(num(v))))}) : ''; };
+  const slInfo = () => { const v = $('#peSl').value.trim(), x = $('#peX').value; $('#peSlD').textContent = x ? t('p_exp_is', {d:fdateY(x)}) : v !== '' && +v > 0 ? t('p_bought_exp', {b:fdateY(base), d:fdateY(addDays(base, Math.round(num(v))))}) : ''; };
   sh.addEventListener('input', slInfo); slInfo();
   sh.querySelector('#peO').onclick = () => {
     const nn = cap($('#peN').value.trim()) || p.name;

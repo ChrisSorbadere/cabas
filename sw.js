@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'cabas-3.1.0';
+const CACHE_VERSION = 'cabas-3.1.1';
 const KEEP = ['cabas-photos', 'cabas-cdn'];
 const CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './fonts/figtree.woff2'];
 const CDN = ['cdnjs.cloudflare.com', 'cdn.jsdelivr.net'];
